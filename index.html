@@ -221,6 +221,13 @@
             justify-content: center;
             transition: transform 0.12s, opacity 0.15s;
         }
+        .imt-arrow-btn svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
         .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.03); }
         .imt-arrow-btn:disabled { opacity: 0.28; cursor: default; }
         .imt-arrow-num {
@@ -412,7 +419,7 @@
             const points = dir === 'left'
                 ? '90,4 16,32 Q6,38 16,44 L90,72 Q92,72 92,69 L92,7 Q92,4 90,4 Z'
                 : '2,4 Q0,4 0,7 L0,69 Q0,72 2,72 L76,44 Q86,38 76,32 L2,4 Z';
-            return `<svg viewBox="0 0 92 76" class="w-full h-full fill-[#0018a8] stroke-[#0018a8]" stroke-width="3" stroke-linejoin="round" style="position:absolute;inset:0;"><path d="${points}"/></svg>`;
+            return `<svg viewBox="0 0 92 76" fill="#0018a8" stroke="#0018a8" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="${points}"/></svg>`;
         }
 
         const initialMode = getTabMode();
@@ -1244,12 +1251,12 @@
                         </div>
 
                         <div class="imt-bottom-bar">
-                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
+                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" aria-label="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
                             <div class="imt-strip-scroll">
                                 ${filtered.map((q, i) => `
                                     <button type="button" data-class-jump="${i}" class="imt-nav-num ${state.classAnswers[q.id] !== undefined ? 'answered' : 'unanswered'} ${i === state.classIndex ? 'current' : ''}">${i + 1}</button>`).join('')}
                             </div>
-                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
+                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" aria-label="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
                         </div>
                     </div>
                 </div>`;
@@ -1468,7 +1475,7 @@
                         </div>
 
                         <div class="imt-bottom-bar">
-                            <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
+                            <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" aria-label="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
                             <div class="imt-strip-scroll">
                                 ${ex.questions.map((_, i) => {
                                     const isAns = ex.answers[i] !== undefined;
@@ -1478,7 +1485,7 @@
                             </div>
                             <div class="imt-right-stack">
                                 ${allAnswered ? `<button type="button" id="exam-fim" class="imt-fim-btn">Fim</button>` : ''}
-                                <button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
+                                <button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" aria-label="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
                             </div>
                         </div>
                     </div>
