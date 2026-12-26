@@ -33,7 +33,6 @@
             overflow: hidden;
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
         }
-        /* Top half: Left image (56%) + Right off-white question panel (44%) */
         .imt-top-half {
             display: flex;
             flex-direction: row;
@@ -106,7 +105,6 @@
             height: 102px;
             flex-shrink: 0;
         }
-        /* Question text placed higher inside the off-white box */
         .imt-question-box {
             padding: 10px 24px 20px 22px;
             flex: 1;
@@ -120,8 +118,6 @@
             color: #111827;
             line-height: 1.32;
         }
-
-        /* Options area: bigger A/B/C/D letters + chunky right checkboxes */
         .imt-options-wrap {
             background: #f8f9fa;
             padding: 14px 18px 10px 18px;
@@ -143,17 +139,9 @@
             text-align: left;
             min-height: 54px;
         }
-        .imt-option-row:hover {
-            background: #eef2ff;
-        }
-        .imt-option-row.selected {
-            background: #e8eeff;
-            border-color: #0018a8;
-        }
-        .imt-option-row.correct-highlight {
-            background: #dcfce7;
-            border-color: #16a34a;
-        }
+        .imt-option-row:hover { background: #eef2ff; }
+        .imt-option-row.selected { background: #e8eeff; border-color: #0018a8; }
+        .imt-option-row.correct-highlight { background: #dcfce7; border-color: #16a34a; }
         .imt-opt-letter {
             font-size: 2.15rem;
             font-weight: 800;
@@ -162,9 +150,7 @@
             line-height: 1;
             flex-shrink: 0;
         }
-        .imt-option-row.selected .imt-opt-letter {
-            color: #0018a8;
-        }
+        .imt-option-row.selected .imt-opt-letter { color: #0018a8; }
         .imt-opt-text {
             font-size: 1.15rem;
             font-weight: 600;
@@ -185,8 +171,6 @@
             flex-shrink: 0;
             margin-left: 16px;
         }
-
-        /* Bottom bar with BIG triangular arrow buttons carrying serial numbers */
         .imt-bottom-bar {
             display: flex;
             align-items: center;
@@ -213,22 +197,10 @@
             flex-shrink: 0;
             transition: transform 0.1s, opacity 0.15s;
         }
-        .imt-arrow-btn:hover:not(:disabled) {
-            transform: scale(1.05);
-            background: #0023db;
-        }
-        .imt-arrow-btn:disabled {
-            opacity: 0.28;
-            cursor: default;
-        }
-        .imt-arrow-left {
-            clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
-            padding-left: 18px;
-        }
-        .imt-arrow-right {
-            clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-            padding-right: 18px;
-        }
+        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.05); background: #0023db; }
+        .imt-arrow-btn:disabled { opacity: 0.28; cursor: default; }
+        .imt-arrow-left { clip-path: polygon(100% 0%, 0% 50%, 100% 100%); padding-left: 18px; }
+        .imt-arrow-right { clip-path: polygon(0% 0%, 100% 50%, 0% 100%); padding-right: 18px; }
         .imt-nav-num {
             min-width: 24px;
             height: 26px;
@@ -265,9 +237,7 @@
             box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
             flex-shrink: 0;
         }
-        .imt-fim-btn:hover {
-            background: #15803d;
-        }
+        .imt-fim-btn:hover { background: #15803d; }
 
         @media (max-width: 860px) {
             .imt-top-half { flex-direction: column; min-height: auto; }
@@ -279,8 +249,8 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="bg-[#111720] border-b border-gray-800 sticky top-0 z-40">
+    <!-- ADMIN TOP NAVIGATION BAR (Hidden in Student Mode) -->
+    <header id="admin-header" class="bg-[#111720] border-b border-gray-800 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6">
             <div class="flex items-center justify-between h-14 gap-3">
                 <div class="flex items-center gap-3 shrink-0">
@@ -309,10 +279,24 @@
         </div>
     </div>
 
+    <!-- ADMIN PIN UNLOCK MODAL -->
+    <div id="pin-overlay" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <form id="pin-form" class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-white">Admin Exit</h3>
+            <p class="text-xs text-gray-300">Enter Admin PIN to leave Student Mode and return to the Admin Panel.</p>
+            <input id="pin-input" type="password" inputmode="numeric" required placeholder="Admin PIN" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm text-center tracking-widest font-bold">
+            <div class="flex justify-end gap-3 pt-1">
+                <button type="button" id="pin-cancel" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium">Cancel</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Unlock Admin</button>
+            </div>
+        </form>
+    </div>
+
     <script>
         const EXAM_DURATION_SECONDS = 60 * 60;
         const EXAM_QUESTION_COUNT = 30;
         const MAX_ATTEMPTS_PER_SET = 5;
+        const ADMIN_PIN = '1234'; // Change this PIN anytime
         const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
         const STORAGE_KEY = 'tvde_platform_state_v2';
 
@@ -369,6 +353,7 @@
 
         const state = {
             view: 'dashboard',
+            studentMode: false, // When true, hides Admin header & tabs
             questions: [...STARTER_QUESTIONS],
             studentIds: [
                 createDefaultStudent('TVDE-1001', 'Carlos Silva'),
@@ -508,6 +493,40 @@
             document.getElementById('modal-confirm').onclick = () => { cleanup(); onConfirm(); };
         }
 
+        function openAdminPinModal() {
+            const overlay = document.getElementById('pin-overlay');
+            const input = document.getElementById('pin-input');
+            const form = document.getElementById('pin-form');
+            const cancel = document.getElementById('pin-cancel');
+            input.value = '';
+            overlay.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+
+            const close = () => {
+                overlay.classList.add('hidden');
+                form.onsubmit = null;
+                cancel.onclick = null;
+            };
+
+            cancel.onclick = close;
+            form.onsubmit = (e) => {
+                e.preventDefault();
+                if (input.value.trim() === ADMIN_PIN) {
+                    close();
+                    clearInterval(state.examTimer);
+                    state.activeExam = null;
+                    state.studentMode = false;
+                    state.view = 'dashboard';
+                    render();
+                    showToast('Returned to Admin Panel', 'info');
+                } else {
+                    showToast('Wrong Admin PIN', 'error');
+                    input.value = '';
+                    input.focus();
+                }
+            };
+        }
+
         function findStudentByCode(code) {
             const norm = String(code || '').trim().toUpperCase();
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
@@ -537,6 +556,7 @@
                 openConfirmModal('Leave Active Exam?', 'Your current 60-minute exam progress will be lost if you leave.', () => {
                     clearInterval(state.examTimer);
                     state.activeExam = null;
+                    state.studentMode = false;
                     state.view = viewName;
                     render();
                 });
@@ -561,6 +581,13 @@
         ];
 
         function renderNav() {
+            const header = document.getElementById('admin-header');
+            if (state.studentMode) {
+                header.classList.add('hidden');
+                return;
+            }
+            header.classList.remove('hidden');
+
             const nav = document.getElementById('main-nav');
             nav.innerHTML = NAV_ITEMS.map(item => {
                 const active = state.view === item.id;
@@ -921,7 +948,7 @@
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h1 class="text-xl font-bold text-white">Student IDs &amp; Set Rotation</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Rule: Same set up to ${MAX_ATTEMPTS_PER_SET} times per ID, then auto-rotates (or issue a New Code anytime).</span>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Admin PIN to exit Student Mode: <strong>${ADMIN_PIN}</strong></span>
                     </div>
                     <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
                         <div class="flex-1 min-w-[200px]">
@@ -1071,7 +1098,7 @@
                 </div>`;
         }
 
-        // 7. CLASS MODE (Matches real IMT visual proportions + big arrow buttons)
+        // 7. CLASS MODE (Separated Student Page with Admin Exit PIN)
         function renderClass() {
             const topics = ['All', ...new Set(state.questions.map(q => q.topic || 'General'))];
             const filtered = state.questions.filter(q => {
@@ -1080,8 +1107,32 @@
                 return matchTopic && matchText;
             });
 
+            if (!state.studentMode) {
+                return `
+                    <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
+                        <div class="text-center space-y-1">
+                            <h1 class="text-2xl font-extrabold text-white">Class Study Mode</h1>
+                            <p class="text-sm text-gray-300">Enter a valid Student ID to launch the separate fullscreen Class page.</p>
+                        </div>
+                        <form id="start-class-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
+                                <input id="class-entry-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition">Enter Class Page (Student Mode)</button>
+                        </form>
+                    </div>`;
+            }
+
             if (!filtered.length) {
-                return `<div class="space-y-4"><h1 class="text-xl font-bold text-white">Class Mode</h1><p class="text-gray-400 text-sm">No matching questions found.</p></div>`;
+                return `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h1 class="text-xl font-bold text-white">Class Mode</h1>
+                            <button id="student-exit-btn" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Admin Exit</button>
+                        </div>
+                        <p class="text-gray-400 text-sm">No matching questions found.</p>
+                    </div>`;
             }
 
             if (state.classIndex >= filtered.length) state.classIndex = 0;
@@ -1092,28 +1143,18 @@
             const nextNum = state.classIndex < filtered.length - 1 ? state.classIndex + 2 : '';
 
             return `
-                <div class="space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
+                        <span class="font-semibold text-white">Class Study • ${student ? `${escapeHtml(student.name)} (${escapeHtml(student.id)})` : 'Student'}</span>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-xl font-bold text-white">Class Mode</h1>
-                            <span class="text-xs px-2.5 py-1 rounded-full ${student ? 'bg-green-900/60 text-green-300 border border-green-600/50' : 'bg-gray-800 text-gray-300 border border-gray-700'}">
-                                ${student ? `ID: ${escapeHtml(student.id)} (${escapeHtml(student.name)})` : 'Guest / Enter Student ID'}
-                            </span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <input id="class-code-input" type="text" value="${escapeHtml(state.classAccessCode)}" placeholder="Student ID" class="px-3 py-1.5 rounded-lg bg-[#252f3e] border border-gray-700 text-white text-xs w-36">
-                            <button id="class-code-apply" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Verify ID</button>
-                            <button id="toggle-answers-btn" class="px-3.5 py-1.5 rounded-lg ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold">
+                            <select id="class-topic" class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs">
+                                ${topics.map(t => `<option value="${escapeHtml(t)}" ${state.classTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                            </select>
+                            <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold">
                                 ${state.showAllAnswers ? 'Hide Answers' : 'Show Answers'}
                             </button>
+                            <button id="student-exit-btn" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-semibold">🔒 Admin Exit</button>
                         </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-3">
-                        <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search questions..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg bg-[#252f3e] border border-gray-700 text-white text-sm">
-                        <select id="class-topic" class="px-3.5 py-2 rounded-lg bg-[#252f3e] border border-gray-700 text-white text-sm">
-                            ${topics.map(t => `<option value="${escapeHtml(t)}" ${state.classTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
-                        </select>
                     </div>
 
                     <div class="imt-shell w-full">
@@ -1170,16 +1211,17 @@
         }
 
         function bindClass() {
-            document.getElementById('class-code-apply')?.addEventListener('click', () => {
-                const code = (document.getElementById('class-code-input')?.value || '').trim().toUpperCase();
+            document.getElementById('start-class-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = (document.getElementById('class-entry-id')?.value || '').trim().toUpperCase();
                 const found = findStudentByCode(code);
                 if (!found) return showToast('Invalid or inactive Student ID.', 'error');
                 state.classAccessCode = found.id;
-                showToast(`Verified ${found.id} (${found.name})`);
+                state.studentMode = true;
                 render();
             });
+            document.getElementById('student-exit-btn')?.addEventListener('click', openAdminPinModal);
             document.getElementById('toggle-answers-btn')?.addEventListener('click', () => { state.showAllAnswers = !state.showAllAnswers; render(); });
-            document.getElementById('class-search')?.addEventListener('input', (e) => { state.classSearch = e.target.value; state.classIndex = 0; render(); });
             document.getElementById('class-topic')?.addEventListener('change', (e) => { state.classTopic = e.target.value; state.classIndex = 0; render(); });
             document.querySelectorAll('[data-class-opt-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1244,7 +1286,7 @@
             document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
-        // 9. EXAM START (Exact IMT look: big arrows with serials, Fim appears ONLY when all 30 answered)
+        // 9. EXAM START (Separated Student Page with Admin Exit PIN)
         function renderExam() {
             if (!state.activeExam) {
                 return `
@@ -1258,7 +1300,7 @@
                                 <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
                                 <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Begin Exam</button>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Launch Exam (Student Mode)</button>
                         </form>
                     </div>`;
             }
@@ -1274,7 +1316,7 @@
                             <h2 class="text-4xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
                             <p class="text-sm text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
                             <div class="pt-3 flex justify-center gap-3">
-                                <button id="exam-to-dash" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium">View Dashboard</button>
+                                <button id="student-exit-btn" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium">🔒 Admin Exit</button>
                                 <button id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
                             </div>
                         </div>
@@ -1307,7 +1349,10 @@
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1">
                         <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
-                        <span>Answered: ${answeredCount}/${ex.questions.length}</span>
+                        <div class="flex items-center gap-3">
+                            <span>Answered: ${answeredCount}/${ex.questions.length}</span>
+                            <button id="student-exit-btn" class="px-2.5 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-semibold">🔒 Admin Exit</button>
+                        </div>
                     </div>
 
                     <div class="imt-shell w-full">
@@ -1370,7 +1415,6 @@
         function submitActiveExam(forceByTimeout = false) {
             const ex = state.activeExam;
             if (!ex || ex.submitted) return;
-
             if (!forceByTimeout && Object.keys(ex.answers).length < ex.questions.length) return;
 
             clearInterval(state.examTimer);
@@ -1416,6 +1460,7 @@
                 }
 
                 const drawn = buildSetForStudent(student, false);
+                state.studentMode = true;
                 state.activeExam = {
                     studentId: student.id,
                     studentName: student.name,
@@ -1440,6 +1485,7 @@
                 render();
             });
 
+            document.getElementById('student-exit-btn')?.addEventListener('click', openAdminPinModal);
             document.querySelectorAll('[data-pick-opt]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.activeExam.answers[state.activeExam.currentIndex] = Number(btn.dataset.pickOpt);
@@ -1458,8 +1504,7 @@
             document.getElementById('exam-fim')?.addEventListener('click', () => {
                 openConfirmModal('Finish Exam (Fim)?', 'All 30 questions are answered. Submit your exam now?', () => submitActiveExam(false));
             });
-            document.getElementById('exam-to-dash')?.addEventListener('click', () => { state.activeExam = null; setView('dashboard'); });
-            document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; render(); });
+            document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; state.studentMode = false; render(); });
         }
 
         function render() {
@@ -1476,3 +1521,13 @@
                 case 'class-test': app.innerHTML = renderClassTest(); bindClassTest(); break;
                 case 'exam': app.innerHTML = renderExam(); bindExam(); break;
                 default: app.innerHTML = renderDashboard(); bindDashboard();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            render();
+        });
+    </script>
+</body>
+</html>
