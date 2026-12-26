@@ -25,7 +25,7 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            background: #f5f5f5;
+            background: #efefe6;
             color: #111827;
             border: 3px solid #9ca3af;
             border-radius: 6px;
@@ -35,7 +35,7 @@
         .imt-top-half {
             display: flex;
             flex-direction: row;
-            min-height: 410px;
+            min-height: 440px;
             background: #0018a8;
         }
         .imt-image-pane {
@@ -47,7 +47,7 @@
         }
         .imt-image-frame {
             width: 100%;
-            min-height: 382px;
+            min-height: 412px;
             background: #0d2299;
             border: 2px solid #ffffff;
             overflow: hidden;
@@ -117,36 +117,50 @@
             color: #111827;
             line-height: 1.3;
         }
+
+        /* Continuous, seamless IMT options panel (no gaps or heavy boxes) */
         .imt-options-wrap {
-            background: #f8f9fa;
-            padding: 12px 18px 10px 18px;
+            background: #efefe6;
+            padding: 0;
             display: flex;
             flex-direction: column;
-            gap: 9px;
-            border-top: 2px solid #e5e7eb;
+            gap: 0;
+            border-top: 1px solid #d4d4c8;
         }
         .imt-option-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f1f2ec;
-            border: 1.5px solid #d5d7cc;
-            padding: 8px 14px 8px 18px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #d8d8cc;
+            border-left: 4px solid transparent;
+            padding: 10px 18px;
             cursor: pointer;
             transition: background 0.12s, border-color 0.12s;
             width: 100%;
             text-align: left;
-            min-height: 54px;
+            min-height: 58px;
         }
-        .imt-option-row:hover { background: #eef2ff; }
-        .imt-option-row.selected { background: #e8eeff; border-color: #0018a8; }
-        .imt-option-row.correct-highlight { background: #dcfce7; border-color: #16a34a; }
-        .imt-option-row.wrong-highlight { background: #fee2e2; border-color: #dc2626; }
+        .imt-option-row:last-child { border-bottom: none; }
+        .imt-option-row:hover { background: rgba(0, 24, 168, 0.04); }
+        .imt-option-row.selected {
+            background: rgba(0, 24, 168, 0.06);
+            border-left-color: #0018a8;
+        }
+        .imt-option-row.correct-highlight {
+            background: rgba(22, 163, 74, 0.10);
+            border-left-color: #16a34a;
+        }
+        .imt-option-row.wrong-highlight {
+            background: rgba(220, 38, 38, 0.10);
+            border-left-color: #dc2626;
+        }
         .imt-opt-letter {
             font-size: 2.15rem;
             font-weight: 800;
             color: #1f2937;
-            width: 44px;
+            width: 46px;
             line-height: 1;
             flex-shrink: 0;
         }
@@ -162,8 +176,8 @@
         .imt-checkbox {
             width: 38px;
             height: 38px;
-            border: 2.5px solid #374151;
-            background: #ffffff;
+            border: 2.5px solid #0018a8;
+            background: #fbfbe6;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -173,38 +187,52 @@
             flex-shrink: 0;
             margin-left: 16px;
         }
+        .imt-option-row.correct-highlight .imt-checkbox {
+            border-color: #16a34a;
+            color: #15803d;
+        }
+        .imt-option-row.wrong-highlight .imt-checkbox {
+            border-color: #dc2626;
+            color: #b91c1c;
+        }
 
-        /* Single-row bottom bar with sharp IMT corner arrow triangles */
+        /* Single-row bottom bar with SVG IMT corner arrows */
         .imt-bottom-bar {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            padding: 8px 14px 18px 14px;
-            background: #f3f4f6;
-            border-top: 1px solid #d1d5db;
-            gap: 8px;
-            min-height: 88px;
+            padding: 10px 14px 20px 14px;
+            background: #efefe6;
+            border-top: 1px solid #d4d4c8;
+            gap: 10px;
+            min-height: 96px;
         }
         .imt-arrow-btn {
             position: relative;
-            width: 72px;
-            height: 66px;
-            background: #0018a8;
-            color: #38bdf8;
-            font-size: 1.4rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 92px;
+            height: 76px;
+            background: transparent;
             border: none;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.1s, opacity 0.15s;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.12s, opacity 0.15s;
         }
-        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); background: #0023db; }
-        .imt-arrow-btn:disabled { opacity: 0.25; cursor: default; }
-        .imt-arrow-left { clip-path: polygon(100% 0%, 0% 50%, 100% 100%); padding-left: 20px; }
-        .imt-arrow-right { clip-path: polygon(0% 0%, 100% 50%, 0% 100%); padding-right: 20px; }
+        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.03); }
+        .imt-arrow-btn:disabled { opacity: 0.28; cursor: default; }
+        .imt-arrow-num {
+            position: relative;
+            z-index: 1;
+            color: #38bdf8;
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .imt-arrow-left .imt-arrow-num { padding-left: 16px; }
+        .imt-arrow-right .imt-arrow-num { padding-right: 16px; }
 
         .imt-strip-scroll {
             display: flex;
@@ -216,7 +244,7 @@
             overflow-y: hidden;
             scrollbar-width: none;
             flex: 1;
-            padding: 2px 4px 16px 4px;
+            padding: 4px 4px 22px 4px;
         }
         .imt-strip-scroll::-webkit-scrollbar { display: none; }
 
@@ -237,26 +265,33 @@
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
-        .imt-nav-num.review-right { color: #15803d; background: #dcfce7; }
-        .imt-nav-num.review-wrong { color: #b91c1c; background: #fee2e2; }
+        .imt-nav-num.review-right { color: #15803d; background: rgba(22, 163, 74, 0.14); }
+        .imt-nav-num.review-wrong { color: #b91c1c; background: rgba(220, 38, 38, 0.14); }
         .imt-nav-num.current::after {
             content: "▲";
             position: absolute;
-            bottom: -17px;
-            font-size: 16px;
+            bottom: -20px;
+            font-size: 20px;
             color: #0018a8;
+        }
+        .imt-right-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
         .imt-fim-btn {
             background: #16a34a;
             color: #ffffff;
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            padding: 10px 22px;
+            padding: 6px 24px;
             border-radius: 6px;
             border: 2px solid #15803d;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
-            flex-shrink: 0;
+            width: 92px;
         }
         .imt-fim-btn:hover { background: #15803d; }
 
@@ -264,7 +299,7 @@
             .imt-top-half { flex-direction: column; min-height: auto; }
             .imt-image-pane, .imt-question-pane { width: 100%; }
             .imt-image-pane { padding: 10px; }
-            .imt-image-frame { min-height: 240px; }
+            .imt-image-frame { min-height: 260px; }
             .imt-question-pane { border-left: none; border-top: 5px solid #f59e0b; }
         }
     </style>
@@ -294,7 +329,7 @@
         <div class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 id="modal-title" class="text-lg font-bold text-white">Confirm Action</h3>
             <p id="modal-message" class="text-sm text-gray-300"></p>
-            <div class="flex justify-end gap-3 pt-2">
+            <div id="modal-actions" class="flex justify-end gap-3 pt-2">
                 <button id="modal-cancel" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">Cancel</button>
                 <button id="modal-confirm" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">Confirm</button>
             </div>
@@ -371,6 +406,13 @@
             if (studentId) url.searchParams.set('code', studentId);
             else url.searchParams.delete('code');
             return url.toString();
+        }
+
+        function imtArrowSvg(dir) {
+            const points = dir === 'left'
+                ? '90,4 16,32 Q6,38 16,44 L90,72 Q92,72 92,69 L92,7 Q92,4 90,4 Z'
+                : '2,4 Q0,4 0,7 L0,69 Q0,72 2,72 L76,44 Q86,38 76,32 L2,4 Z';
+            return `<svg viewBox="0 0 92 76" class="w-full h-full fill-[#0018a8] stroke-[#0018a8]" stroke-width="3" stroke-linejoin="round" style="position:absolute;inset:0;"><path d="${points}"/></svg>`;
         }
 
         const initialMode = getTabMode();
@@ -503,16 +545,25 @@
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
         }
 
-        function openConfirmModal(title, message, onConfirm) {
+        function openConfirmModal(title, message, onConfirm, options = {}) {
             const overlay = document.getElementById('modal-overlay');
+            const actions = document.getElementById('modal-actions');
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-message').textContent = message;
+
+            const confirmLabel = options.confirmText || 'Confirm';
+            const cancelLabel = options.cancelText || 'Cancel';
+            const confirmCls = options.confirmClass || 'bg-red-600 hover:bg-red-500 text-white';
+            const cancelCls = options.cancelClass || 'bg-gray-700 hover:bg-gray-600 text-white';
+
+            actions.innerHTML = `
+                <button id="modal-cancel" class="px-5 py-2.5 rounded-lg ${cancelCls} text-sm font-bold transition">${cancelLabel}</button>
+                <button id="modal-confirm" class="px-5 py-2.5 rounded-lg ${confirmCls} text-sm font-bold transition">${confirmLabel}</button>
+            `;
             overlay.classList.remove('hidden');
 
             const cleanup = () => {
                 overlay.classList.add('hidden');
-                document.getElementById('modal-cancel').onclick = null;
-                document.getElementById('modal-confirm').onclick = null;
             };
             document.getElementById('modal-cancel').onclick = cleanup;
             document.getElementById('modal-confirm').onclick = () => { cleanup(); onConfirm(); };
@@ -1193,12 +1244,12 @@
                         </div>
 
                         <div class="imt-bottom-bar">
-                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
+                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
                             <div class="imt-strip-scroll">
                                 ${filtered.map((q, i) => `
                                     <button type="button" data-class-jump="${i}" class="imt-nav-num ${state.classAnswers[q.id] !== undefined ? 'answered' : 'unanswered'} ${i === state.classIndex ? 'current' : ''}">${i + 1}</button>`).join('')}
                             </div>
-                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
+                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
                         </div>
                     </div>
                 </div>`;
@@ -1279,7 +1330,7 @@
             document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
-        // 9. EXAM TAB (?mode=exam) with IMT-Shell Review
+        // 9. EXAM TAB (?mode=exam) with Top-to-Bottom IMT-Shell Review
         function renderExam() {
             if (!state.activeExam) {
                 return `
@@ -1302,14 +1353,9 @@
             if (ex.submitted) {
                 const pct = Math.round((ex.score / ex.questions.length) * 100);
                 const pass = pct >= 70;
-                const rIdx = Math.min(Math.max(0, ex.reviewIndex || 0), ex.questions.length - 1);
-                const q = ex.questions[rIdx];
-                const picked = ex.answers[rIdx];
-                const prevNum = rIdx > 0 ? rIdx : '';
-                const nextNum = rIdx < ex.questions.length - 1 ? rIdx + 2 : '';
 
                 return `
-                    <div class="space-y-3">
+                    <div class="space-y-6">
                         <div class="bg-[#252f3e] border ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${pass ? 'EXAM PASSED' : 'EXAM FAILED'}</span>
@@ -1319,58 +1365,53 @@
                             <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
                         </div>
 
-                        <div class="imt-shell w-full">
-                            <div class="imt-top-half">
-                                <div class="imt-image-pane">
-                                    <div class="imt-image-frame">
-                                        ${q.image
-                                            ? `<img src="${escapeHtml(q.image)}" alt="Question ${rIdx + 1}">`
-                                            : `<div class="text-white/80 text-center p-6">
-                                                <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(q.topic || 'General')}</span>
-                                                <p class="text-sm">No image for Question #${rIdx + 1}</p>
-                                            </div>`}
-                                    </div>
-                                </div>
-                                <div class="imt-question-pane">
-                                    <div class="imt-header-strip">
-                                        <div class="imt-serial-block">${rIdx + 1}</div>
-                                        <div class="bg-[#0018a8] text-amber-300 text-xs font-extrabold px-4 py-2 rounded-bl-2xl uppercase">Review</div>
-                                    </div>
-                                    <div class="imt-question-box">
-                                        <h3 class="imt-question-text">${escapeHtml(q.text)}</h3>
-                                        ${q.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-400 rounded p-2.5 mt-3"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="imt-options-wrap">
-                                ${(q.options || []).map((opt, oi) => {
-                                    const isPicked = picked === oi;
-                                    const isCorrect = oi === q.correct;
-                                    const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'wrong-highlight' : '');
-                                    const mark = isCorrect ? '✓' : (isPicked ? 'X' : '');
-                                    return `
-                                        <div class="imt-option-row ${rowCls}" style="cursor:default;">
-                                            <div class="flex items-center">
-                                                <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
-                                                <span class="imt-opt-text">${escapeHtml(opt)}</span>
+                        <div class="space-y-6">
+                            ${ex.questions.map((q, rIdx) => {
+                                const picked = ex.answers[rIdx];
+                                const right = picked === q.correct;
+                                return `
+                                    <div class="imt-shell w-full">
+                                        <div class="imt-top-half">
+                                            <div class="imt-image-pane">
+                                                <div class="imt-image-frame">
+                                                    ${q.image
+                                                        ? `<img src="${escapeHtml(q.image)}" alt="Question ${rIdx + 1}">`
+                                                        : `<div class="text-white/80 text-center p-6">
+                                                            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(q.topic || 'General')}</span>
+                                                            <p class="text-sm">No image for Question #${rIdx + 1}</p>
+                                                        </div>`}
+                                                </div>
                                             </div>
-                                            <div class="imt-checkbox">${mark}</div>
-                                        </div>`;
-                                }).join('')}
-                            </div>
+                                            <div class="imt-question-pane">
+                                                <div class="imt-header-strip">
+                                                    <div class="imt-serial-block">${rIdx + 1}</div>
+                                                    <div class="${right ? 'bg-green-700 text-white' : 'bg-red-700 text-white'} text-xs font-extrabold px-4 py-2 rounded-bl-2xl uppercase">${right ? 'Correct' : 'Wrong'}</div>
+                                                </div>
+                                                <div class="imt-question-box">
+                                                    <h3 class="imt-question-text">${escapeHtml(q.text)}</h3>
+                                                    ${q.explanation ? `<p class="text-xs text-green-950 bg-green-100/80 border border-green-400 rounded p-2.5 mt-3"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+                                                </div>
+                                            </div>
+                                        </div>
 
-                            <div class="imt-bottom-bar">
-                                <button type="button" id="review-prev" ${rIdx === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
-                                <div class="imt-strip-scroll">
-                                    ${ex.questions.map((item, i) => {
-                                        const right = ex.answers[i] === item.correct;
-                                        const cls = (right ? 'review-right' : 'review-wrong') + (i === rIdx ? ' current' : '');
-                                        return `<button type="button" data-review-jump="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
-                                    }).join('')}
-                                </div>
-                                <button type="button" id="review-next" ${rIdx >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
-                            </div>
+                                        <div class="imt-options-wrap">
+                                            ${(q.options || []).map((opt, oi) => {
+                                                const isPicked = picked === oi;
+                                                const isCorrect = oi === q.correct;
+                                                const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'wrong-highlight' : '');
+                                                const mark = isCorrect ? '✓' : (isPicked ? 'X' : '');
+                                                return `
+                                                    <div class="imt-option-row ${rowCls}" style="cursor:default;">
+                                                        <div class="flex items-center">
+                                                            <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
+                                                            <span class="imt-opt-text">${escapeHtml(opt)}</span>
+                                                        </div>
+                                                        <div class="imt-checkbox">${mark}</div>
+                                                    </div>`;
+                                            }).join('')}
+                                        </div>
+                                    </div>`;
+                            }).join('')}
                         </div>
                     </div>`;
             }
@@ -1427,7 +1468,7 @@
                         </div>
 
                         <div class="imt-bottom-bar">
-                            <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
+                            <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
                             <div class="imt-strip-scroll">
                                 ${ex.questions.map((_, i) => {
                                     const isAns = ex.answers[i] !== undefined;
@@ -1435,9 +1476,9 @@
                                     return `<button type="button" data-jump-q="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
                                 }).join('')}
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
+                            <div class="imt-right-stack">
                                 ${allAnswered ? `<button type="button" id="exam-fim" class="imt-fim-btn">Fim</button>` : ''}
-                                <button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
+                                <button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
                             </div>
                         </div>
                     </div>
@@ -1455,7 +1496,6 @@
             ex.questions.forEach((q, i) => { if (ex.answers[i] === q.correct) score++; });
             ex.score = score;
             ex.submitted = true;
-            ex.reviewIndex = 0;
 
             const student = state.studentIds.find(s => s.id === ex.studentId);
             if (student) {
@@ -1481,6 +1521,7 @@
             saveState();
             showToast(`Exam submitted! Score: ${score}/${ex.questions.length}`);
             render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function bindExam() {
@@ -1501,7 +1542,6 @@
                     questions: drawn,
                     answers: {},
                     currentIndex: 0,
-                    reviewIndex: 0,
                     remaining: EXAM_DURATION_SECONDS,
                     submitted: false,
                     score: 0
@@ -1534,29 +1574,19 @@
                 if (state.activeExam.currentIndex < state.activeExam.questions.length - 1) { state.activeExam.currentIndex++; render(); }
             });
             document.getElementById('exam-fim')?.addEventListener('click', () => {
-                openConfirmModal('Finish Exam (Fim)?', 'All 30 questions are answered. Submit your exam now?', () => submitActiveExam(false));
+                openConfirmModal(
+                    'Fim',
+                    'Submeter o exame?',
+                    () => submitActiveExam(false),
+                    {
+                        confirmText: 'Sim',
+                        cancelText: 'Não',
+                        confirmClass: 'bg-green-600 hover:bg-green-500 text-white',
+                        cancelClass: 'bg-red-600 hover:bg-red-500 text-white'
+                    }
+                );
             });
             document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; render(); });
-
-            document.querySelectorAll('[data-review-jump]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    if (!state.activeExam) return;
-                    state.activeExam.reviewIndex = Number(btn.dataset.reviewJump);
-                    render();
-                });
-            });
-            document.getElementById('review-prev')?.addEventListener('click', () => {
-                if (state.activeExam && state.activeExam.reviewIndex > 0) {
-                    state.activeExam.reviewIndex--;
-                    render();
-                }
-            });
-            document.getElementById('review-next')?.addEventListener('click', () => {
-                if (state.activeExam && state.activeExam.reviewIndex < state.activeExam.questions.length - 1) {
-                    state.activeExam.reviewIndex++;
-                    render();
-                }
-            });
         }
 
         function render() {
