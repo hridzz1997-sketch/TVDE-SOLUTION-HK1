@@ -463,12 +463,12 @@
                         </div>
 
                         <div class="space-y-3">
-                            <label class="block text-xs font-semibold text-gray-300 uppercase">Answer Options (Select the correct one)</label>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase">Answer Options (A &amp; B required; C &amp; D optional)</label>
                             ${OPTION_LETTERS.map((l, i) => `
                                 <div class="flex items-center gap-3">
                                     <input type="radio" name="q-correct-radio" value="${i}" ${q.correct === i ? 'checked' : ''} class="w-4 h-4 accent-green-500 cursor-pointer" title="Mark Option ${l} as correct">
                                     <span class="w-7 text-sm font-bold text-green-400">${l}.</span>
-                                    <input id="q-opt-${i}" type="text" required value="${escapeHtml(q.options?.[i] || '')}" placeholder="Option ${l}" class="flex-1 px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm focus:outline-none focus:border-green-500">
+                                    <input id="q-opt-${i}" type="text" ${i < 2 ? 'required' : ''} value="${escapeHtml(q.options?.[i] || '')}" placeholder="Option ${l}${i >= 2 ? ' (optional)' : ''}" class="flex-1 px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm focus:outline-none focus:border-green-500">
                                 </div>`).join('')}
                         </div>
 
@@ -551,12 +551,27 @@
                 const topic = document.getElementById('q-topic').value.trim() || 'General';
                 const text = document.getElementById('q-text').value.trim();
                 const image = (document.getElementById('q-image-data')?.value || document.getElementById('q-image-url')?.value || '').trim();
-                const options = [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim());
-                const correct = Number(sel.value);
+                const rawOptions = [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim());
+                const selectedCorrect = Number(sel.value);
+
+                // Keep only non-empty options, mapping the selected correct index safely
+                const options = [];
+                let correct = 0;
+                rawOptions.forEach((opt, idx) => {
+                    if (opt !== '') {
+                        if (idx === selectedCorrect) correct = options.length;
+                        options.push(opt);
+                    }
+                });
+
                 const explanation = document.getElementById('q-explanation').value.trim();
 
-                if (!text || options.some(o => !o)) {
-                    showToast('Please fill in the question and all 4 options.', 'error');
+                if (!text || options.length < 2) {
+                    showToast('Please enter the question and at least 2 options (A and B).', 'error');
+                    return;
+                }
+                if (!rawOptions[selectedCorrect]) {
+                    showToast(`You selected Option ${OPTION_LETTERS[selectedCorrect]} as correct, but it is empty.`, 'error');
                     return;
                 }
 
