@@ -19,10 +19,9 @@
         ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
 
-        /* 11-inch Mac / iPad IMT-style Exam & Class Shell */
+        /* 11-inch IMT-style Exam & Class Shell */
         .imt-shell {
-            max-width: 1120px;
-            min-height: 640px;
+            max-width: 1160px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -36,19 +35,19 @@
         .imt-top-half {
             display: flex;
             flex-direction: row;
-            min-height: 330px;
+            min-height: 410px;
             background: #0018a8;
         }
         .imt-image-pane {
             width: 56%;
-            padding: 12px 0 12px 12px;
+            padding: 14px 0 14px 14px;
             background: #0018a8;
             display: flex;
             align-items: stretch;
         }
         .imt-image-frame {
             width: 100%;
-            min-height: 306px;
+            min-height: 382px;
             background: #0d2299;
             border: 2px solid #ffffff;
             overflow: hidden;
@@ -106,24 +105,24 @@
             flex-shrink: 0;
         }
         .imt-question-box {
-            padding: 10px 24px 20px 22px;
+            padding: 8px 24px 20px 22px;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }
         .imt-question-text {
-            font-size: 1.4rem;
+            font-size: 1.42rem;
             font-weight: 700;
             color: #111827;
-            line-height: 1.32;
+            line-height: 1.3;
         }
         .imt-options-wrap {
             background: #f8f9fa;
-            padding: 14px 18px 10px 18px;
+            padding: 12px 18px 10px 18px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
             border-top: 2px solid #e5e7eb;
         }
         .imt-option-row {
@@ -131,7 +130,7 @@
             align-items: center;
             justify-content: space-between;
             background: #f1f2ec;
-            border: 1px solid #d5d7cc;
+            border: 1.5px solid #d5d7cc;
             padding: 8px 14px 8px 18px;
             cursor: pointer;
             transition: background 0.12s, border-color 0.12s;
@@ -142,6 +141,7 @@
         .imt-option-row:hover { background: #eef2ff; }
         .imt-option-row.selected { background: #e8eeff; border-color: #0018a8; }
         .imt-option-row.correct-highlight { background: #dcfce7; border-color: #16a34a; }
+        .imt-option-row.wrong-highlight { background: #fee2e2; border-color: #dc2626; }
         .imt-opt-letter {
             font-size: 2.15rem;
             font-weight: 800;
@@ -151,6 +151,8 @@
             flex-shrink: 0;
         }
         .imt-option-row.selected .imt-opt-letter { color: #0018a8; }
+        .imt-option-row.correct-highlight .imt-opt-letter { color: #15803d; }
+        .imt-option-row.wrong-highlight .imt-opt-letter { color: #b91c1c; }
         .imt-opt-text {
             font-size: 1.15rem;
             font-weight: 600;
@@ -165,29 +167,31 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.9rem;
+            font-size: 1.85rem;
             font-weight: 900;
             color: #0018a8;
             flex-shrink: 0;
             margin-left: 16px;
         }
+
+        /* Single-row bottom bar with sharp IMT corner arrow triangles */
         .imt-bottom-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 14px 14px 14px;
+            padding: 8px 14px 18px 14px;
             background: #f3f4f6;
             border-top: 1px solid #d1d5db;
-            gap: 10px;
-            min-height: 82px;
+            gap: 8px;
+            min-height: 88px;
         }
         .imt-arrow-btn {
             position: relative;
-            width: 64px;
-            height: 62px;
+            width: 72px;
+            height: 66px;
             background: #0018a8;
             color: #38bdf8;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -197,32 +201,49 @@
             flex-shrink: 0;
             transition: transform 0.1s, opacity 0.15s;
         }
-        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.05); background: #0023db; }
-        .imt-arrow-btn:disabled { opacity: 0.28; cursor: default; }
-        .imt-arrow-left { clip-path: polygon(100% 0%, 0% 50%, 100% 100%); padding-left: 18px; }
-        .imt-arrow-right { clip-path: polygon(0% 0%, 100% 50%, 0% 100%); padding-right: 18px; }
+        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); background: #0023db; }
+        .imt-arrow-btn:disabled { opacity: 0.25; cursor: default; }
+        .imt-arrow-left { clip-path: polygon(100% 0%, 0% 50%, 100% 100%); padding-left: 20px; }
+        .imt-arrow-right { clip-path: polygon(0% 0%, 100% 50%, 0% 100%); padding-right: 20px; }
+
+        .imt-strip-scroll {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            flex: 1;
+            padding: 2px 4px 16px 4px;
+        }
+        .imt-strip-scroll::-webkit-scrollbar { display: none; }
+
         .imt-nav-num {
             min-width: 24px;
             height: 26px;
             font-size: 0.85rem;
             font-weight: 800;
             border-radius: 4px;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             position: relative;
             background: transparent;
             border: none;
+            flex-shrink: 0;
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
+        .imt-nav-num.review-right { color: #15803d; background: #dcfce7; }
+        .imt-nav-num.review-wrong { color: #b91c1c; background: #fee2e2; }
         .imt-nav-num.current::after {
             content: "▲";
             position: absolute;
-            bottom: -16px;
-            font-size: 15px;
+            bottom: -17px;
+            font-size: 16px;
             color: #0018a8;
         }
         .imt-fim-btn {
@@ -243,20 +264,21 @@
             .imt-top-half { flex-direction: column; min-height: auto; }
             .imt-image-pane, .imt-question-pane { width: 100%; }
             .imt-image-pane { padding: 10px; }
+            .imt-image-frame { min-height: 240px; }
             .imt-question-pane { border-left: none; border-top: 5px solid #f59e0b; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- ADMIN TOP NAVIGATION BAR (Hidden in Student Mode) -->
+    <!-- ADMIN TOP NAVIGATION BAR (Hidden on standalone ?mode=class / ?mode=exam tabs) -->
     <header id="admin-header" class="bg-[#111720] border-b border-gray-800 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6">
             <div class="flex items-center justify-between h-14 gap-3">
                 <div class="flex items-center gap-3 shrink-0">
                     <span class="text-white font-extrabold tracking-tight text-lg">TVDE <span class="text-green-500">Admin</span></span>
                 </div>
-                <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1"></nav>
+                <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto py-1"></nav>
             </div>
         </div>
     </header>
@@ -279,24 +301,10 @@
         </div>
     </div>
 
-    <!-- ADMIN PIN UNLOCK MODAL -->
-    <div id="pin-overlay" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <form id="pin-form" class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <h3 class="text-lg font-bold text-white">Admin Exit</h3>
-            <p class="text-xs text-gray-300">Enter Admin PIN to leave Student Mode and return to the Admin Panel.</p>
-            <input id="pin-input" type="password" inputmode="numeric" required placeholder="Admin PIN" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm text-center tracking-widest font-bold">
-            <div class="flex justify-end gap-3 pt-1">
-                <button type="button" id="pin-cancel" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium">Cancel</button>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Unlock Admin</button>
-            </div>
-        </form>
-    </div>
-
     <script>
         const EXAM_DURATION_SECONDS = 60 * 60;
         const EXAM_QUESTION_COUNT = 30;
         const MAX_ATTEMPTS_PER_SET = 5;
-        const ADMIN_PIN = '1234'; // Change this PIN anytime
         const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
         const STORAGE_KEY = 'tvde_platform_state_v2';
 
@@ -351,9 +359,26 @@
             };
         }
 
+        function getTabMode() {
+            const params = new URLSearchParams(window.location.search);
+            const mode = (params.get('mode') || '').toLowerCase();
+            return (mode === 'class' || mode === 'exam') ? mode : 'admin';
+        }
+
+        function buildModeUrl(mode, studentId = '') {
+            const url = new URL(window.location.href);
+            url.searchParams.set('mode', mode);
+            if (studentId) url.searchParams.set('code', studentId);
+            else url.searchParams.delete('code');
+            return url.toString();
+        }
+
+        const initialMode = getTabMode();
+        const initialCode = (new URLSearchParams(window.location.search).get('code') || '').trim().toUpperCase();
+
         const state = {
-            view: 'dashboard',
-            studentMode: false, // When true, hides Admin header & tabs
+            tabMode: initialMode, // 'admin' | 'class' | 'exam'
+            view: initialMode === 'class' ? 'class' : initialMode === 'exam' ? 'exam' : 'dashboard',
             questions: [...STARTER_QUESTIONS],
             studentIds: [
                 createDefaultStudent('TVDE-1001', 'Carlos Silva'),
@@ -366,7 +391,7 @@
             classSearch: '',
             classTopic: 'All',
             classIndex: 0,
-            classAccessCode: '',
+            classAccessCode: initialCode,
             classAnswers: {},
             showAllAnswers: false,
             classTest: { questions: [], answers: {}, submitted: false }
@@ -493,40 +518,6 @@
             document.getElementById('modal-confirm').onclick = () => { cleanup(); onConfirm(); };
         }
 
-        function openAdminPinModal() {
-            const overlay = document.getElementById('pin-overlay');
-            const input = document.getElementById('pin-input');
-            const form = document.getElementById('pin-form');
-            const cancel = document.getElementById('pin-cancel');
-            input.value = '';
-            overlay.classList.remove('hidden');
-            setTimeout(() => input.focus(), 50);
-
-            const close = () => {
-                overlay.classList.add('hidden');
-                form.onsubmit = null;
-                cancel.onclick = null;
-            };
-
-            cancel.onclick = close;
-            form.onsubmit = (e) => {
-                e.preventDefault();
-                if (input.value.trim() === ADMIN_PIN) {
-                    close();
-                    clearInterval(state.examTimer);
-                    state.activeExam = null;
-                    state.studentMode = false;
-                    state.view = 'dashboard';
-                    render();
-                    showToast('Returned to Admin Panel', 'info');
-                } else {
-                    showToast('Wrong Admin PIN', 'error');
-                    input.value = '';
-                    input.focus();
-                }
-            };
-        }
-
         function findStudentByCode(code) {
             const norm = String(code || '').trim().toUpperCase();
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
@@ -551,17 +542,15 @@
             return chosen;
         }
 
+        function openModeTab(mode, studentId = '') {
+            const url = buildModeUrl(mode, studentId);
+            const win = window.open(url, '_blank', 'noopener');
+            if (!win) window.location.href = url;
+        }
+
         function setView(viewName) {
-            if (state.view === 'exam' && viewName !== 'exam' && state.activeExam && !state.activeExam.submitted) {
-                openConfirmModal('Leave Active Exam?', 'Your current 60-minute exam progress will be lost if you leave.', () => {
-                    clearInterval(state.examTimer);
-                    state.activeExam = null;
-                    state.studentMode = false;
-                    state.view = viewName;
-                    render();
-                });
-                return;
-            }
+            if (viewName === 'class') return openModeTab('class', state.classAccessCode);
+            if (viewName === 'exam') return openModeTab('exam', state.activeExam?.studentId || '');
             state.view = viewName;
             if (viewName !== 'add-question') state.editingQuestionId = null;
             render();
@@ -575,14 +564,14 @@
             { id: 'student-ids', label: 'Student IDs' },
             { id: 'students', label: 'Students' },
             { id: 'distribution', label: 'Q. Distribution' },
-            { id: 'class', label: 'Class' },
+            { id: 'class', label: 'Class ↗', external: true },
             { id: 'class-test', label: 'Class Test' },
-            { id: 'exam', label: 'Exam Start', accent: true }
+            { id: 'exam', label: 'Exam Start ↗', accent: true, external: true }
         ];
 
         function renderNav() {
             const header = document.getElementById('admin-header');
-            if (state.studentMode) {
+            if (state.tabMode !== 'admin') {
                 header.classList.add('hidden');
                 return;
             }
@@ -594,7 +583,7 @@
                 const cls = active
                     ? 'bg-green-500 text-[#0f172a] font-bold shadow'
                     : item.accent
-                        ? 'bg-green-700/80 hover:bg-green-600 text-white font-semibold'
+                        ? 'bg-green-700/85 hover:bg-green-600 text-white font-semibold'
                         : 'text-gray-300 hover:text-white hover:bg-gray-800 font-medium';
                 return `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition ${cls}">${item.label}</button>`;
             }).join('');
@@ -611,7 +600,7 @@
             const passed = state.sessions.filter(s => s.score / s.total >= 0.7).length;
 
             const rows = state.sessions.length === 0
-                ? `<tr><td colspan="7" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Exam Start</strong> to take a 30-question (60-minute) exam.</td></tr>`
+                ? `<tr><td colspan="7" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Open Exam Tab</strong> to launch a 30-question (60-minute) exam in a new tab.</td></tr>`
                 : [...state.sessions].reverse().map(s => {
                     const pct = Math.round((s.score / s.total) * 100);
                     const ok = pct >= 70;
@@ -657,7 +646,10 @@
                     <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
                         <div class="px-5 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                             <h2 class="font-bold text-lg">Recent Exam Sessions</h2>
-                            <button id="dash-start-exam" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Start 60-Min Exam</button>
+                            <div class="flex gap-2">
+                                <button id="dash-open-class" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Open Class Tab ↗</button>
+                                <button id="dash-start-exam" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Open Exam Tab ↗</button>
+                            </div>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
@@ -680,7 +672,8 @@
         }
 
         function bindDashboard() {
-            document.getElementById('dash-start-exam')?.addEventListener('click', () => setView('exam'));
+            document.getElementById('dash-open-class')?.addEventListener('click', () => openModeTab('class'));
+            document.getElementById('dash-start-exam')?.addEventListener('click', () => openModeTab('exam'));
         }
 
         // 2. QUESTIONS BANK
@@ -937,6 +930,8 @@
                         <td class="px-4 py-3">${statusBadge}</td>
                         <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
                             <button data-copy-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-medium">Copy</button>
+                            <button data-open-class-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium">Class ↗</button>
+                            <button data-open-exam-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-green-600 hover:bg-green-500 text-white text-xs font-medium">Exam ↗</button>
                             <button data-rotate-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium">Rotate Set</button>
                             <button data-reissue-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">New Code</button>
                             <button data-del-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-medium">Delete</button>
@@ -948,7 +943,7 @@
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h1 class="text-xl font-bold text-white">Student IDs &amp; Set Rotation</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Admin PIN to exit Student Mode: <strong>${ADMIN_PIN}</strong></span>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Rule: Same set up to ${MAX_ATTEMPTS_PER_SET} times per ID, then auto-rotates.</span>
                     </div>
                     <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
                         <div class="flex-1 min-w-[200px]">
@@ -990,6 +985,12 @@
             });
             document.querySelectorAll('[data-copy-id]').forEach(btn => {
                 btn.addEventListener('click', () => copyTextSafe(btn.dataset.copyId));
+            });
+            document.querySelectorAll('[data-open-class-id]').forEach(btn => {
+                btn.addEventListener('click', () => openModeTab('class', btn.dataset.openClassId));
+            });
+            document.querySelectorAll('[data-open-exam-id]').forEach(btn => {
+                btn.addEventListener('click', () => openModeTab('exam', btn.dataset.openExamId));
             });
             document.querySelectorAll('[data-rotate-id]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1098,7 +1099,7 @@
                 </div>`;
         }
 
-        // 7. CLASS MODE (Separated Student Page with Admin Exit PIN)
+        // 7. CLASS MODE (Standalone Tab ?mode=class)
         function renderClass() {
             const topics = ['All', ...new Set(state.questions.map(q => q.topic || 'General'))];
             const filtered = state.questions.filter(q => {
@@ -1107,37 +1108,30 @@
                 return matchTopic && matchText;
             });
 
-            if (!state.studentMode) {
+            const verifiedStudent = findStudentByCode(state.classAccessCode);
+            if (!verifiedStudent) {
                 return `
                     <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
                         <div class="text-center space-y-1">
-                            <h1 class="text-2xl font-extrabold text-white">Class Study Mode</h1>
-                            <p class="text-sm text-gray-300">Enter a valid Student ID to launch the separate fullscreen Class page.</p>
+                            <h1 class="text-2xl font-extrabold text-white">Class Study Tab</h1>
+                            <p class="text-sm text-gray-300">Enter a valid Student ID to open Class Study.</p>
                         </div>
                         <form id="start-class-form" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
-                                <input id="class-entry-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                                <input id="class-entry-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.classAccessCode)}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition">Enter Class Page (Student Mode)</button>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition">Start Class Study</button>
                         </form>
                     </div>`;
             }
 
             if (!filtered.length) {
-                return `
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center">
-                            <h1 class="text-xl font-bold text-white">Class Mode</h1>
-                            <button id="student-exit-btn" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Admin Exit</button>
-                        </div>
-                        <p class="text-gray-400 text-sm">No matching questions found.</p>
-                    </div>`;
+                return `<div class="space-y-4"><h1 class="text-xl font-bold text-white">Class Mode</h1><p class="text-gray-400 text-sm">No matching questions found.</p></div>`;
             }
 
             if (state.classIndex >= filtered.length) state.classIndex = 0;
             const cur = filtered[state.classIndex];
-            const student = findStudentByCode(state.classAccessCode);
             const pickedOpt = state.classAnswers[cur.id];
             const prevNum = state.classIndex > 0 ? state.classIndex : '';
             const nextNum = state.classIndex < filtered.length - 1 ? state.classIndex + 2 : '';
@@ -1145,15 +1139,15 @@
             return `
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
-                        <span class="font-semibold text-white">Class Study • ${student ? `${escapeHtml(student.name)} (${escapeHtml(student.id)})` : 'Student'}</span>
-                        <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold text-white shrink-0">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-36">
                             <select id="class-topic" class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs">
                                 ${topics.map(t => `<option value="${escapeHtml(t)}" ${state.classTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
                             </select>
                             <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold">
                                 ${state.showAllAnswers ? 'Hide Answers' : 'Show Answers'}
                             </button>
-                            <button id="student-exit-btn" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-semibold">🔒 Admin Exit</button>
                         </div>
                     </div>
 
@@ -1199,12 +1193,12 @@
                         </div>
 
                         <div class="imt-bottom-bar">
-                            <button id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
-                            <div class="flex flex-wrap items-center justify-center gap-1 pb-3 flex-1 max-h-24 overflow-y-auto">
+                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
+                            <div class="imt-strip-scroll">
                                 ${filtered.map((q, i) => `
                                     <button type="button" data-class-jump="${i}" class="imt-nav-num ${state.classAnswers[q.id] !== undefined ? 'answered' : 'unanswered'} ${i === state.classIndex ? 'current' : ''}">${i + 1}</button>`).join('')}
                             </div>
-                            <button id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
+                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
                         </div>
                     </div>
                 </div>`;
@@ -1217,11 +1211,10 @@
                 const found = findStudentByCode(code);
                 if (!found) return showToast('Invalid or inactive Student ID.', 'error');
                 state.classAccessCode = found.id;
-                state.studentMode = true;
                 render();
             });
-            document.getElementById('student-exit-btn')?.addEventListener('click', openAdminPinModal);
             document.getElementById('toggle-answers-btn')?.addEventListener('click', () => { state.showAllAnswers = !state.showAllAnswers; render(); });
+            document.getElementById('class-search')?.addEventListener('input', (e) => { state.classSearch = e.target.value; state.classIndex = 0; render(); });
             document.getElementById('class-topic')?.addEventListener('change', (e) => { state.classTopic = e.target.value; state.classIndex = 0; render(); });
             document.querySelectorAll('[data-class-opt-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1286,7 +1279,7 @@
             document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
-        // 9. EXAM START (Separated Student Page with Admin Exit PIN)
+        // 9. EXAM TAB (?mode=exam) with IMT-Shell Review
         function renderExam() {
             if (!state.activeExam) {
                 return `
@@ -1298,9 +1291,9 @@
                         <form id="start-exam-form" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
-                                <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                                <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(initialCode || state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Launch Exam (Student Mode)</button>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Begin Exam</button>
                         </form>
                     </div>`;
             }
@@ -1309,31 +1302,75 @@
             if (ex.submitted) {
                 const pct = Math.round((ex.score / ex.questions.length) * 100);
                 const pass = pct >= 70;
+                const rIdx = Math.min(Math.max(0, ex.reviewIndex || 0), ex.questions.length - 1);
+                const q = ex.questions[rIdx];
+                const picked = ex.answers[rIdx];
+                const prevNum = rIdx > 0 ? rIdx : '';
+                const nextNum = rIdx < ex.questions.length - 1 ? rIdx + 2 : '';
+
                 return `
-                    <div class="max-w-3xl mx-auto space-y-5">
-                        <div class="bg-[#252f3e] border ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl p-6 text-center space-y-2">
-                            <p class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${pass ? 'EXAM PASSED' : 'EXAM FAILED'}</p>
-                            <h2 class="text-4xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
-                            <p class="text-sm text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
-                            <div class="pt-3 flex justify-center gap-3">
-                                <button id="student-exit-btn" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium">🔒 Admin Exit</button>
-                                <button id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
+                    <div class="space-y-3">
+                        <div class="bg-[#252f3e] border ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${pass ? 'EXAM PASSED' : 'EXAM FAILED'}</span>
+                                <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
+                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
                             </div>
+                            <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
                         </div>
-                        <div class="space-y-3">
-                            ${ex.questions.map((q, i) => {
-                                const picked = ex.answers[i];
-                                const isRight = picked === q.correct;
-                                return `
-                                    <div class="bg-[#2c3645] border ${isRight ? 'border-green-600/60' : 'border-red-600/60'} rounded-xl p-4">
-                                        <p class="text-sm font-semibold text-white">${i + 1}. ${escapeHtml(q.text)}</p>
-                                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question image" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-600 object-contain bg-[#141a22]" onerror="this.style.display='none'">` : ''}
-                                        <p class="text-xs mt-1.5 ${isRight ? 'text-green-400' : 'text-red-400'}">
-                                            Your answer: ${picked !== undefined ? `${OPTION_LETTERS[picked]}. ${escapeHtml(q.options[picked])}` : 'Not answered'}
-                                            ${!isRight ? ` — Correct: ${OPTION_LETTERS[q.correct]}. ${escapeHtml(q.options[q.correct])}` : ''}
-                                        </p>
-                                    </div>`;
-                            }).join('')}
+
+                        <div class="imt-shell w-full">
+                            <div class="imt-top-half">
+                                <div class="imt-image-pane">
+                                    <div class="imt-image-frame">
+                                        ${q.image
+                                            ? `<img src="${escapeHtml(q.image)}" alt="Question ${rIdx + 1}">`
+                                            : `<div class="text-white/80 text-center p-6">
+                                                <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(q.topic || 'General')}</span>
+                                                <p class="text-sm">No image for Question #${rIdx + 1}</p>
+                                            </div>`}
+                                    </div>
+                                </div>
+                                <div class="imt-question-pane">
+                                    <div class="imt-header-strip">
+                                        <div class="imt-serial-block">${rIdx + 1}</div>
+                                        <div class="bg-[#0018a8] text-amber-300 text-xs font-extrabold px-4 py-2 rounded-bl-2xl uppercase">Review</div>
+                                    </div>
+                                    <div class="imt-question-box">
+                                        <h3 class="imt-question-text">${escapeHtml(q.text)}</h3>
+                                        ${q.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-400 rounded p-2.5 mt-3"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="imt-options-wrap">
+                                ${(q.options || []).map((opt, oi) => {
+                                    const isPicked = picked === oi;
+                                    const isCorrect = oi === q.correct;
+                                    const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'wrong-highlight' : '');
+                                    const mark = isCorrect ? '✓' : (isPicked ? 'X' : '');
+                                    return `
+                                        <div class="imt-option-row ${rowCls}" style="cursor:default;">
+                                            <div class="flex items-center">
+                                                <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
+                                                <span class="imt-opt-text">${escapeHtml(opt)}</span>
+                                            </div>
+                                            <div class="imt-checkbox">${mark}</div>
+                                        </div>`;
+                                }).join('')}
+                            </div>
+
+                            <div class="imt-bottom-bar">
+                                <button type="button" id="review-prev" ${rIdx === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
+                                <div class="imt-strip-scroll">
+                                    ${ex.questions.map((item, i) => {
+                                        const right = ex.answers[i] === item.correct;
+                                        const cls = (right ? 'review-right' : 'review-wrong') + (i === rIdx ? ' current' : '');
+                                        return `<button type="button" data-review-jump="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
+                                    }).join('')}
+                                </div>
+                                <button type="button" id="review-next" ${rIdx >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
+                            </div>
                         </div>
                     </div>`;
             }
@@ -1349,10 +1386,7 @@
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1">
                         <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
-                        <div class="flex items-center gap-3">
-                            <span>Answered: ${answeredCount}/${ex.questions.length}</span>
-                            <button id="student-exit-btn" class="px-2.5 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-semibold">🔒 Admin Exit</button>
-                        </div>
+                        <span>Answered: ${answeredCount}/${ex.questions.length}</span>
                     </div>
 
                     <div class="imt-shell w-full">
@@ -1394,15 +1428,13 @@
 
                         <div class="imt-bottom-bar">
                             <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" title="Previous">${prevNum}</button>
-
-                            <div class="flex flex-wrap items-center justify-center gap-1 pb-3 flex-1">
+                            <div class="imt-strip-scroll">
                                 ${ex.questions.map((_, i) => {
                                     const isAns = ex.answers[i] !== undefined;
                                     const cls = (isAns ? 'answered' : 'unanswered') + (i === ex.currentIndex ? ' current' : '');
                                     return `<button type="button" data-jump-q="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
                                 }).join('')}
                             </div>
-
                             <div class="flex items-center gap-2 shrink-0">
                                 ${allAnswered ? `<button type="button" id="exam-fim" class="imt-fim-btn">Fim</button>` : ''}
                                 <button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" title="Next">${nextNum}</button>
@@ -1423,6 +1455,7 @@
             ex.questions.forEach((q, i) => { if (ex.answers[i] === q.correct) score++; });
             ex.score = score;
             ex.submitted = true;
+            ex.reviewIndex = 0;
 
             const student = state.studentIds.find(s => s.id === ex.studentId);
             if (student) {
@@ -1460,7 +1493,6 @@
                 }
 
                 const drawn = buildSetForStudent(student, false);
-                state.studentMode = true;
                 state.activeExam = {
                     studentId: student.id,
                     studentName: student.name,
@@ -1469,6 +1501,7 @@
                     questions: drawn,
                     answers: {},
                     currentIndex: 0,
+                    reviewIndex: 0,
                     remaining: EXAM_DURATION_SECONDS,
                     submitted: false,
                     score: 0
@@ -1485,7 +1518,6 @@
                 render();
             });
 
-            document.getElementById('student-exit-btn')?.addEventListener('click', openAdminPinModal);
             document.querySelectorAll('[data-pick-opt]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.activeExam.answers[state.activeExam.currentIndex] = Number(btn.dataset.pickOpt);
@@ -1504,7 +1536,27 @@
             document.getElementById('exam-fim')?.addEventListener('click', () => {
                 openConfirmModal('Finish Exam (Fim)?', 'All 30 questions are answered. Submit your exam now?', () => submitActiveExam(false));
             });
-            document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; state.studentMode = false; render(); });
+            document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; render(); });
+
+            document.querySelectorAll('[data-review-jump]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!state.activeExam) return;
+                    state.activeExam.reviewIndex = Number(btn.dataset.reviewJump);
+                    render();
+                });
+            });
+            document.getElementById('review-prev')?.addEventListener('click', () => {
+                if (state.activeExam && state.activeExam.reviewIndex > 0) {
+                    state.activeExam.reviewIndex--;
+                    render();
+                }
+            });
+            document.getElementById('review-next')?.addEventListener('click', () => {
+                if (state.activeExam && state.activeExam.reviewIndex < state.activeExam.questions.length - 1) {
+                    state.activeExam.reviewIndex++;
+                    render();
+                }
+            });
         }
 
         function render() {
@@ -1525,8 +1577,24 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            render();
+            try {
+                loadState();
+                render();
+            } catch (err) {
+                console.error('TVDE render error:', err);
+                const app = document.getElementById('app');
+                if (app) {
+                    app.innerHTML = `<div class="max-w-xl mx-auto mt-10 bg-red-950/70 border border-red-500 rounded-xl p-5 text-sm text-red-100 space-y-2">
+                        <p class="font-bold">Render error</p>
+                        <p class="font-mono text-xs break-all">${escapeHtml(err && err.message ? err.message : String(err))}</p>
+                        <button id="reset-local-state" class="mt-2 px-3 py-1.5 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Reset Saved Data &amp; Reload</button>
+                    </div>`;
+                    document.getElementById('reset-local-state')?.addEventListener('click', () => {
+                        localStorage.removeItem(STORAGE_KEY);
+                        location.reload();
+                    });
+                }
+            }
         });
     </script>
 </body>
