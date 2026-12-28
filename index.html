@@ -33,7 +33,7 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
         }
 
-        /* Top half: Blue curved backdrop + soft yellow bottom arc + cream question card + timer circle */
+        /* Top half: Blue curved backdrop + golden-yellow rim + cream question card + timer circle */
         .imt-top-half {
             position: relative;
             background: #fdfdee;
@@ -83,7 +83,7 @@
             width: 100%;
             height: 100%;
             min-height: 325px;
-            background: #0018e0;
+            background: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -168,7 +168,7 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            min-height: 236px;
+            min-height: 252px;
             gap: 0;
         }
         .imt-option-row {
@@ -183,10 +183,10 @@
             transition: background 0.12s;
             width: 100%;
             text-align: left;
-            min-height: 56px;
+            min-height: 60px;
         }
         .imt-option-spacer {
-            min-height: 56px;
+            min-height: 60px;
             border-bottom: 1px solid #dcdcb8;
             background: transparent;
             pointer-events: none;
@@ -499,8 +499,8 @@
             return `
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
                     <rect width="1120" height="365" fill="#fdfdee"/>
-                    <path d="M0,0 L875,0 C820,180 655,322 385,346 C205,362 78,336 0,295 Z" fill="#f5e69a"/>
-                    <path d="M0,0 L852,0 C802,168 650,305 385,331 C205,348 80,322 0,282 Z" fill="#0018e0"/>
+                    <path d="M0,0 L945,0 C895,198 730,336 435,358 C225,372 90,348 0,316 Z" fill="#f2b729"/>
+                    <path d="M0,0 L912,0 C866,184 712,318 425,342 C218,358 86,334 0,302 Z" fill="#0018e0"/>
                     ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#f2a922"/>` : ''}
                 </svg>`;
         }
