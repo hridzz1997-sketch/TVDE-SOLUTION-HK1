@@ -76,7 +76,7 @@
             border: none;
             border-radius: 4px;
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-            background: #0018e0;
+            background: #1220b8;
             display: block;
         }
         .imt-left-logo-panel {
@@ -131,7 +131,7 @@
             margin-right: -4px;
         }
         .imt-class-badge {
-            background: #0018e0;
+            background: #1220b8;
             color: #f3e59b;
             font-size: 0.72rem;
             font-weight: 700;
@@ -141,6 +141,7 @@
             letter-spacing: 0.05em;
             margin-top: 10px;
             border: 1.5px solid #e6d57a;
+            white-space: nowrap;
         }
         .imt-question-card {
             background: rgba(247, 244, 228, 0.88);
@@ -192,8 +193,8 @@
             pointer-events: none;
         }
         .imt-options-wrap > :last-child { border-bottom: none; }
-        .imt-option-row:hover { background: rgba(0, 24, 224, 0.04); }
-        .imt-option-row.selected { background: rgba(0, 24, 224, 0.06); }
+        .imt-option-row:hover { background: rgba(18, 32, 184, 0.04); }
+        .imt-option-row.selected { background: rgba(18, 32, 184, 0.06); }
         .imt-option-row.correct-highlight { background: rgba(22, 163, 74, 0.08); }
 
         /* Non-bold letters: black when unselected, blue when selected */
@@ -208,7 +209,7 @@
             transition: color 0.12s;
         }
         .imt-option-row.selected .imt-opt-letter {
-            color: #0018e0;
+            color: #1220b8;
         }
         .imt-opt-text-box {
             flex: 1;
@@ -223,7 +224,7 @@
             line-height: 1.3;
         }
         .imt-option-row.selected .imt-opt-text-box {
-            border-color: #0018e0;
+            border-color: #1220b8;
             background: #eff2ff;
         }
         .imt-checkbox {
@@ -251,8 +252,8 @@
         }
         .imt-arrow-btn {
             position: relative;
-            width: 74px;
-            height: 64px;
+            width: 70px;
+            height: 62px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -277,17 +278,17 @@
             position: relative;
             z-index: 1;
             color: #00e5ff;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 600;
             line-height: 1;
         }
-        .imt-arrow-left .imt-arrow-num { padding-left: 14px; }
-        .imt-arrow-right .imt-arrow-num { padding-right: 14px; }
+        .imt-arrow-left .imt-arrow-num { padding-left: 10px; }
+        .imt-arrow-right .imt-arrow-num { padding-right: 10px; }
         .imt-fim-arrow .imt-arrow-num {
             color: #ffffff;
             font-size: 1.05rem;
             font-weight: 800;
-            padding-right: 14px;
+            padding-right: 10px;
             letter-spacing: 0.02em;
         }
 
@@ -320,7 +321,7 @@
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
-        .imt-nav-num.current { color: #0018e0; font-weight: 600; }
+        .imt-nav-num.current { color: #1220b8; font-weight: 600; }
         .imt-nav-num.current::after {
             content: "";
             position: absolute;
@@ -331,7 +332,7 @@
             height: 0;
             border-left: 18px solid transparent;
             border-right: 18px solid transparent;
-            border-bottom: 26px solid #0018e0;
+            border-bottom: 26px solid #1220b8;
         }
 
         .imt-right-stack {
@@ -340,8 +341,8 @@
             align-items: flex-end;
             justify-content: flex-end;
             flex-shrink: 0;
-            width: 74px;
-            height: 64px;
+            width: 70px;
+            height: 62px;
         }
 
         /* Darker High-Contrast Post-Exam Review Cards */
@@ -481,48 +482,40 @@
         function imtLogoSvg(size = 'large') {
             if (size === 'small') {
                 return `
-                    <svg viewBox="0 0 240 140" width="210" height="122" class="max-w-full h-auto" aria-label="IMT Logo">
+                    <svg viewBox="0 0 240 132" width="210" height="116" class="max-w-full h-auto" aria-label="IMT Logo">
                         <defs>
-                            <filter id="imtCardShadowSm" x="-18%" y="-18%" width="136%" height="136%">
-                                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.32"/>
+                            <filter id="imtCardShadowSm" x="-16%" y="-16%" width="132%" height="136%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.26"/>
                             </filter>
                         </defs>
                         <g filter="url(#imtCardShadowSm)">
-                            <rect x="10" y="8" width="220" height="120" rx="14" fill="#1724d6"/>
-                            <path d="M16,86 C65,126 175,126 224,86 L224,114 C224,122 218,128 210,128 L30,128 C22,128 16,122 16,114 Z" fill="#f2b729"/>
-                            <path d="M14,80 C65,120 175,120 226,80 L226,108 C226,116 220,122 212,122 L28,122 C20,122 14,116 14,108 Z" fill="#1724d6"/>
-                            <path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#ff1b2d"/>
-                            <path d="M22,62 C22,50 33,42 45,42 C56,42 66,49 74,56 C82,63 91,64 98,57" fill="none" stroke="#00d86c" stroke-width="18" stroke-linecap="round"/>
-                            <path d="M26,88 C38,80 51,78 63,86 C75,94 86,94 95,85" fill="none" stroke="#00d2ff" stroke-width="16" stroke-linecap="round"/>
-                            <rect x="104" y="38" width="18" height="62" rx="6" fill="#00b7e8"/>
-                            <circle cx="113" cy="21" r="10" fill="#00b7e8"/>
-                            <text x="128" y="99" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="84" fill="#00b7e8" letter-spacing="-5">mt</text>
+                            <rect x="10" y="8" width="220" height="114" rx="12" fill="#1422c4"/>
+                            <path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#e6192b"/>
+                            <path d="M22,62 C22,50 33,42 45,42 C56,42 66,49 74,56 C82,63 91,64 98,57" fill="none" stroke="#00c462" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M26,88 C38,80 51,78 63,86 C75,94 86,94 95,85" fill="none" stroke="#00a8de" stroke-width="16" stroke-linecap="round"/>
+                            <rect x="104" y="38" width="18" height="62" rx="6" fill="#00a3dc"/>
+                            <circle cx="113" cy="21" r="10" fill="#00a3dc"/>
+                            <text x="128" y="99" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="84" fill="#00a3dc" letter-spacing="-5">mt</text>
                         </g>
                     </svg>`;
             }
             return `
-                <svg viewBox="0 0 540 315" width="540" height="315" class="w-full h-full max-w-none" aria-label="IMT Logo">
+                <svg viewBox="0 0 540 300" width="540" height="300" class="w-full h-full max-w-none" aria-label="IMT Logo">
                     <defs>
-                        <filter id="imtCardShadow" x="-16%" y="-16%" width="132%" height="136%">
-                            <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#000000" flood-opacity="0.34"/>
-                        </filter>
-                        <filter id="imtEmblemSoft" x="-12%" y="-12%" width="124%" height="124%">
-                            <feGaussianBlur stdDeviation="1.4"/>
+                        <filter id="imtCardShadow" x="-14%" y="-14%" width="128%" height="132%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.28"/>
                         </filter>
                     </defs>
                     <g filter="url(#imtCardShadow)">
-                        <path d="M12,12 L528,12 L528,238 C405,302 135,302 12,238 Z" fill="#f3b828"/>
-                        <path d="M12,12 L528,12 L528,224 C405,288 135,288 12,224 Z" fill="#1827d8"/>
-                        <g filter="url(#imtEmblemSoft)">
-                            <path d="M56,66 C56,43 76,29 102,29 L142,29 C168,29 186,45 186,66 C186,87 168,103 142,103 L102,103 C76,103 56,89 56,66 Z" fill="#ff1b2d"/>
-                            <path d="M40,136 C40,109 64,92 92,92 C117,92 139,108 158,123 C177,138 196,141 212,126" fill="none" stroke="#00d86c" stroke-width="40" stroke-linecap="round"/>
-                            <path d="M50,196 C76,178 106,172 134,190 C162,208 187,208 206,187" fill="none" stroke="#00d2ff" stroke-width="38" stroke-linecap="round"/>
-                            <rect x="234" y="88" width="44" height="142" rx="14" fill="#00b4e6"/>
-                            <circle cx="256" cy="48" r="24" fill="#00b4e6"/>
-                            <text x="292" y="226" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="198" fill="#00b4e6" letter-spacing="-11">mt</text>
-                        </g>
-                        <text x="238" y="254" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="19" fill="#d9eefc">Instituto da</text>
-                        <text x="238" y="274" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="19" fill="#d9eefc">Mobilidade e dos Transportes, I.P.</text>
+                        <path d="M12,10 L528,10 L528,226 C405,278 135,278 12,226 Z" fill="#1422c4"/>
+                        <path d="M56,64 C56,42 76,28 102,28 L142,28 C168,28 186,44 186,64 C186,85 168,101 142,101 L102,101 C76,101 56,87 56,64 Z" fill="#e6192b"/>
+                        <path d="M40,132 C40,106 64,90 92,90 C117,90 139,106 158,121 C177,136 196,139 212,124" fill="none" stroke="#00c462" stroke-width="38" stroke-linecap="round"/>
+                        <path d="M50,190 C76,173 106,167 134,185 C162,202 187,202 206,182" fill="none" stroke="#00a8de" stroke-width="36" stroke-linecap="round"/>
+                        <rect x="234" y="84" width="42" height="136" rx="13" fill="#00a3dc"/>
+                        <circle cx="255" cy="46" r="22" fill="#00a3dc"/>
+                        <text x="290" y="216" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="184" fill="#00a3dc" letter-spacing="-10">mt</text>
+                        <text x="234" y="242" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#cfe6f7">Instituto da</text>
+                        <text x="234" y="261" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#cfe6f7">Mobilidade e dos Transportes, I.P.</text>
                     </g>
                 </svg>`;
         }
@@ -532,19 +525,19 @@
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                         <filter id="imtCurveBlur" x="-15%" y="-15%" width="130%" height="130%">
-                            <feGaussianBlur stdDeviation="7"/>
+                            <feGaussianBlur stdDeviation="5"/>
                         </filter>
                     </defs>
                     <rect width="1120" height="365" fill="#f7f4e4"/>
-                    <path d="M0,0 L930,0 C875,205 715,340 420,360 C215,374 86,348 0,318 Z" fill="#f2b729" filter="url(#imtCurveBlur)"/>
-                    <path d="M0,0 L895,0 C845,188 695,322 410,344 C208,358 82,334 0,304 Z" fill="#0018e0"/>
-                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#f2a922"/>` : ''}
+                    <path d="M0,0 L925,0 C872,202 712,336 418,356 C214,370 86,346 0,316 Z" fill="#e5ad24" filter="url(#imtCurveBlur)"/>
+                    <path d="M0,0 L892,0 C844,186 694,318 408,340 C206,354 82,332 0,302 Z" fill="#1220b8"/>
+                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#e5a220"/>` : ''}
                 </svg>`;
         }
 
         function imtArrowSvg(dir, variant = 'blue') {
-            const fill = variant === 'green' ? '#16a34a' : '#0018e0';
-            const stroke = variant === 'green' ? '#14532d' : '#0018e0';
+            const fill = variant === 'green' ? '#16a34a' : '#1220b8';
+            const stroke = variant === 'green' ? '#14532d' : '#1220b8';
             if (dir === 'left') {
                 return `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="72,4 72,60 6,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
             }
@@ -552,7 +545,7 @@
         }
 
         function imtCheckboxX() {
-            return `<svg viewBox="0 0 32 32" width="30" height="30" aria-label="Selected"><line x1="5" y1="5" x2="27" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/><line x1="27" y1="5" x2="5" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/></svg>`;
+            return `<svg viewBox="0 0 32 32" width="30" height="30" aria-label="Selected"><line x1="5" y1="5" x2="27" y2="27" stroke="#1220b8" stroke-width="5.2" stroke-linecap="round"/><line x1="27" y1="5" x2="5" y2="27" stroke="#1220b8" stroke-width="5.2" stroke-linecap="round"/></svg>`;
         }
 
         function renderOptionSpacers(count) {
@@ -838,14 +831,12 @@
             const chosenEntries = [];
             const chosenIds = new Set();
 
-            // 1. Unseen questions first
             for (const q of unseenPool) {
                 if (chosenEntries.length >= targetCount) break;
                 chosenEntries.push({ id: q.id, source: 'unseen' });
                 chosenIds.add(q.id);
             }
 
-            // 2. Mistake-backfill when bank cannot satisfy all 30 unique unseen questions
             if (chosenEntries.length < targetCount) {
                 const missedEntries = Object.entries(student.missedCounts || {})
                     .map(([id, count]) => ({ id: Number(id), count: Number(count) || 0 }))
@@ -859,7 +850,6 @@
                 }
             }
 
-            // 3. Least-recently-seen fallback only if still short
             if (chosenEntries.length < targetCount) {
                 const shownMap = student.shownCounts || {};
                 const fallbackPool = [...state.questions]
@@ -1600,13 +1590,13 @@
             return `
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
-                        <div class="flex items-center gap-3">
-                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
-                            <span class="font-semibold text-white">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
+                        <div class="flex items-center gap-3 min-w-0">
+                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold shrink-0">← Admin</a>
+                            <span class="font-semibold text-white truncate">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-44">
-                            <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold">
+                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-40 sm:w-44">
+                            <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold whitespace-nowrap">
                                 ${state.showAllAnswers ? 'Hide Answers' : 'Show Answers'}
                             </button>
                         </div>
