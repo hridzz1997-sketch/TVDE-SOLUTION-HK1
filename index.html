@@ -19,113 +19,137 @@
         ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
 
-        /* 11-inch IMT-style Exam & Class Shell */
+        /* Exact IMT Monitor Shell (matches reference photo) */
         .imt-shell {
-            max-width: 1160px;
+            max-width: 1120px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            background: #efefe6;
+            background: #fdfdee;
             color: #111827;
             border: 3px solid #9ca3af;
             border-radius: 6px;
             overflow: hidden;
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
         }
+
+        /* Top half: Blue curved backdrop + yellow bottom arc + cream question card + top-right blue timer circle */
         .imt-top-half {
-            display: flex;
-            flex-direction: row;
-            min-height: 440px;
-            background: #0018a8;
-        }
-        .imt-image-pane {
-            width: 56%;
-            padding: 14px 0 14px 14px;
-            background: #0018a8;
-            display: flex;
-            align-items: stretch;
-        }
-        .imt-image-frame {
-            width: 100%;
-            min-height: 412px;
-            background: #0d2299;
-            border: 2px solid #ffffff;
+            position: relative;
+            background: #fdfdee;
+            min-height: 365px;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        .imt-image-frame img {
+        .imt-blue-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            display: block;
+            pointer-events: none;
+            z-index: 0;
         }
-        .imt-question-pane {
-            width: 44%;
-            background: #fbfbe6;
-            border-left: 6px solid #f59e0b;
-            display: flex;
-            flex-direction: column;
+        .imt-top-content {
             position: relative;
-        }
-        .imt-header-strip {
+            z-index: 2;
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            min-height: 98px;
+            flex-direction: row;
+            align-items: stretch;
+            min-height: 365px;
+            padding: 16px 20px 26px 24px;
+            gap: 18px;
         }
-        .imt-serial-block {
-            background: #0018a8;
-            color: #38bdf8;
-            min-width: 145px;
-            height: 98px;
+        .imt-left-pane {
+            width: 52%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.6rem;
-            font-weight: 800;
-            border-bottom-right-radius: 56px;
-            line-height: 1;
-            letter-spacing: -1px;
+            padding-bottom: 18px;
         }
-        .imt-timer-circle {
-            background: #f59e0b;
-            color: #dc2626;
-            border-bottom-left-radius: 100%;
-            display: flex;
-            align-items: flex-start;
-            justify-content: flex-end;
-            padding: 16px 22px 0 0;
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1;
-            width: 118px;
-            height: 102px;
-            flex-shrink: 0;
+        .imt-left-photo {
+            width: 100%;
+            max-height: 290px;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            background: #0014d4;
         }
-        .imt-question-box {
-            padding: 8px 24px 20px 22px;
-            flex: 1;
+        .imt-right-pane {
+            width: 48%;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }
+        .imt-right-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 92px;
+            padding-right: 6px;
+        }
+        .imt-serial-num {
+            color: #00d8ff;
+            font-size: 4.1rem;
+            font-weight: 900;
+            line-height: 1;
+            padding-left: 24px;
+            padding-top: 4px;
+            letter-spacing: -1.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+        .imt-timer-badge {
+            width: 108px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff1a1a;
+            font-size: 3.1rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-top: -10px;
+            margin-right: -4px;
+        }
+        .imt-class-badge {
+            background: #0018e0;
+            color: #ffd400;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 12px;
+            border: 2px solid #ffd400;
+        }
+        .imt-question-card {
+            background: #fbfbe2;
+            border: 1.5px solid #d4d4b0;
+            border-radius: 6px;
+            padding: 18px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+            margin-top: 8px;
+            min-height: 210px;
+        }
         .imt-question-text {
-            font-size: 1.42rem;
-            font-weight: 700;
+            font-size: 1.48rem;
+            font-weight: 600;
             color: #111827;
-            line-height: 1.3;
+            line-height: 1.32;
         }
 
-        /* Continuous, seamless IMT options panel (no gaps or heavy boxes) */
+        /* Seamless A-D options rows (matches reference photo) */
         .imt-options-wrap {
-            background: #efefe6;
-            padding: 0;
+            background: #fdfdee;
+            padding: 6px 16px 6px 16px;
             display: flex;
             flex-direction: column;
             gap: 0;
-            border-top: 1px solid #d4d4c8;
         }
         .imt-option-row {
             display: flex;
@@ -133,84 +157,72 @@
             justify-content: space-between;
             background: transparent;
             border: none;
-            border-bottom: 1px solid #d8d8cc;
-            border-left: 4px solid transparent;
-            padding: 10px 18px;
+            border-bottom: 1px solid #d8d8bc;
+            padding: 7px 6px;
             cursor: pointer;
-            transition: background 0.12s, border-color 0.12s;
+            transition: background 0.12s;
             width: 100%;
             text-align: left;
-            min-height: 58px;
+            min-height: 54px;
         }
         .imt-option-row:last-child { border-bottom: none; }
-        .imt-option-row:hover { background: rgba(0, 24, 168, 0.04); }
-        .imt-option-row.selected {
-            background: rgba(0, 24, 168, 0.06);
-            border-left-color: #0018a8;
-        }
-        .imt-option-row.correct-highlight {
-            background: rgba(22, 163, 74, 0.10);
-            border-left-color: #16a34a;
-        }
-        .imt-option-row.wrong-highlight {
-            background: rgba(220, 38, 38, 0.10);
-            border-left-color: #dc2626;
-        }
+        .imt-option-row:hover { background: rgba(0, 24, 224, 0.05); }
+        .imt-option-row.selected { background: rgba(0, 24, 224, 0.07); }
+        .imt-option-row.correct-highlight { background: rgba(220, 38, 38, 0.09); }
         .imt-opt-letter {
-            font-size: 2.15rem;
+            font-size: 2.3rem;
             font-weight: 800;
-            color: #1f2937;
-            width: 46px;
+            color: #0018e0;
+            width: 52px;
             line-height: 1;
             flex-shrink: 0;
+            text-align: center;
         }
-        .imt-option-row.selected .imt-opt-letter { color: #0018a8; }
-        .imt-option-row.correct-highlight .imt-opt-letter { color: #15803d; }
-        .imt-option-row.wrong-highlight .imt-opt-letter { color: #b91c1c; }
-        .imt-opt-text {
+        .imt-opt-text-box {
+            flex: 1;
+            background: #f6f6e6;
+            border: 1px solid #dedec6;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin: 0 12px 0 4px;
             font-size: 1.15rem;
-            font-weight: 600;
+            font-weight: 500;
             color: #111827;
             line-height: 1.3;
         }
+        .imt-option-row.selected .imt-opt-text-box {
+            border-color: #0018e0;
+            background: #eff2ff;
+        }
         .imt-checkbox {
-            width: 38px;
-            height: 38px;
-            border: 2.5px solid #0018a8;
-            background: #fbfbe6;
+            width: 48px;
+            height: 44px;
+            border: 2.5px solid #1f2937;
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.85rem;
+            font-size: 2rem;
             font-weight: 900;
-            color: #0018a8;
+            color: #0018e0;
             flex-shrink: 0;
-            margin-left: 16px;
-        }
-        .imt-option-row.correct-highlight .imt-checkbox {
-            border-color: #16a34a;
-            color: #15803d;
-        }
-        .imt-option-row.wrong-highlight .imt-checkbox {
-            border-color: #dc2626;
-            color: #b91c1c;
+            border-radius: 2px;
         }
 
-        /* Single-row bottom bar with SVG IMT corner arrows */
+        /* Bottom bar: Blue corner triangles + strip + large blue triangle pointer + FIM above right arrow */
         .imt-bottom-bar {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            padding: 10px 14px 20px 14px;
-            background: #efefe6;
-            border-top: 1px solid #d4d4c8;
+            padding: 6px 14px 12px 14px;
+            background: #fdfdee;
             gap: 10px;
-            min-height: 96px;
+            min-height: 92px;
         }
         .imt-arrow-btn {
             position: relative;
-            width: 92px;
-            height: 76px;
+            width: 82px;
+            height: 70px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -228,13 +240,13 @@
             height: 100%;
             display: block;
         }
-        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.03); }
-        .imt-arrow-btn:disabled { opacity: 0.28; cursor: default; }
+        .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); }
+        .imt-arrow-btn:disabled { opacity: 0.25; cursor: default; }
         .imt-arrow-num {
             position: relative;
             z-index: 1;
-            color: #38bdf8;
-            font-size: 1.55rem;
+            color: #00e5ff;
+            font-size: 1.5rem;
             font-weight: 800;
             line-height: 1;
         }
@@ -244,23 +256,23 @@
         .imt-strip-scroll {
             display: flex;
             flex-wrap: nowrap;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            gap: 4px;
+            gap: 3px;
             overflow-x: auto;
             overflow-y: hidden;
             scrollbar-width: none;
             flex: 1;
-            padding: 4px 4px 22px 4px;
+            padding: 2px 4px 36px 4px;
         }
         .imt-strip-scroll::-webkit-scrollbar { display: none; }
 
         .imt-nav-num {
             min-width: 24px;
-            height: 26px;
-            font-size: 0.85rem;
+            height: 24px;
+            font-size: 0.88rem;
             font-weight: 800;
-            border-radius: 4px;
+            border-radius: 3px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -272,48 +284,109 @@
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
-        .imt-nav-num.review-right { color: #15803d; background: rgba(22, 163, 74, 0.14); }
-        .imt-nav-num.review-wrong { color: #b91c1c; background: rgba(220, 38, 38, 0.14); }
         .imt-nav-num.current::after {
-            content: "▲";
+            content: "";
             position: absolute;
-            bottom: -20px;
-            font-size: 20px;
-            color: #0018a8;
+            bottom: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 28px solid #0018e0;
         }
+
         .imt-right-stack {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             flex-shrink: 0;
         }
         .imt-fim-btn {
             background: #16a34a;
             color: #ffffff;
             font-size: 0.95rem;
-            font-weight: 800;
-            padding: 6px 24px;
+            font-weight: 900;
+            padding: 5px 0;
             border-radius: 6px;
-            border: 2px solid #15803d;
+            border: 2px solid #14532d;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
-            width: 92px;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.45);
+            width: 82px;
+            letter-spacing: 0.04em;
         }
         .imt-fim-btn:hover { background: #15803d; }
 
+        /* Darker High-Contrast Post-Exam Review Cards (matches image_35be3c.jpg) */
+        .res-card {
+            border-radius: 10px;
+            padding: 18px 20px;
+            border: 2px solid transparent;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            color: #111827;
+        }
+        .res-card.right {
+            background: #d9f2e1;
+            border-color: #22c55e;
+        }
+        .res-card.wrong {
+            background: #f9d8d8;
+            border-color: #ef4444;
+        }
+        .res-opt {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            gap: 10px;
+            border: 1.5px solid transparent;
+        }
+        .res-opt.neutral {
+            background: rgba(255, 255, 255, 0.65);
+            color: #374151;
+        }
+        .res-opt.correct-opt {
+            background: #bbf7d0;
+            border-color: #16a34a;
+            color: #052e16;
+            font-weight: 700;
+        }
+        .res-opt.wrong-opt {
+            background: #fecaca;
+            border-color: #dc2626;
+            color: #450a0a;
+            font-weight: 700;
+        }
+        .res-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .res-opt.neutral .res-letter { background: #9ca3af; color: #ffffff; }
+        .res-opt.correct-opt .res-letter { background: #15803d; color: #ffffff; }
+        .res-opt.wrong-opt .res-letter { background: #b91c1c; color: #ffffff; }
+
         @media (max-width: 860px) {
-            .imt-top-half { flex-direction: column; min-height: auto; }
-            .imt-image-pane, .imt-question-pane { width: 100%; }
-            .imt-image-pane { padding: 10px; }
-            .imt-image-frame { min-height: 260px; }
-            .imt-question-pane { border-left: none; border-top: 5px solid #f59e0b; }
+            .imt-top-content { flex-direction: column; padding: 14px; }
+            .imt-left-pane, .imt-right-pane { width: 100%; }
+            .imt-serial-num { padding-left: 0; font-size: 3rem; }
+            .imt-timer-badge { width: 84px; height: 70px; font-size: 2.3rem; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- ADMIN TOP NAVIGATION BAR (Hidden on standalone ?mode=class / ?mode=exam tabs) -->
+    <!-- ADMIN TOP NAVIGATION BAR -->
     <header id="admin-header" class="bg-[#111720] border-b border-gray-800 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6">
             <div class="flex items-center justify-between h-14 gap-3">
@@ -331,11 +404,11 @@
     <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- CUSTOM CONFIRM MODAL -->
+    <!-- CUSTOM CONFIRM / MISSED-QUESTIONS MODAL -->
     <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-        <div class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4">
             <h3 id="modal-title" class="text-lg font-bold text-white">Confirm Action</h3>
-            <p id="modal-message" class="text-sm text-gray-300"></p>
+            <div id="modal-message" class="text-sm text-gray-200 max-h-[60vh] overflow-y-auto"></div>
             <div id="modal-actions" class="flex justify-end gap-3 pt-2">
                 <button id="modal-cancel" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">Cancel</button>
                 <button id="modal-confirm" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">Confirm</button>
@@ -346,9 +419,9 @@
     <script>
         const EXAM_DURATION_SECONDS = 60 * 60;
         const EXAM_QUESTION_COUNT = 30;
-        const MAX_ATTEMPTS_PER_SET = 5;
+        const MAX_ATTEMPTS_PER_SET = 10;
         const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
-        const STORAGE_KEY = 'tvde_platform_state_v2';
+        const STORAGE_KEY = 'tvde_platform_state_v3';
 
         const STARTER_QUESTIONS = [
             { id: 1, topic: 'Legislation', text: 'What is the maximum valid duration of a TVDE driver certificate in Portugal?', image: '', options: ['2 years', '5 years', '10 years', 'Lifetime'], correct: 1, explanation: 'The TVDE driver certificate is valid for 5 years and is renewable.' },
@@ -388,6 +461,46 @@
             { id: 35, topic: 'Customer Service', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
+        /* Inline IMT vector logo matching reference photo */
+        function imtLogoSvg(size = 'large') {
+            const w = size === 'small' ? 190 : 380;
+            const h = size === 'small' ? 130 : 215;
+            return `
+                <svg viewBox="0 0 380 215" width="${w}" height="${h}" class="max-w-full h-auto" aria-label="IMT Logo">
+                    <path d="M22,38 C22,22 36,12 52,12 L78,12 C94,12 106,24 106,38 C106,52 94,64 78,64 L52,64 C36,64 22,54 22,38 Z" fill="#ff0022"/>
+                    <path d="M12,86 C12,68 28,56 46,56 C62,56 76,66 88,76 C100,86 112,88 122,78 C130,70 130,54 118,48" fill="none" stroke="#00e066" stroke-width="28" stroke-linecap="round"/>
+                    <path d="M18,128 C34,116 54,112 72,124 C90,136 106,136 118,122" fill="none" stroke="#00d8ff" stroke-width="26" stroke-linecap="round"/>
+                    <rect x="136" y="54" width="32" height="106" rx="10" fill="#00c8ff"/>
+                    <circle cx="152" cy="24" r="18" fill="#00c8ff"/>
+                    <text x="178" y="160" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="146" fill="#00c8ff" letter-spacing="-8">mt</text>
+                    <text x="138" y="182" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">Instituto da</text>
+                    <text x="138" y="200" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">Mobilidade e</text>
+                    <text x="138" y="214" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">dos Transportes, I.P.</text>
+                </svg>`;
+        }
+
+        /* Blue curved oval top backdrop with yellow arc & top-right blue circle */
+        function imtTopBgSvg(showTimerCircle = true) {
+            return `
+                <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
+                    <rect width="1120" height="365" fill="#fdfdee"/>
+                    <path d="M0,0 L865,0 C815,175 660,315 390,342 C210,360 80,335 0,295 Z" fill="#ffd400"/>
+                    <path d="M0,0 L852,0 C802,168 650,305 385,331 C205,348 80,322 0,282 Z" fill="#0018e0"/>
+                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#0018e0"/>` : ''}
+                </svg>`;
+        }
+
+        function imtArrowSvg(dir) {
+            if (dir === 'left') {
+                return `<svg viewBox="0 0 82 70" width="82" height="70" aria-hidden="true"><polygon points="80,4 80,66 8,35" fill="#0018e0" stroke="#0018e0" stroke-width="5" stroke-linejoin="round"/></svg>`;
+            }
+            return `<svg viewBox="0 0 82 70" width="82" height="70" aria-hidden="true"><polygon points="2,4 2,66 74,35" fill="#0018e0" stroke="#0018e0" stroke-width="5" stroke-linejoin="round"/></svg>`;
+        }
+
+        function imtCheckboxX() {
+            return `<span style="color:#0018e0;font-weight:900;font-size:2.1rem;line-height:1;">X</span>`;
+        }
+
         function createDefaultStudent(id, name) {
             return {
                 id,
@@ -397,6 +510,7 @@
                 attemptsOnCurrentSet: 0,
                 currentSetIds: [],
                 usedQuestionIds: [],
+                missedCounts: {},
                 active: true
             };
         }
@@ -415,24 +529,18 @@
             return url.toString();
         }
 
-        function imtArrowSvg(dir) {
-            if (dir === 'left') {
-                return `
-                    <svg viewBox="0 0 92 76" width="92" height="76" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
-                        <polygon points="92,4 92,72 10,38" fill="#0018a8" stroke="#0018a8" stroke-width="6" stroke-linejoin="round"/>
-                    </svg>`;
-            }
-            return `
-                <svg viewBox="0 0 92 76" width="92" height="76" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
-                    <polygon points="0,4 0,72 82,38" fill="#0018a8" stroke="#0018a8" stroke-width="6" stroke-linejoin="round"/>
-                </svg>`;
+        function getAdminUrl() {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('mode');
+            url.searchParams.delete('code');
+            return url.toString();
         }
 
         const initialMode = getTabMode();
         const initialCode = (new URLSearchParams(window.location.search).get('code') || '').trim().toUpperCase();
 
         const state = {
-            tabMode: initialMode, // 'admin' | 'class' | 'exam'
+            tabMode: initialMode,
             view: initialMode === 'class' ? 'class' : initialMode === 'exam' ? 'exam' : 'dashboard',
             questions: [...STARTER_QUESTIONS],
             studentIds: [
@@ -478,6 +586,7 @@
                         attemptsOnCurrentSet: s.attemptsOnCurrentSet || 0,
                         currentSetIds: Array.isArray(s.currentSetIds) ? s.currentSetIds : [],
                         usedQuestionIds: Array.isArray(s.usedQuestionIds) ? s.usedQuestionIds : [],
+                        missedCounts: (s.missedCounts && typeof s.missedCounts === 'object') ? s.missedCounts : {},
                         active: s.active !== false
                     }));
                 }
@@ -558,11 +667,18 @@
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
         }
 
-        function openConfirmModal(title, message, onConfirm, options = {}) {
+        function openConfirmModal(title, messageHtml, onConfirm, options = {}) {
             const overlay = document.getElementById('modal-overlay');
             const actions = document.getElementById('modal-actions');
             document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal-message').innerHTML = messageHtml;
+
+            if (options.infoOnly) {
+                actions.innerHTML = `<button id="modal-cancel" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition">Close</button>`;
+                overlay.classList.remove('hidden');
+                document.getElementById('modal-cancel').onclick = () => overlay.classList.add('hidden');
+                return;
+            }
 
             const confirmLabel = options.confirmText || 'Confirm';
             const cancelLabel = options.cancelText || 'Cancel';
@@ -575,9 +691,7 @@
             `;
             overlay.classList.remove('hidden');
 
-            const cleanup = () => {
-                overlay.classList.add('hidden');
-            };
+            const cleanup = () => overlay.classList.add('hidden');
             document.getElementById('modal-cancel').onclick = cleanup;
             document.getElementById('modal-confirm').onclick = () => { cleanup(); onConfirm(); };
         }
@@ -587,6 +701,7 @@
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
         }
 
+        /* Guarantee ALL-NEW unseen questions on every new set until bank is exhausted */
         function buildSetForStudent(student, forceRotate = false) {
             const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
             const bankMap = new Map(state.questions.map(q => [q.id, q]));
@@ -597,24 +712,26 @@
             }
 
             const usedSet = new Set(student.usedQuestionIds || []);
-            const fresh = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
-            const recycled = shuffle(state.questions.filter(q => usedSet.has(q.id)));
-            const chosen = [...fresh, ...recycled].slice(0, targetCount);
+            const unseen = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
+
+            let chosen = [];
+            if (unseen.length >= targetCount) {
+                chosen = unseen.slice(0, targetCount);
+            } else {
+                const recycled = shuffle(state.questions.filter(q => usedSet.has(q.id)));
+                chosen = [...unseen, ...recycled].slice(0, targetCount);
+                student.usedQuestionIds = [];
+                if (unseen.length === 0) {
+                    showToast('All bank questions seen! Starting a fresh cycle.', 'info');
+                }
+            }
 
             student.currentSetIds = chosen.map(q => q.id);
-            student.usedQuestionIds = Array.from(new Set([...usedSet, ...student.currentSetIds]));
+            student.usedQuestionIds = Array.from(new Set([...(student.usedQuestionIds || []), ...student.currentSetIds]));
             return chosen;
         }
 
-        function openModeTab(mode, studentId = '') {
-            const url = buildModeUrl(mode, studentId);
-            const win = window.open(url, '_blank', 'noopener');
-            if (!win) window.location.href = url;
-        }
-
         function setView(viewName) {
-            if (viewName === 'class') return openModeTab('class', state.classAccessCode);
-            if (viewName === 'exam') return openModeTab('exam', state.activeExam?.studentId || '');
             state.view = viewName;
             if (viewName !== 'add-question') state.editingQuestionId = null;
             render();
@@ -628,9 +745,9 @@
             { id: 'student-ids', label: 'Student IDs' },
             { id: 'students', label: 'Students' },
             { id: 'distribution', label: 'Q. Distribution' },
-            { id: 'class', label: 'Class ↗', external: true },
+            { id: 'class', label: 'Class ↗', href: () => buildModeUrl('class', state.classAccessCode) },
             { id: 'class-test', label: 'Class Test' },
-            { id: 'exam', label: 'Exam Start ↗', accent: true, external: true }
+            { id: 'exam', label: 'Exam Start ↗', accent: true, href: () => buildModeUrl('exam') }
         ];
 
         function renderNav() {
@@ -649,6 +766,9 @@
                     : item.accent
                         ? 'bg-green-700/85 hover:bg-green-600 text-white font-semibold'
                         : 'text-gray-300 hover:text-white hover:bg-gray-800 font-medium';
+                if (item.href) {
+                    return `<a href="${item.href()}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition ${cls}">${item.label}</a>`;
+                }
                 return `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition ${cls}">${item.label}</button>`;
             }).join('');
             nav.querySelectorAll('[data-nav]').forEach(btn => {
@@ -664,21 +784,26 @@
             const passed = state.sessions.filter(s => s.score / s.total >= 0.7).length;
 
             const rows = state.sessions.length === 0
-                ? `<tr><td colspan="7" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Open Exam Tab</strong> to launch a 30-question (60-minute) exam in a new tab.</td></tr>`
-                : [...state.sessions].reverse().map(s => {
+                ? `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Open Exam Tab ↗</strong> to launch a 30-question (60-minute) exam in a new tab.</td></tr>`
+                : [...state.sessions].reverse().map((s, revIdx) => {
+                    const realIdx = state.sessions.length - 1 - revIdx;
                     const pct = Math.round((s.score / s.total) * 100);
                     const ok = pct >= 70;
+                    const missedCount = Array.isArray(s.missedQuestionIds) ? s.missedQuestionIds.length : 0;
                     return `
                         <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
                             <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.studentId)}</td>
                             <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(s.studentName)}</td>
-                            <td class="px-4 py-3 text-gray-700 text-xs font-semibold">Set #${s.setNumber || 1} (Attempt ${s.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET})</td>
+                            <td class="px-4 py-3 text-gray-700 text-xs font-semibold">Set #${s.setNumber || 1} (${s.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET})</td>
                             <td class="px-4 py-3 text-gray-600 text-xs">${new Date(s.date).toLocaleString()}</td>
                             <td class="px-4 py-3 font-bold text-gray-900">${s.score}/${s.total} (${pct}%)</td>
                             <td class="px-4 py-3">
                                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${ok ? 'PASS' : 'FAIL'}</span>
                             </td>
                             <td class="px-4 py-3 text-gray-600 text-xs">${formatTime(s.timeSpent)}</td>
+                            <td class="px-4 py-3 text-right">
+                                <button data-view-missed="${realIdx}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Missed (${missedCount})</button>
+                            </td>
                         </tr>`;
                 }).join('');
 
@@ -688,12 +813,12 @@
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Question Bank</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
-                            <p class="text-xs text-gray-400 mt-1">Target: 200 questions</p>
+                            <p class="text-xs text-gray-400 mt-1">All-new sets first</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Active Student Codes</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${totalStudents}</p>
-                            <p class="text-xs text-gray-400 mt-1">5 attempts / set</p>
+                            <p class="text-xs text-gray-400 mt-1">${MAX_ATTEMPTS_PER_SET} attempts / set</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Exam Sessions</p>
@@ -711,8 +836,8 @@
                         <div class="px-5 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                             <h2 class="font-bold text-lg">Recent Exam Sessions</h2>
                             <div class="flex gap-2">
-                                <button id="dash-open-class" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Open Class Tab ↗</button>
-                                <button id="dash-start-exam" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Open Exam Tab ↗</button>
+                                <a href="${buildModeUrl('class')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Open Class Tab ↗</a>
+                                <a href="${buildModeUrl('exam')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Open Exam Tab ↗</a>
                             </div>
                         </div>
                         <div class="overflow-x-auto">
@@ -726,6 +851,7 @@
                                         <th class="px-4 py-3">Score</th>
                                         <th class="px-4 py-3">Status</th>
                                         <th class="px-4 py-3">Time Used</th>
+                                        <th class="px-4 py-3 text-right">Missed Qs</th>
                                     </tr>
                                 </thead>
                                 <tbody>${rows}</tbody>
@@ -736,8 +862,29 @@
         }
 
         function bindDashboard() {
-            document.getElementById('dash-open-class')?.addEventListener('click', () => openModeTab('class'));
-            document.getElementById('dash-start-exam')?.addEventListener('click', () => openModeTab('exam'));
+            document.querySelectorAll('[data-view-missed]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const s = state.sessions[Number(btn.dataset.viewMissed)];
+                    if (!s) return;
+                    const missed = Array.isArray(s.missedDetails) ? s.missedDetails : [];
+                    if (!missed.length) {
+                        return openConfirmModal(`Missed Questions — ${escapeHtml(s.studentName)}`, '<p class="text-green-400 font-semibold">Perfect score! Zero missed questions.</p>', null, { infoOnly: true });
+                    }
+                    const html = `
+                        <p class="text-xs text-gray-300 mb-3">${escapeHtml(s.studentId)} • Set #${s.setNumber || 1} (Attempt ${s.attemptNumber || 1})</p>
+                        <div class="space-y-2">
+                            ${missed.map(m => `
+                                <div class="p-2.5 rounded-lg bg-[#1b222c] border border-red-500/40 text-xs">
+                                    <div class="flex justify-between font-bold text-red-300 mb-1">
+                                        <span>Q#${m.id} • ${escapeHtml(m.topic || 'General')}</span>
+                                        <span>Picked: ${m.pickedLabel} | Right: ${m.correctLabel}</span>
+                                    </div>
+                                    <p class="text-gray-200">${escapeHtml(m.text)}</p>
+                                </div>`).join('')}
+                        </div>`;
+                    openConfirmModal(`Missed Questions (${missed.length}) — ${escapeHtml(s.studentName)}`, html, null, { infoOnly: true });
+                });
+            });
         }
 
         // 2. QUESTIONS BANK
@@ -748,7 +895,7 @@
                     <td class="px-4 py-3">
                         <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 mb-1">${escapeHtml(q.topic || 'General')}</span>
                         <p class="text-sm font-medium text-gray-900">${escapeHtml(q.text)}</p>
-                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question #${q.id} image" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
+                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question #${q.id}" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">
                             ${(q.options || []).map((opt, idx) => `
                                 <div class="px-2 py-1 rounded ${idx === q.correct ? 'bg-green-100 text-green-800 font-semibold border border-green-300' : 'bg-gray-100 text-gray-700'}">
@@ -767,7 +914,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h1 class="text-xl font-bold text-white">Questions Bank (${state.questions.length})</h1>
                         <div class="flex flex-wrap gap-2">
-                            <button id="fill-200-btn" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Fill to 200 Demo Qs</button>
+                            <button id="fill-300-btn" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Fill to 300 Demo Qs</button>
                             <button id="export-json-btn" class="px-3 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Export JSON</button>
                             <button id="goto-add-q" class="px-3.5 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">+ Add Question</button>
                         </div>
@@ -791,9 +938,9 @@
 
         function bindQuestions() {
             document.getElementById('goto-add-q')?.addEventListener('click', () => setView('add-question'));
-            document.getElementById('fill-200-btn')?.addEventListener('click', () => {
-                const need = 200 - state.questions.length;
-                if (need <= 0) return showToast('You already have 200+ questions!', 'info');
+            document.getElementById('fill-300-btn')?.addEventListener('click', () => {
+                const need = 300 - state.questions.length;
+                if (need <= 0) return showToast('You already have 300+ questions!', 'info');
                 const topics = ['Legislation', 'Safety', 'Vehicles', 'Customer Service', 'First Aid', 'Driving'];
                 for (let i = 0; i < need; i++) {
                     const id = getNextQuestionId();
@@ -994,8 +1141,8 @@
                         <td class="px-4 py-3">${statusBadge}</td>
                         <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
                             <button data-copy-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-medium">Copy</button>
-                            <button data-open-class-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium">Class ↗</button>
-                            <button data-open-exam-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-green-600 hover:bg-green-500 text-white text-xs font-medium">Exam ↗</button>
+                            <a href="${buildModeUrl('class', s.id)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium">Class ↗</a>
+                            <a href="${buildModeUrl('exam', s.id)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-green-600 hover:bg-green-500 text-white text-xs font-medium">Exam ↗</a>
                             <button data-rotate-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium">Rotate Set</button>
                             <button data-reissue-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">New Code</button>
                             <button data-del-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-medium">Delete</button>
@@ -1006,8 +1153,8 @@
             return `
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h1 class="text-xl font-bold text-white">Student IDs &amp; Set Rotation</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Rule: Same set up to ${MAX_ATTEMPTS_PER_SET} times per ID, then auto-rotates.</span>
+                        <h1 class="text-xl font-bold text-white">Student IDs &amp; 10-Attempt Rotation</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Rule: Same set up to ${MAX_ATTEMPTS_PER_SET} times per ID, then auto-rotates to all-new unseen questions.</span>
                     </div>
                     <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
                         <div class="flex-1 min-w-[200px]">
@@ -1050,12 +1197,6 @@
             document.querySelectorAll('[data-copy-id]').forEach(btn => {
                 btn.addEventListener('click', () => copyTextSafe(btn.dataset.copyId));
             });
-            document.querySelectorAll('[data-open-class-id]').forEach(btn => {
-                btn.addEventListener('click', () => openModeTab('class', btn.dataset.openClassId));
-            });
-            document.querySelectorAll('[data-open-exam-id]').forEach(btn => {
-                btn.addEventListener('click', () => openModeTab('exam', btn.dataset.openExamId));
-            });
             document.querySelectorAll('[data-rotate-id]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const s = state.studentIds.find(x => x.id === btn.dataset.rotateId);
@@ -1064,7 +1205,7 @@
                     s.attemptsOnCurrentSet = 0;
                     s.currentSetIds = [];
                     saveState();
-                    showToast(`${s.id} rotated to Set #${s.setNumber}`);
+                    showToast(`${s.id} rotated to Set #${s.setNumber} (all-new questions)`);
                     render();
                 });
             });
@@ -1095,12 +1236,14 @@
             });
         }
 
-        // 5. STUDENTS ROSTER
+        // 5. STUDENTS ROSTER (with Missed Questions summary)
         function renderStudents() {
             const rows = state.studentIds.map(s => {
                 const attempts = state.sessions.filter(x => x.studentId === s.id);
                 const avg = attempts.length ? Math.round(attempts.reduce((sum, a) => sum + (a.score / a.total) * 100, 0) / attempts.length) : null;
                 const best = attempts.length ? Math.max(...attempts.map(a => Math.round((a.score / a.total) * 100))) : null;
+                const missedEntries = Object.entries(s.missedCounts || {}).sort((a, b) => b[1] - a[1]);
+                const topMissed = missedEntries.slice(0, 5).map(([qid, cnt]) => `#${qid}(×${cnt})`).join(', ') || '—';
                 return `
                     <tr class="border-b border-gray-200 text-sm">
                         <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.id)}</td>
@@ -1109,12 +1252,13 @@
                         <td class="px-4 py-3 text-gray-700">${attempts.length}</td>
                         <td class="px-4 py-3 font-semibold ${avg !== null && avg >= 70 ? 'text-green-700' : 'text-gray-600'}">${avg !== null ? `${avg}%` : '—'}</td>
                         <td class="px-4 py-3 font-semibold text-gray-800">${best !== null ? `${best}%` : '—'}</td>
+                        <td class="px-4 py-3 text-xs font-mono text-red-700">${topMissed}</td>
                     </tr>`;
             }).join('');
 
             return `
                 <div class="space-y-4">
-                    <h1 class="text-xl font-bold text-white">Student Roster &amp; Performance</h1>
+                    <h1 class="text-xl font-bold text-white">Student Roster &amp; Missed Questions</h1>
                     <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
@@ -1126,6 +1270,7 @@
                                         <th class="px-4 py-3">Exams Taken</th>
                                         <th class="px-4 py-3">Avg Score</th>
                                         <th class="px-4 py-3">Best Score</th>
+                                        <th class="px-4 py-3">Top Missed Qs</th>
                                     </tr>
                                 </thead>
                                 <tbody>${rows}</tbody>
@@ -1135,15 +1280,23 @@
                 </div>`;
         }
 
-        // 6. Q. DISTRIBUTION
+        // 6. Q. DISTRIBUTION (with miss tracking)
         function renderDistribution() {
             const byTopic = {};
+            const topicMisses = {};
             state.questions.forEach(q => {
                 const t = q.topic || 'General';
                 byTopic[t] = (byTopic[t] || 0) + 1;
             });
+            state.sessions.forEach(s => {
+                (s.missedDetails || []).forEach(m => {
+                    const t = m.topic || 'General';
+                    topicMisses[t] = (topicMisses[t] || 0) + 1;
+                });
+            });
             const cards = Object.entries(byTopic).map(([topic, count]) => {
                 const pct = state.questions.length ? Math.round((count / state.questions.length) * 100) : 0;
+                const misses = topicMisses[topic] || 0;
                 return `
                     <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-2">
                         <div class="flex justify-between text-sm">
@@ -1153,17 +1306,21 @@
                         <div class="w-full bg-gray-800 rounded-full h-2">
                             <div class="bg-green-500 h-2 rounded-full" style="width:${pct}%"></div>
                         </div>
+                        <p class="text-[11px] text-red-300">Total student misses: <strong>${misses}</strong></p>
                     </div>`;
             }).join('');
 
             return `
                 <div class="space-y-4">
-                    <h1 class="text-xl font-bold text-white">Question Distribution by Topic</h1>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h1 class="text-xl font-bold text-white">Question Distribution &amp; Miss Rate</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">10 full non-overlapping 30-Q sets require 300 questions.</span>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
                 </div>`;
         }
 
-        // 7. CLASS MODE (Standalone Tab ?mode=class)
+        // 7. CLASS MODE (Standalone Tab ?mode=class — uses ❌ for right answer when shown)
         function renderClass() {
             const topics = ['All', ...new Set(state.questions.map(q => q.topic || 'General'))];
             const filtered = state.questions.filter(q => {
@@ -1176,6 +1333,9 @@
             if (!verifiedStudent) {
                 return `
                     <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <a href="${getAdminUrl()}" class="text-xs text-blue-400 hover:text-blue-300 font-semibold">← Back to Admin</a>
+                        </div>
                         <div class="text-center space-y-1">
                             <h1 class="text-2xl font-extrabold text-white">Class Study Tab</h1>
                             <p class="text-sm text-gray-300">Enter a valid Student ID to open Class Study.</p>
@@ -1203,7 +1363,10 @@
             return `
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
-                        <span class="font-semibold text-white shrink-0">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
+                        <div class="flex items-center gap-3">
+                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
+                            <span class="font-semibold text-white">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
+                        </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-36">
                             <select id="class-topic" class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs">
@@ -1217,24 +1380,22 @@
 
                     <div class="imt-shell w-full">
                         <div class="imt-top-half">
-                            <div class="imt-image-pane">
-                                <div class="imt-image-frame">
+                            ${imtTopBgSvg(false)}
+                            <div class="imt-top-content">
+                                <div class="imt-left-pane">
                                     ${cur.image
-                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${cur.id}">`
-                                        : `<div class="text-white/80 text-center p-6">
-                                            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(cur.topic || 'General')}</span>
-                                            <p class="text-sm">No image attached for Question #${cur.id}</p>
-                                        </div>`}
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${cur.id}" class="imt-left-photo">`
+                                        : imtLogoSvg('large')}
                                 </div>
-                            </div>
-                            <div class="imt-question-pane">
-                                <div class="imt-header-strip">
-                                    <div class="imt-serial-block">${state.classIndex + 1}</div>
-                                    <div class="bg-[#0018a8] text-amber-300 text-xs font-extrabold px-4 py-2 rounded-bl-2xl uppercase">Class Study</div>
-                                </div>
-                                <div class="imt-question-box">
-                                    <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
-                                    ${state.showAllAnswers && cur.explanation ? `<p class="text-xs text-green-900 bg-green-100 border border-green-400 rounded p-2 mt-3"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
+                                <div class="imt-right-pane">
+                                    <div class="imt-right-top">
+                                        <div class="imt-serial-num">${state.classIndex + 1}</div>
+                                        <div class="imt-class-badge">Class Study</div>
+                                    </div>
+                                    <div class="imt-question-card">
+                                        <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                        ${state.showAllAnswers && cur.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-500 rounded p-2 mt-4"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1244,13 +1405,11 @@
                                 const isPicked = pickedOpt === oi;
                                 const isCorrect = state.showAllAnswers && oi === cur.correct;
                                 const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'selected' : '');
-                                const mark = isCorrect ? '✓' : (isPicked ? 'X' : '');
+                                const mark = isCorrect ? '❌' : (isPicked ? imtCheckboxX() : '');
                                 return `
                                     <button type="button" data-class-opt-q="${cur.id}" data-class-opt-i="${oi}" class="imt-option-row ${rowCls}">
-                                        <div class="flex items-center">
-                                            <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
-                                            <span class="imt-opt-text">${escapeHtml(opt)}</span>
-                                        </div>
+                                        <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
+                                        <div class="imt-opt-text-box">${escapeHtml(opt)}</div>
                                         <div class="imt-checkbox">${mark}</div>
                                     </button>`;
                             }).join('')}
@@ -1343,14 +1502,17 @@
             document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
-        // 9. EXAM TAB (?mode=exam) with Top-to-Bottom IMT-Shell Review
+        // 9. EXAM TAB (?mode=exam)
         function renderExam() {
             if (!state.activeExam) {
                 return `
                     <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <a href="${getAdminUrl()}" class="text-xs text-blue-400 hover:text-blue-300 font-semibold">← Back to Admin</a>
+                        </div>
                         <div class="text-center space-y-1">
                             <h1 class="text-2xl font-extrabold text-white">TVDE Official Exam</h1>
-                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • 5 Attempts per Set</p>
+                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • ${MAX_ATTEMPTS_PER_SET} Attempts per Set</p>
                         </div>
                         <form id="start-exam-form" class="space-y-4">
                             <div>
@@ -1363,65 +1525,64 @@
             }
 
             const ex = state.activeExam;
+
+            // POST-EXAM RESULTS SHEET (darker high-contrast cards matching image_35be3c.jpg)
             if (ex.submitted) {
                 const pct = Math.round((ex.score / ex.questions.length) * 100);
                 const pass = pct >= 70;
 
                 return `
-                    <div class="space-y-6">
-                        <div class="bg-[#252f3e] border ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="max-w-4xl mx-auto space-y-5">
+                        <div class="bg-[#252f3e] border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${pass ? 'EXAM PASSED' : 'EXAM FAILED'}</span>
                                 <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
                                 <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
                             </div>
-                            <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
+                            <div class="flex gap-2">
+                                <a href="${getAdminUrl()}" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold">← Admin</a>
+                                <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
+                            </div>
                         </div>
 
-                        <div class="space-y-6">
+                        <div class="space-y-4">
                             ${ex.questions.map((q, rIdx) => {
                                 const picked = ex.answers[rIdx];
                                 const right = picked === q.correct;
                                 return `
-                                    <div class="imt-shell w-full">
-                                        <div class="imt-top-half">
-                                            <div class="imt-image-pane">
-                                                <div class="imt-image-frame">
-                                                    ${q.image
-                                                        ? `<img src="${escapeHtml(q.image)}" alt="Question ${rIdx + 1}">`
-                                                        : `<div class="text-white/80 text-center p-6">
-                                                            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(q.topic || 'General')}</span>
-                                                            <p class="text-sm">No image for Question #${rIdx + 1}</p>
-                                                        </div>`}
-                                                </div>
+                                    <div class="res-card ${right ? 'right' : 'wrong'} space-y-3">
+                                        <div class="flex items-start justify-between gap-3">
+                                            <div class="flex items-start gap-3">
+                                                <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-extrabold text-sm flex items-center justify-center shrink-0">${q.id}</div>
+                                                <h3 class="text-base font-bold text-gray-900 leading-snug pt-1">Q${q.id}. ${escapeHtml(q.text)}</h3>
                                             </div>
-                                            <div class="imt-question-pane">
-                                                <div class="imt-header-strip">
-                                                    <div class="imt-serial-block">${rIdx + 1}</div>
-                                                    <div class="${right ? 'bg-green-700 text-white' : 'bg-red-700 text-white'} text-xs font-extrabold px-4 py-2 rounded-bl-2xl uppercase">${right ? 'Correct' : 'Wrong'}</div>
-                                                </div>
-                                                <div class="imt-question-box">
-                                                    <h3 class="imt-question-text">${escapeHtml(q.text)}</h3>
-                                                    ${q.explanation ? `<p class="text-xs text-green-950 bg-green-100/80 border border-green-400 rounded p-2.5 mt-3"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
-                                                </div>
-                                            </div>
+                                            <div class="w-9 h-9 rounded-full ${right ? 'bg-green-600' : 'bg-red-600'} text-white font-black text-lg flex items-center justify-center shrink-0">${right ? '✓' : '✕'}</div>
                                         </div>
 
-                                        <div class="imt-options-wrap">
+                                        <div class="pl-12">
+                                            ${q.image
+                                                ? `<img src="${escapeHtml(q.image)}" alt="Q${q.id}" class="max-h-52 w-auto rounded-lg border border-gray-400 bg-white object-contain">`
+                                                : `<div class="inline-flex items-center justify-center bg-[#0018e0] rounded-lg p-3 shadow">${imtLogoSvg('small')}</div>`}
+                                        </div>
+
+                                        <div class="pl-12 space-y-2">
                                             ${(q.options || []).map((opt, oi) => {
                                                 const isPicked = picked === oi;
                                                 const isCorrect = oi === q.correct;
-                                                const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'wrong-highlight' : '');
-                                                const mark = isCorrect ? '✓' : (isPicked ? 'X' : '');
+                                                const cls = isCorrect ? 'correct-opt' : (isPicked ? 'wrong-opt' : 'neutral');
+                                                const badge = isCorrect
+                                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-green-700 text-white text-xs font-bold shrink-0">✓ Correct</span>`
+                                                    : (isPicked ? `<span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-xs font-bold shrink-0">✕ Your Answer</span>` : '');
                                                 return `
-                                                    <div class="imt-option-row ${rowCls}" style="cursor:default;">
-                                                        <div class="flex items-center">
-                                                            <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
-                                                            <span class="imt-opt-text">${escapeHtml(opt)}</span>
+                                                    <div class="res-opt ${cls}">
+                                                        <div class="flex items-center gap-2.5">
+                                                            <span class="res-letter">${OPTION_LETTERS[oi]}</span>
+                                                            <span class="${isPicked && !isCorrect ? 'line-through' : ''}">${escapeHtml(opt)}</span>
                                                         </div>
-                                                        <div class="imt-checkbox">${mark}</div>
+                                                        ${badge}
                                                     </div>`;
                                             }).join('')}
+                                            ${q.explanation ? `<p class="text-xs text-gray-800 bg-white/75 border border-gray-400 rounded-md px-3 py-2 mt-2"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
                                         </div>
                                     </div>`;
                             }).join('')}
@@ -1439,29 +1600,30 @@
             return `
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1">
-                        <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
+                        <div class="flex items-center gap-3">
+                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
+                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
+                        </div>
                         <span>Answered: ${answeredCount}/${ex.questions.length}</span>
                     </div>
 
                     <div class="imt-shell w-full">
                         <div class="imt-top-half">
-                            <div class="imt-image-pane">
-                                <div class="imt-image-frame">
+                            ${imtTopBgSvg(true)}
+                            <div class="imt-top-content">
+                                <div class="imt-left-pane">
                                     ${cur.image
-                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ex.currentIndex + 1}">`
-                                        : `<div class="text-white/80 text-center p-6">
-                                            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 block mb-1">${escapeHtml(cur.topic || 'General')}</span>
-                                            <p class="text-sm">No image for Question #${ex.currentIndex + 1}</p>
-                                        </div>`}
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ex.currentIndex + 1}" class="imt-left-photo">`
+                                        : imtLogoSvg('large')}
                                 </div>
-                            </div>
-                            <div class="imt-question-pane">
-                                <div class="imt-header-strip">
-                                    <div class="imt-serial-block">${ex.currentIndex + 1}</div>
-                                    <div id="exam-timer-minutes" class="imt-timer-circle" title="Remaining minutes">${minsLeft}</div>
-                                </div>
-                                <div class="imt-question-box">
-                                    <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                <div class="imt-right-pane">
+                                    <div class="imt-right-top">
+                                        <div class="imt-serial-num">${ex.currentIndex + 1}</div>
+                                        <div id="exam-timer-minutes" class="imt-timer-badge" title="Remaining minutes">${minsLeft}</div>
+                                    </div>
+                                    <div class="imt-question-card">
+                                        <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1471,11 +1633,9 @@
                                 const picked = ex.answers[ex.currentIndex] === i;
                                 return `
                                     <button type="button" data-pick-opt="${i}" class="imt-option-row ${picked ? 'selected' : ''}">
-                                        <div class="flex items-center">
-                                            <span class="imt-opt-letter">${OPTION_LETTERS[i]}</span>
-                                            <span class="imt-opt-text">${escapeHtml(opt)}</span>
-                                        </div>
-                                        <div class="imt-checkbox">${picked ? 'X' : ''}</div>
+                                        <span class="imt-opt-letter">${OPTION_LETTERS[i]}</span>
+                                        <div class="imt-opt-text-box">${escapeHtml(opt)}</div>
+                                        <div class="imt-checkbox">${picked ? imtCheckboxX() : ''}</div>
                                     </button>`;
                             }).join('')}
                         </div>
@@ -1506,12 +1666,33 @@
             clearInterval(state.examTimer);
 
             let score = 0;
-            ex.questions.forEach((q, i) => { if (ex.answers[i] === q.correct) score++; });
+            const missedQuestionIds = [];
+            const missedDetails = [];
+
+            ex.questions.forEach((q, i) => {
+                const picked = ex.answers[i];
+                if (picked === q.correct) {
+                    score++;
+                } else {
+                    missedQuestionIds.push(q.id);
+                    missedDetails.push({
+                        id: q.id,
+                        topic: q.topic || 'General',
+                        text: q.text,
+                        pickedLabel: picked !== undefined ? OPTION_LETTERS[picked] : '—',
+                        correctLabel: OPTION_LETTERS[q.correct]
+                    });
+                }
+            });
             ex.score = score;
             ex.submitted = true;
 
             const student = state.studentIds.find(s => s.id === ex.studentId);
             if (student) {
+                student.missedCounts = student.missedCounts || {};
+                missedQuestionIds.forEach(qid => {
+                    student.missedCounts[qid] = (student.missedCounts[qid] || 0) + 1;
+                });
                 student.attemptsOnCurrentSet = (student.attemptsOnCurrentSet || 0) + 1;
                 if (student.attemptsOnCurrentSet >= MAX_ATTEMPTS_PER_SET) {
                     student.setNumber = (student.setNumber || 1) + 1;
@@ -1528,7 +1709,9 @@
                 date: new Date().toISOString(),
                 score,
                 total: ex.questions.length,
-                timeSpent: EXAM_DURATION_SECONDS - ex.remaining
+                timeSpent: EXAM_DURATION_SECONDS - ex.remaining,
+                missedQuestionIds,
+                missedDetails
             });
 
             saveState();
