@@ -93,8 +93,9 @@
             font-size: 4.1rem;
             font-weight: 900;
             line-height: 1;
-            padding-left: 24px;
-            padding-top: 4px;
+            margin-left: auto;
+            margin-right: 28px;
+            padding-top: 8px;
             letter-spacing: -1.5px;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         }
@@ -209,15 +210,15 @@
             border-radius: 2px;
         }
 
-        /* Bottom bar: Blue corner triangles + strip + large blue triangle pointer + FIM above right arrow */
+        /* Bottom bar: Blue corner triangles + strip + large blue triangle pointer + FIM on top of right arrow */
         .imt-bottom-bar {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            padding: 6px 14px 12px 14px;
+            padding: 16px 14px 12px 14px;
             background: #fdfdee;
             gap: 10px;
-            min-height: 92px;
+            min-height: 98px;
         }
         .imt-arrow-btn {
             position: relative;
@@ -241,7 +242,7 @@
             display: block;
         }
         .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); }
-        .imt-arrow-btn:disabled { opacity: 0.25; cursor: default; }
+        .imt-arrow-btn:disabled { opacity: 0.55; cursor: default; }
         .imt-arrow-num {
             position: relative;
             z-index: 1;
@@ -298,28 +299,35 @@
         }
 
         .imt-right-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
+            position: relative;
+            display: inline-flex;
+            align-items: flex-end;
+            justify-content: flex-end;
             flex-shrink: 0;
+            width: 82px;
+            height: 70px;
         }
         .imt-fim-btn {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
             background: #16a34a;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             font-weight: 900;
-            padding: 5px 0;
+            padding: 3px 0;
             border-radius: 6px;
             border: 2px solid #14532d;
             cursor: pointer;
-            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.45);
-            width: 82px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+            width: 64px;
             letter-spacing: 0.04em;
         }
         .imt-fim-btn:hover { background: #15803d; }
 
-        /* Darker High-Contrast Post-Exam Review Cards (matches image_35be3c.jpg) */
+        /* Darker High-Contrast Post-Exam Review Cards */
         .res-card {
             border-radius: 10px;
             padding: 18px 20px;
@@ -379,7 +387,7 @@
         @media (max-width: 860px) {
             .imt-top-content { flex-direction: column; padding: 14px; }
             .imt-left-pane, .imt-right-pane { width: 100%; }
-            .imt-serial-num { padding-left: 0; font-size: 3rem; }
+            .imt-serial-num { margin-left: 0; margin-right: 0; font-size: 3rem; }
             .imt-timer-badge { width: 84px; height: 70px; font-size: 2.3rem; }
         }
     </style>
@@ -404,14 +412,14 @@
     <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- CUSTOM CONFIRM / MISSED-QUESTIONS MODAL -->
+    <!-- CUSTOM CONFIRM / MISSED-QUESTIONS MODAL (Off-white centered box) -->
     <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-        <div class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <h3 id="modal-title" class="text-lg font-bold text-white">Confirm Action</h3>
-            <div id="modal-message" class="text-sm text-gray-200 max-h-[60vh] overflow-y-auto"></div>
-            <div id="modal-actions" class="flex justify-end gap-3 pt-2">
-                <button id="modal-cancel" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">Cancel</button>
-                <button id="modal-confirm" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">Confirm</button>
+        <div class="bg-[#f5f4ec] text-gray-900 border-2 border-gray-400 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 id="modal-title" class="text-xl font-extrabold text-gray-900 text-center">Confirm Action</h3>
+            <div id="modal-message" class="text-base font-medium text-gray-800 text-center max-h-[60vh] overflow-y-auto"></div>
+            <div id="modal-actions" class="flex justify-center gap-4 pt-2">
+                <button id="modal-confirm" class="px-6 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-bold transition">Sim</button>
+                <button id="modal-cancel" class="px-6 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition">Não</button>
             </div>
         </div>
     </div>
@@ -461,7 +469,6 @@
             { id: 35, topic: 'Customer Service', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
-        /* Inline IMT vector logo matching reference photo */
         function imtLogoSvg(size = 'large') {
             const w = size === 'small' ? 190 : 380;
             const h = size === 'small' ? 130 : 215;
@@ -479,7 +486,6 @@
                 </svg>`;
         }
 
-        /* Blue curved oval top backdrop with yellow arc & top-right blue circle */
         function imtTopBgSvg(showTimerCircle = true) {
             return `
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
@@ -680,14 +686,14 @@
                 return;
             }
 
-            const confirmLabel = options.confirmText || 'Confirm';
-            const cancelLabel = options.cancelText || 'Cancel';
-            const confirmCls = options.confirmClass || 'bg-red-600 hover:bg-red-500 text-white';
-            const cancelCls = options.cancelClass || 'bg-gray-700 hover:bg-gray-600 text-white';
+            const confirmLabel = options.confirmText || 'Sim';
+            const cancelLabel = options.cancelText || 'Não';
+            const confirmCls = options.confirmClass || 'bg-green-600 hover:bg-green-500 text-white';
+            const cancelCls = options.cancelClass || 'bg-red-600 hover:bg-red-500 text-white';
 
             actions.innerHTML = `
-                <button id="modal-cancel" class="px-5 py-2.5 rounded-lg ${cancelCls} text-sm font-bold transition">${cancelLabel}</button>
-                <button id="modal-confirm" class="px-5 py-2.5 rounded-lg ${confirmCls} text-sm font-bold transition">${confirmLabel}</button>
+                <button id="modal-confirm" class="px-6 py-2.5 rounded-lg ${confirmCls} text-sm font-bold transition">${confirmLabel}</button>
+                <button id="modal-cancel" class="px-6 py-2.5 rounded-lg ${cancelCls} text-sm font-bold transition">${cancelLabel}</button>
             `;
             overlay.classList.remove('hidden');
 
@@ -701,7 +707,6 @@
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
         }
 
-        /* Guarantee ALL-NEW unseen questions on every new set until bank is exhausted */
         function buildSetForStudent(student, forceRotate = false) {
             const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
             const bankMap = new Map(state.questions.map(q => [q.id, q]));
@@ -776,7 +781,6 @@
             });
         }
 
-        // 1. DASHBOARD
         function renderDashboard() {
             const totalQ = state.questions.length;
             const totalStudents = state.studentIds.filter(s => s.active !== false).length;
@@ -868,18 +872,18 @@
                     if (!s) return;
                     const missed = Array.isArray(s.missedDetails) ? s.missedDetails : [];
                     if (!missed.length) {
-                        return openConfirmModal(`Missed Questions — ${escapeHtml(s.studentName)}`, '<p class="text-green-400 font-semibold">Perfect score! Zero missed questions.</p>', null, { infoOnly: true });
+                        return openConfirmModal(`Missed Questions — ${escapeHtml(s.studentName)}`, '<p class="text-green-700 font-semibold">Perfect score! Zero missed questions.</p>', null, { infoOnly: true });
                     }
                     const html = `
-                        <p class="text-xs text-gray-300 mb-3">${escapeHtml(s.studentId)} • Set #${s.setNumber || 1} (Attempt ${s.attemptNumber || 1})</p>
-                        <div class="space-y-2">
+                        <p class="text-xs text-gray-600 mb-3">${escapeHtml(s.studentId)} • Set #${s.setNumber || 1} (Attempt ${s.attemptNumber || 1})</p>
+                        <div class="space-y-2 text-left">
                             ${missed.map(m => `
-                                <div class="p-2.5 rounded-lg bg-[#1b222c] border border-red-500/40 text-xs">
-                                    <div class="flex justify-between font-bold text-red-300 mb-1">
+                                <div class="p-2.5 rounded-lg bg-red-50 border border-red-300 text-xs">
+                                    <div class="flex justify-between font-bold text-red-800 mb-1">
                                         <span>Q#${m.id} • ${escapeHtml(m.topic || 'General')}</span>
                                         <span>Picked: ${m.pickedLabel} | Right: ${m.correctLabel}</span>
                                     </div>
-                                    <p class="text-gray-200">${escapeHtml(m.text)}</p>
+                                    <p class="text-gray-900">${escapeHtml(m.text)}</p>
                                 </div>`).join('')}
                         </div>`;
                     openConfirmModal(`Missed Questions (${missed.length}) — ${escapeHtml(s.studentName)}`, html, null, { infoOnly: true });
@@ -887,7 +891,6 @@
             });
         }
 
-        // 2. QUESTIONS BANK
         function renderQuestions() {
             const items = state.questions.map(q => `
                 <tr class="border-b border-gray-200 hover:bg-gray-50 align-top">
@@ -985,7 +988,6 @@
             });
         }
 
-        // 3. ADD / EDIT QUESTION
         function renderAddQuestion() {
             const editing = state.editingQuestionId ? state.questions.find(q => q.id === state.editingQuestionId) : null;
             const q = editing || { topic: 'Safety', text: '', image: '', options: ['', '', '', ''], correct: 0, explanation: '' };
@@ -1127,7 +1129,6 @@
             });
         }
 
-        // 4. STUDENT IDS
         function renderStudentIds() {
             const rows = state.studentIds.map(s => {
                 const statusBadge = s.active === false
@@ -1236,7 +1237,6 @@
             });
         }
 
-        // 5. STUDENTS ROSTER (with Missed Questions summary)
         function renderStudents() {
             const rows = state.studentIds.map(s => {
                 const attempts = state.sessions.filter(x => x.studentId === s.id);
@@ -1280,7 +1280,6 @@
                 </div>`;
         }
 
-        // 6. Q. DISTRIBUTION (with miss tracking)
         function renderDistribution() {
             const byTopic = {};
             const topicMisses = {};
@@ -1320,7 +1319,6 @@
                 </div>`;
         }
 
-        // 7. CLASS MODE (Standalone Tab ?mode=class — uses ❌ for right answer when shown)
         function renderClass() {
             const topics = ['All', ...new Set(state.questions.map(q => q.topic || 'General'))];
             const filtered = state.questions.filter(q => {
@@ -1455,7 +1453,6 @@
             });
         }
 
-        // 8. CLASS TEST
         function renderClassTest() {
             if (!state.classTest.questions.length) {
                 return `
@@ -1502,7 +1499,6 @@
             document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
-        // 9. EXAM TAB (?mode=exam)
         function renderExam() {
             if (!state.activeExam) {
                 return `
@@ -1526,7 +1522,6 @@
 
             const ex = state.activeExam;
 
-            // POST-EXAM RESULTS SHEET (darker high-contrast cards matching image_35be3c.jpg)
             if (ex.submitted) {
                 const pct = Math.round((ex.score / ex.questions.length) * 100);
                 const pass = pct >= 70;
@@ -1599,7 +1594,7 @@
 
             return `
                 <div class="space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1 overflow-x-auto whitespace-nowrap">
                         <div class="flex items-center gap-3">
                             <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
                             <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
