@@ -161,12 +161,14 @@
             line-height: 1.32;
         }
 
-        /* Seamless A-D options rows */
+        /* Seamless A-D options rows locked to a 4-row vertical footprint */
         .imt-options-wrap {
             background: #fdfdee;
             padding: 6px 16px 6px 16px;
             display: flex;
             flex-direction: column;
+            justify-content: flex-start;
+            min-height: 236px;
             gap: 0;
         }
         .imt-option-row {
@@ -181,9 +183,15 @@
             transition: background 0.12s;
             width: 100%;
             text-align: left;
-            min-height: 54px;
+            min-height: 56px;
         }
-        .imt-option-row:last-child { border-bottom: none; }
+        .imt-option-spacer {
+            min-height: 56px;
+            border-bottom: 1px solid #dcdcb8;
+            background: transparent;
+            pointer-events: none;
+        }
+        .imt-options-wrap > :last-child { border-bottom: none; }
         .imt-option-row:hover { background: rgba(0, 24, 224, 0.04); }
         .imt-option-row.selected { background: rgba(0, 24, 224, 0.06); }
         .imt-option-row.correct-highlight { background: rgba(22, 163, 74, 0.08); }
@@ -230,19 +238,20 @@
             border-radius: 2px;
         }
 
-        /* Bottom bar: balanced arrows + full strip + pointer + FIM centered on right arrow */
+        /* Bottom bar: balanced arrows + full strip + pointer + green FIM arrow */
         .imt-bottom-bar {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            padding: 16px 14px 12px 14px;
+            padding: 14px 14px 12px 14px;
             background: #fdfdee;
-            gap: 10px;
+            gap: 8px;
             min-height: 98px;
+            overflow: hidden;
         }
         .imt-arrow-btn {
             position: relative;
-            width: 70px;
+            width: 74px;
             height: 64px;
             background: transparent;
             border: none;
@@ -272,27 +281,32 @@
             font-weight: 600;
             line-height: 1;
         }
-        .imt-arrow-left .imt-arrow-num { padding-left: 12px; }
-        .imt-arrow-right .imt-arrow-num { padding-right: 12px; }
+        .imt-arrow-left .imt-arrow-num { padding-left: 14px; }
+        .imt-arrow-right .imt-arrow-num { padding-right: 14px; }
+        .imt-fim-arrow .imt-arrow-num {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            padding-right: 14px;
+            letter-spacing: 0.02em;
+        }
 
         .imt-strip-scroll {
             display: flex;
             flex-wrap: nowrap;
             align-items: flex-start;
             justify-content: center;
-            gap: 3px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scrollbar-width: none;
+            gap: 2px;
+            overflow: hidden;
             flex: 1;
-            padding: 2px 4px 36px 4px;
+            min-width: 0;
+            padding: 2px 6px 34px 6px;
         }
-        .imt-strip-scroll::-webkit-scrollbar { display: none; }
 
         .imt-nav-num {
-            min-width: 24px;
+            min-width: 21px;
             height: 24px;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             font-weight: 400;
             border-radius: 3px;
             display: inline-flex;
@@ -310,14 +324,14 @@
         .imt-nav-num.current::after {
             content: "";
             position: absolute;
-            bottom: -32px;
+            bottom: -31px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-bottom: 28px solid #0018e0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 26px solid #0018e0;
         }
 
         .imt-right-stack {
@@ -326,28 +340,9 @@
             align-items: flex-end;
             justify-content: flex-end;
             flex-shrink: 0;
-            width: 70px;
+            width: 74px;
             height: 64px;
         }
-        .imt-fim-btn {
-            position: absolute;
-            top: 16px;
-            left: 42%;
-            transform: translateX(-50%);
-            z-index: 8;
-            background: #16a34a;
-            color: #ffffff;
-            font-size: 0.88rem;
-            font-weight: 800;
-            padding: 4px 0;
-            border-radius: 6px;
-            border: 2px solid #14532d;
-            cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-            width: 56px;
-            letter-spacing: 0.03em;
-        }
-        .imt-fim-btn:hover { background: #15803d; }
 
         /* Darker High-Contrast Post-Exam Review Cards */
         .res-card {
@@ -437,41 +432,41 @@
         const MAX_IMAGE_DATA_BYTES = 900 * 1024;
 
         const STARTER_QUESTIONS = [
-            { id: 1, topic: 'Legislation', text: 'What is the maximum valid duration of a TVDE driver certificate in Portugal?', image: '', options: ['2 years', '5 years', '10 years', 'Lifetime'], correct: 1, explanation: 'The TVDE driver certificate is valid for 5 years and is renewable.' },
-            { id: 2, topic: 'Safety', text: 'What is the general maximum speed limit inside built-up areas in Portugal?', image: '', options: ['40 km/h', '50 km/h', '60 km/h', '70 km/h'], correct: 1, explanation: 'Inside urban areas, the general limit is 50 km/h unless posted otherwise.' },
-            { id: 3, topic: 'Safety', text: 'Which blood alcohol level is the legal limit for a TVDE driver on duty?', image: '', options: ['0.0 g/l', '0.2 g/l', '0.5 g/l', '0.8 g/l'], correct: 1, explanation: 'Professional drivers including TVDE have a lower limit of 0.2 g/l.' },
-            { id: 4, topic: 'Vehicles', text: 'What is the maximum vehicle age allowed to operate as TVDE in Portugal?', image: '', options: ['5 years', '7 years', '10 years', '12 years'], correct: 1, explanation: 'TVDE vehicles must be under 7 years old from first registration.' },
-            { id: 5, topic: 'Platform', text: 'Can a TVDE vehicle pick up passengers directly from the street without a booking?', image: '', options: ['Yes, anywhere', 'Yes, at taxi stands', 'No, only via electronic platform', 'Only at night'], correct: 2, explanation: 'TVDE services may only be contracted electronically via an approved platform.' },
-            { id: 6, topic: 'Safety', text: 'What is the minimum tread depth required on passenger car tires?', image: '', options: ['1.0 mm', '1.6 mm', '2.0 mm', '3.0 mm'], correct: 1, explanation: 'Legal minimum tire tread depth in the EU/Portugal is 1.6 mm.' },
-            { id: 7, topic: 'First Aid', text: 'What is the universal European emergency telephone number?', image: '', options: ['112', '911', '115', '118'], correct: 0, explanation: '112 works across all EU countries including Portugal.' },
-            { id: 8, topic: 'Legislation', text: 'Who regulates and licenses TVDE operators and drivers in Portugal?', image: '', options: ['PSP', 'IMT', 'GNR', 'ANSR'], correct: 1, explanation: 'IMT (Instituto da Mobilidade e dos Transportes) issues TVDE licenses.' },
-            { id: 9, topic: 'Safety', text: 'When must passengers wear seatbelts in a TVDE vehicle?', image: '', options: ['Only on highways', 'Only in the front seat', 'Always, in front and rear seats', 'Only outside cities'], correct: 2, explanation: 'All occupants must wear seatbelts whenever the vehicle is moving.' },
-            { id: 10, topic: 'Customer Service', text: 'How should a TVDE driver handle a passenger with a guide dog?', image: '', options: ['Refuse the ride', 'Charge an extra fee', 'Accept the ride without extra charge', 'Ask the dog to sit in the trunk'], correct: 2, explanation: 'Assistance animals must be transported free of charge.' },
-            { id: 11, topic: 'Vehicles', text: 'Which mandatory badge must be visibly displayed on the TVDE windshield?', image: '', options: ['TAXI sign', 'IMT TVDE badge', 'Municipal sticker', 'No badge required'], correct: 1, explanation: 'A removable TVDE identification badge must be displayed on the windshield.' },
-            { id: 12, topic: 'Safety', text: 'What is the general speed limit on motorways (autoestradas) for light passenger cars?', image: '', options: ['90 km/h', '100 km/h', '110 km/h', '120 km/h'], correct: 3, explanation: 'The general motorway limit is 120 km/h.' },
-            { id: 13, topic: 'Driving', text: 'Using a handheld mobile phone while driving is:', image: '', options: ['Allowed under 30 km/h', 'Allowed at red lights', 'Prohibited', 'Allowed for TVDE'], correct: 2, explanation: 'Handheld phone use while driving is strictly prohibited.' },
-            { id: 14, topic: 'Legislation', text: 'Can TVDE vehicles legally use dedicated BUS lanes?', image: '', options: ['Yes, always', 'No, unless specifically authorized', 'Only on weekends', 'Only with passengers'], correct: 1, explanation: 'BUS lanes are generally restricted to buses and taxis unless signage permits TVDE.' },
-            { id: 15, topic: 'First Aid', text: 'Before helping at an accident scene, what is the FIRST priority?', image: '', options: ['Move injured people immediately', 'Ensure the scene is safe', 'Take photos for insurance', 'Drive away'], correct: 1, explanation: 'Always follow Protect, Alert, Aid (PAS): secure the scene first.' },
-            { id: 16, topic: 'Driving', text: 'What does a continuous white line in the center of the road indicate?', image: '', options: ['Overtaking allowed', 'Do not cross or straddle', 'Parking zone', 'Bus stop ahead'], correct: 1, explanation: 'A solid continuous line must not be crossed.' },
-            { id: 17, topic: 'Vehicles', text: 'How often must a 5-year-old TVDE vehicle undergo mandatory periodic inspection (IPO)?', image: '', options: ['Every 6 months', 'Every year', 'Every 2 years', 'Every 4 years'], correct: 1, explanation: 'Public passenger transport vehicles require annual inspections.' },
-            { id: 18, topic: 'Customer Service', text: 'If a passenger forgets an item in the vehicle, what should you do?', image: '', options: ['Keep it', 'Throw it away', 'Report it via the platform and return it', 'Sell it after 24h'], correct: 2, explanation: 'Always report lost items promptly through the operator platform.' },
-            { id: 19, topic: 'Safety', text: 'When approaching a pedestrian crossing with a person waiting to cross, you must:', image: '', options: ['Speed up to pass first', 'Honk to warn them', 'Slow down and stop to give way', 'Only stop if they step out'], correct: 2, explanation: 'Drivers must yield to pedestrians crossing or intending to cross.' },
-            { id: 20, topic: 'Eco-Driving', text: 'Which habit most effectively reduces fuel consumption?', image: '', options: ['Hard acceleration', 'Anticipating traffic and smooth braking', 'Driving in low gear at high RPM', 'Leaving the engine idling for long periods'], correct: 1, explanation: 'Smooth driving and anticipation save significant fuel.' },
-            { id: 21, topic: 'Legislation', text: 'How many hours of training are required for the initial TVDE driver course?', image: '', options: ['10 hours', '25 hours', '50 hours', '100 hours'], correct: 2, explanation: 'The initial TVDE driver training course lasts 50 hours.' },
-            { id: 22, topic: 'Safety', text: 'What must you carry in the vehicle in case of a breakdown on the road?', image: '', options: ['Warning triangle and reflective vest', 'Spare bumper', 'Fire extinguisher only', 'Extra license plate'], correct: 0, explanation: 'A warning triangle and high-visibility vest are mandatory.' },
-            { id: 23, topic: 'Driving', text: 'At a roundabout without traffic lights, who normally has priority?', image: '', options: ['Vehicles entering', 'Vehicles already inside the roundabout', 'The largest vehicle', 'The fastest vehicle'], correct: 1, explanation: 'Traffic already circulating inside the roundabout has right of way.' },
-            { id: 24, topic: 'Platform', text: 'How is the fare for a TVDE trip typically communicated to the passenger?', image: '', options: ['Negotiated verbally', 'Meter on the roof', 'Displayed upfront or calculated in the app', 'Paid in cash only'], correct: 2, explanation: 'TVDE fares are shown and processed electronically through the app.' },
-            { id: 25, topic: 'Safety', text: 'What does ABS in a vehicle braking system prevent?', image: '', options: ['Engine overheating', 'Wheel lock-up during hard braking', 'Tire punctures', 'Battery drain'], correct: 1, explanation: 'ABS prevents wheels from locking so you retain steering control.' },
-            { id: 26, topic: 'Customer Service', text: 'What is the best approach when a passenger wants a specific safe route?', image: '', options: ['Ignore them', 'Follow their reasonable preference', 'Cancel immediately', 'Argue with them'], correct: 1, explanation: 'Good service respects safe, reasonable passenger route requests.' },
-            { id: 27, topic: 'Legislation', text: 'Can a TVDE driver accept payments outside the electronic platform?', image: '', options: ['Yes, cash is fine', 'Only tips', 'No, fares must go through the platform', 'Only on holidays'], correct: 2, explanation: 'All TVDE trip payments must be processed electronically via the platform.' },
-            { id: 28, topic: 'Safety', text: 'What happens to braking distance when road surfaces are wet?', image: '', options: ['It stays the same', 'It decreases', 'It increases significantly', 'Only affects trucks'], correct: 2, explanation: 'Wet roads reduce tire grip and increase stopping distance.' },
-            { id: 29, topic: 'First Aid', text: 'What is the recovery position used for?', image: '', options: ['Conscious broken arm', 'Unconscious person who is breathing normally', 'Nosebleed', 'Mild headache'], correct: 1, explanation: 'The recovery position keeps the airway clear for an unconscious breathing person.' },
-            { id: 30, topic: 'Vehicles', text: 'What is the minimum number of passenger doors required on a standard TVDE car?', image: '', options: ['2 doors', '3 doors', '4 doors (or equivalent access)', '6 doors'], correct: 2, explanation: 'TVDE vehicles must comfortably accommodate passengers with easy access.' },
-            { id: 31, topic: 'Driving', text: 'When driving in heavy fog, which lights should you use?', image: '', options: ['High beams', 'Dipped headlights and fog lights', 'Hazard lights while driving normally', 'No lights'], correct: 1, explanation: 'High beams reflect off fog; use dipped beams and fog lights.' },
-            { id: 32, topic: 'Safety', text: 'If you feel drowsy while driving, the safest action is to:', image: '', options: ['Open the window and speed up', 'Drink energy drinks and continue', 'Pull over safely and rest', 'Turn up the music'], correct: 2, explanation: 'Only proper rest cures driver fatigue.' },
-            { id: 33, topic: 'Legislation', text: 'Is smoking allowed inside a TVDE vehicle carrying passengers?', image: '', options: ['Yes, with windows open', 'Yes, driver only', 'No, prohibited', 'Only e-cigarettes'], correct: 2, explanation: 'Smoking is prohibited in public passenger transport vehicles.' },
-            { id: 34, topic: 'Eco-Driving', text: 'Under-inflated tires primarily cause:', image: '', options: ['Lower fuel use', 'Higher fuel consumption and uneven wear', 'Better handling', 'Longer brake life'], correct: 1, explanation: 'Low tire pressure increases rolling resistance and wear.' },
-            { id: 35, topic: 'Customer Service', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
+            { id: 1, topic: 'General', text: 'What is the maximum valid duration of a TVDE driver certificate in Portugal?', image: '', options: ['2 years', '5 years', '10 years', 'Lifetime'], correct: 1, explanation: 'The TVDE driver certificate is valid for 5 years and is renewable.' },
+            { id: 2, topic: 'General', text: 'What is the general maximum speed limit inside built-up areas in Portugal?', image: '', options: ['40 km/h', '50 km/h', '60 km/h', '70 km/h'], correct: 1, explanation: 'Inside urban areas, the general limit is 50 km/h unless posted otherwise.' },
+            { id: 3, topic: 'General', text: 'Which blood alcohol level is the legal limit for a TVDE driver on duty?', image: '', options: ['0.0 g/l', '0.2 g/l', '0.5 g/l', '0.8 g/l'], correct: 1, explanation: 'Professional drivers including TVDE have a lower limit of 0.2 g/l.' },
+            { id: 4, topic: 'General', text: 'What is the maximum vehicle age allowed to operate as TVDE in Portugal?', image: '', options: ['5 years', '7 years', '10 years', '12 years'], correct: 1, explanation: 'TVDE vehicles must be under 7 years old from first registration.' },
+            { id: 5, topic: 'General', text: 'Can a TVDE vehicle pick up passengers directly from the street without a booking?', image: '', options: ['Yes, anywhere', 'Yes, at taxi stands', 'No, only via electronic platform', 'Only at night'], correct: 2, explanation: 'TVDE services may only be contracted electronically via an approved platform.' },
+            { id: 6, topic: 'General', text: 'What is the minimum tread depth required on passenger car tires?', image: '', options: ['1.0 mm', '1.6 mm', '2.0 mm', '3.0 mm'], correct: 1, explanation: 'Legal minimum tire tread depth in the EU/Portugal is 1.6 mm.' },
+            { id: 7, topic: 'General', text: 'What is the universal European emergency telephone number?', image: '', options: ['112', '911', '115', '118'], correct: 0, explanation: '112 works across all EU countries including Portugal.' },
+            { id: 8, topic: 'General', text: 'Who regulates and licenses TVDE operators and drivers in Portugal?', image: '', options: ['PSP', 'IMT', 'GNR', 'ANSR'], correct: 1, explanation: 'IMT (Instituto da Mobilidade e dos Transportes) issues TVDE licenses.' },
+            { id: 9, topic: 'General', text: 'When must passengers wear seatbelts in a TVDE vehicle?', image: '', options: ['Only on highways', 'Only in the front seat', 'Always, in front and rear seats', 'Only outside cities'], correct: 2, explanation: 'All occupants must wear seatbelts whenever the vehicle is moving.' },
+            { id: 10, topic: 'General', text: 'How should a TVDE driver handle a passenger with a guide dog?', image: '', options: ['Refuse the ride', 'Charge an extra fee', 'Accept the ride without extra charge', 'Ask the dog to sit in the trunk'], correct: 2, explanation: 'Assistance animals must be transported free of charge.' },
+            { id: 11, topic: 'General', text: 'Which mandatory badge must be visibly displayed on the TVDE windshield?', image: '', options: ['TAXI sign', 'IMT TVDE badge', 'Municipal sticker', 'No badge required'], correct: 1, explanation: 'A removable TVDE identification badge must be displayed on the windshield.' },
+            { id: 12, topic: 'General', text: 'What is the general speed limit on motorways (autoestradas) for light passenger cars?', image: '', options: ['90 km/h', '100 km/h', '110 km/h', '120 km/h'], correct: 3, explanation: 'The general motorway limit is 120 km/h.' },
+            { id: 13, topic: 'General', text: 'Using a handheld mobile phone while driving is:', image: '', options: ['Allowed under 30 km/h', 'Allowed at red lights', 'Prohibited', 'Allowed for TVDE'], correct: 2, explanation: 'Handheld phone use while driving is strictly prohibited.' },
+            { id: 14, topic: 'General', text: 'Can TVDE vehicles legally use dedicated BUS lanes?', image: '', options: ['Yes, always', 'No, unless specifically authorized', 'Only on weekends', 'Only with passengers'], correct: 1, explanation: 'BUS lanes are generally restricted to buses and taxis unless signage permits TVDE.' },
+            { id: 15, topic: 'General', text: 'Before helping at an accident scene, what is the FIRST priority?', image: '', options: ['Move injured people immediately', 'Ensure the scene is safe', 'Take photos for insurance', 'Drive away'], correct: 1, explanation: 'Always follow Protect, Alert, Aid (PAS): secure the scene first.' },
+            { id: 16, topic: 'General', text: 'What does a continuous white line in the center of the road indicate?', image: '', options: ['Overtaking allowed', 'Do not cross or straddle', 'Parking zone', 'Bus stop ahead'], correct: 1, explanation: 'A solid continuous line must not be crossed.' },
+            { id: 17, topic: 'General', text: 'How often must a 5-year-old TVDE vehicle undergo mandatory periodic inspection (IPO)?', image: '', options: ['Every 6 months', 'Every year', 'Every 2 years', 'Every 4 years'], correct: 1, explanation: 'Public passenger transport vehicles require annual inspections.' },
+            { id: 18, topic: 'General', text: 'If a passenger forgets an item in the vehicle, what should you do?', image: '', options: ['Keep it', 'Throw it away', 'Report it via the platform and return it', 'Sell it after 24h'], correct: 2, explanation: 'Always report lost items promptly through the operator platform.' },
+            { id: 19, topic: 'General', text: 'When approaching a pedestrian crossing with a person waiting to cross, you must:', image: '', options: ['Speed up to pass first', 'Honk to warn them', 'Slow down and stop to give way', 'Only stop if they step out'], correct: 2, explanation: 'Drivers must yield to pedestrians crossing or intending to cross.' },
+            { id: 20, topic: 'General', text: 'Which habit most effectively reduces fuel consumption?', image: '', options: ['Hard acceleration', 'Anticipating traffic and smooth braking', 'Driving in low gear at high RPM', 'Leaving the engine idling for long periods'], correct: 1, explanation: 'Smooth driving and anticipation save significant fuel.' },
+            { id: 21, topic: 'General', text: 'How many hours of training are required for the initial TVDE driver course?', image: '', options: ['10 hours', '25 hours', '50 hours', '100 hours'], correct: 2, explanation: 'The initial TVDE driver training course lasts 50 hours.' },
+            { id: 22, topic: 'General', text: 'What must you carry in the vehicle in case of a breakdown on the road?', image: '', options: ['Warning triangle and reflective vest', 'Spare bumper', 'Fire extinguisher only', 'Extra license plate'], correct: 0, explanation: 'A warning triangle and high-visibility vest are mandatory.' },
+            { id: 23, topic: 'General', text: 'At a roundabout without traffic lights, who normally has priority?', image: '', options: ['Vehicles entering', 'Vehicles already inside the roundabout', 'The largest vehicle', 'The fastest vehicle'], correct: 1, explanation: 'Traffic already circulating inside the roundabout has right of way.' },
+            { id: 24, topic: 'General', text: 'How is the fare for a TVDE trip typically communicated to the passenger?', image: '', options: ['Negotiated verbally', 'Meter on the roof', 'Displayed upfront or calculated in the app', 'Paid in cash only'], correct: 2, explanation: 'TVDE fares are shown and processed electronically through the app.' },
+            { id: 25, topic: 'General', text: 'What does ABS in a vehicle braking system prevent?', image: '', options: ['Engine overheating', 'Wheel lock-up during hard braking', 'Tire punctures', 'Battery drain'], correct: 1, explanation: 'ABS prevents wheels from locking so you retain steering control.' },
+            { id: 26, topic: 'General', text: 'What is the best approach when a passenger wants a specific safe route?', image: '', options: ['Ignore them', 'Follow their reasonable preference', 'Cancel immediately', 'Argue with them'], correct: 1, explanation: 'Good service respects safe, reasonable passenger route requests.' },
+            { id: 27, topic: 'General', text: 'Can a TVDE driver accept payments outside the electronic platform?', image: '', options: ['Yes, cash is fine', 'Only tips', 'No, fares must go through the platform', 'Only on holidays'], correct: 2, explanation: 'All TVDE trip payments must be processed electronically via the platform.' },
+            { id: 28, topic: 'General', text: 'What happens to braking distance when road surfaces are wet?', image: '', options: ['It stays the same', 'It decreases', 'It increases significantly', 'Only affects trucks'], correct: 2, explanation: 'Wet roads reduce tire grip and increase stopping distance.' },
+            { id: 29, topic: 'General', text: 'What is the recovery position used for?', image: '', options: ['Conscious broken arm', 'Unconscious person who is breathing normally', 'Nosebleed', 'Mild headache'], correct: 1, explanation: 'The recovery position keeps the airway clear for an unconscious breathing person.' },
+            { id: 30, topic: 'General', text: 'What is the minimum number of passenger doors required on a standard TVDE car?', image: '', options: ['2 doors', '3 doors', '4 doors (or equivalent access)', '6 doors'], correct: 2, explanation: 'TVDE vehicles must comfortably accommodate passengers with easy access.' },
+            { id: 31, topic: 'General', text: 'When driving in heavy fog, which lights should you use?', image: '', options: ['High beams', 'Dipped headlights and fog lights', 'Hazard lights while driving normally', 'No lights'], correct: 1, explanation: 'High beams reflect off fog; use dipped beams and fog lights.' },
+            { id: 32, topic: 'General', text: 'If you feel drowsy while driving, the safest action is to:', image: '', options: ['Open the window and speed up', 'Drink energy drinks and continue', 'Pull over safely and rest', 'Turn up the music'], correct: 2, explanation: 'Only proper rest cures driver fatigue.' },
+            { id: 33, topic: 'General', text: 'Is smoking allowed inside a TVDE vehicle carrying passengers?', image: '', options: ['Yes, with windows open', 'Yes, driver only', 'No, prohibited', 'Only e-cigarettes'], correct: 2, explanation: 'Smoking is prohibited in public passenger transport vehicles.' },
+            { id: 34, topic: 'General', text: 'Under-inflated tires primarily cause:', image: '', options: ['Lower fuel use', 'Higher fuel consumption and uneven wear', 'Better handling', 'Longer brake life'], correct: 1, explanation: 'Low tire pressure increases rolling resistance and wear.' },
+            { id: 35, topic: 'General', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
         function formatSetCode(num) {
@@ -504,21 +499,28 @@
             return `
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
                     <rect width="1120" height="365" fill="#fdfdee"/>
-                    <path d="M0,0 L865,0 C815,175 660,315 390,342 C210,360 80,335 0,295 Z" fill="#f5e69a"/>
+                    <path d="M0,0 L875,0 C820,180 655,322 385,346 C205,362 78,336 0,295 Z" fill="#f5e69a"/>
                     <path d="M0,0 L852,0 C802,168 650,305 385,331 C205,348 80,322 0,282 Z" fill="#0018e0"/>
                     ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#f2a922"/>` : ''}
                 </svg>`;
         }
 
-        function imtArrowSvg(dir) {
+        function imtArrowSvg(dir, variant = 'blue') {
+            const fill = variant === 'green' ? '#16a34a' : '#0018e0';
+            const stroke = variant === 'green' ? '#14532d' : '#0018e0';
             if (dir === 'left') {
-                return `<svg viewBox="0 0 70 64" width="70" height="64" aria-hidden="true"><polygon points="68,4 68,60 6,32" fill="#0018e0" stroke="#0018e0" stroke-width="4" stroke-linejoin="round"/></svg>`;
+                return `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="72,4 72,60 6,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
             }
-            return `<svg viewBox="0 0 70 64" width="70" height="64" aria-hidden="true"><polygon points="2,4 2,60 64,32" fill="#0018e0" stroke="#0018e0" stroke-width="4" stroke-linejoin="round"/></svg>`;
+            return `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="2,4 2,60 68,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
         }
 
         function imtCheckboxX() {
             return `<svg viewBox="0 0 32 32" width="30" height="30" aria-label="Selected"><line x1="5" y1="5" x2="27" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/><line x1="27" y1="5" x2="5" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/></svg>`;
+        }
+
+        function renderOptionSpacers(count) {
+            const missing = Math.max(0, 4 - count);
+            return Array.from({ length: missing }, () => `<div class="imt-option-spacer" aria-hidden="true"></div>`).join('');
         }
 
         function createDefaultStudent(id, name) {
@@ -575,7 +577,6 @@
             examTimer: null,
             isSubmittingExam: false,
             classSearch: '',
-            classTopic: 'All',
             classIndex: 0,
             classAccessCode: initialCode,
             classAnswers: {},
@@ -768,6 +769,16 @@
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
         }
 
+        function summarizeSetManifest(entries = []) {
+            const summary = { unseen: 0, mistakeFill: 0, recycled: 0 };
+            entries.forEach(e => {
+                if (e.source === 'unseen') summary.unseen++;
+                else if (e.source === 'mistake-fill') summary.mistakeFill++;
+                else summary.recycled++;
+            });
+            return summary;
+        }
+
         function buildSetForStudent(student, forceRotate = false) {
             const setCode = formatSetCode(student.setNumber || 1);
             const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
@@ -834,16 +845,6 @@
             return { questions, setCode, stats: summarizeSetManifest(finalEntries) };
         }
 
-        function summarizeSetManifest(entries = []) {
-            const summary = { unseen: 0, mistakeFill: 0, recycled: 0 };
-            entries.forEach(e => {
-                if (e.source === 'unseen') summary.unseen++;
-                else if (e.source === 'mistake-fill') summary.mistakeFill++;
-                else summary.recycled++;
-            });
-            return summary;
-        }
-
         function setView(viewName) {
             state.view = viewName;
             if (viewName !== 'add-question') state.editingQuestionId = null;
@@ -857,7 +858,7 @@
             { id: 'add-question', label: 'Add Question' },
             { id: 'student-ids', label: 'Student IDs' },
             { id: 'students', label: 'Students' },
-            { id: 'distribution', label: 'Q. Distribution' },
+            { id: 'distribution', label: 'Pool Status' },
             { id: 'class', label: 'Class ↗', href: () => buildModeUrl('class', state.classAccessCode) },
             { id: 'class-test', label: 'Class Test' },
             { id: 'exam', label: 'Exam Start ↗', accent: true, href: () => buildModeUrl('exam') }
@@ -925,7 +926,7 @@
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Question Bank</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
-                            <p class="text-xs text-gray-400 mt-1">Unseen-first + mistake backfill</p>
+                            <p class="text-xs text-gray-400 mt-1">Flat pool • unseen-first + backfill</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Active Student Codes</p>
@@ -1028,7 +1029,7 @@
                             ${missed.map(m => `
                                 <div class="p-2.5 rounded-lg bg-red-50 border border-red-300 text-xs">
                                     <div class="flex justify-between font-bold text-red-800 mb-1">
-                                        <span>${formatQuestionCode(m.id)} • ${escapeHtml(m.topic || 'General')}</span>
+                                        <span>${formatQuestionCode(m.id)}</span>
                                         <span>Picked: ${m.pickedLabel} | Right: ${m.correctLabel}</span>
                                     </div>
                                     <p class="text-gray-900">${escapeHtml(m.text)}</p>
@@ -1044,7 +1045,6 @@
                 <tr class="border-b border-gray-200 hover:bg-gray-50 align-top">
                     <td class="px-4 py-3 font-mono text-xs font-bold text-gray-700">${formatQuestionCode(q.id)}</td>
                     <td class="px-4 py-3">
-                        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 mb-1">${escapeHtml(q.topic || 'General')}</span>
                         <p class="text-sm font-medium text-gray-900">${escapeHtml(q.text)}</p>
                         ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question ${q.id}" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">
@@ -1092,12 +1092,11 @@
             document.getElementById('fill-300-btn')?.addEventListener('click', () => {
                 const need = 300 - state.questions.length;
                 if (need <= 0) return showToast('You already have 300+ questions!', 'info');
-                const topics = ['Legislation', 'Safety', 'Vehicles', 'Customer Service', 'First Aid', 'Driving'];
                 for (let i = 0; i < need; i++) {
                     const id = getNextQuestionId();
                     state.questions.push({
                         id,
-                        topic: topics[id % topics.length],
+                        topic: 'General',
                         text: `Sample TVDE Practice Question #${id}: Which procedure follows road safety and regulatory compliance?`,
                         image: '',
                         options: ['Option A — Standard compliant action', 'Option B — Partial check only', 'Option C — Ignore regulation', 'Option D — Delay action'],
@@ -1138,19 +1137,20 @@
 
         function renderAddQuestion() {
             const editing = state.editingQuestionId ? state.questions.find(q => q.id === state.editingQuestionId) : null;
-            const q = editing || { topic: 'Safety', text: '', image: '', options: ['', '', '', ''], correct: 0, explanation: '' };
+            const q = editing || { topic: 'General', text: '', image: '', options: ['', '', '', ''], correct: 0, explanation: '' };
+            const nextCode = editing ? formatQuestionCode(editing.id) : formatQuestionCode(getNextQuestionId());
 
             return `
                 <div class="max-w-3xl mx-auto space-y-5">
                     <div class="flex items-center justify-between">
-                        <h1 class="text-xl font-bold text-white">${editing ? `Edit Question ${formatQuestionCode(editing.id)}` : 'Add New Question'}</h1>
+                        <h1 class="text-xl font-bold text-white">${editing ? `Edit Question ${nextCode}` : `Add Question (${nextCode} auto-assigned)`}</h1>
                         ${editing ? `<button id="cancel-edit-q" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-xs font-medium text-white">Cancel Edit</button>` : ''}
                     </div>
                     <form id="question-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 sm:p-6 space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Topic</label>
-                                <input id="q-topic" type="text" value="${escapeHtml(q.topic)}" class="w-full px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">
+                            <div class="bg-[#1b222c] border border-gray-700 rounded-lg px-3.5 py-2 flex items-center justify-between text-xs text-gray-300">
+                                <span>Flat-Pool Code</span>
+                                <span class="font-mono font-bold text-green-400">${nextCode}</span>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Correct Answer</label>
@@ -1246,7 +1246,7 @@
 
             document.getElementById('question-form')?.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const topic = document.getElementById('q-topic').value.trim() || 'General';
+                const topic = 'General';
                 const text = document.getElementById('q-text').value.trim();
                 const image = (document.getElementById('q-image-data')?.value || document.getElementById('q-image-url')?.value || '').trim();
                 const rawOptions = [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim());
@@ -1314,7 +1314,7 @@
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h1 class="text-xl font-bold text-white">Student IDs &amp; Numeric Set Rotation</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries • Manual set override enabled • Backfills from mistakes if bank is short.</span>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries • Flat-pool unseen-first + mistake backfill.</span>
                     </div>
                     <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
                         <div class="flex-1 min-w-[200px]">
@@ -1458,53 +1458,76 @@
         }
 
         function renderDistribution() {
-            const byTopic = {};
-            const topicMisses = {};
-            state.questions.forEach(q => {
-                const t = q.topic || 'General';
-                byTopic[t] = (byTopic[t] || 0) + 1;
-            });
-            state.sessions.forEach(s => {
-                (s.missedDetails || []).forEach(m => {
-                    const t = m.topic || 'General';
-                    topicMisses[t] = (topicMisses[t] || 0) + 1;
+            const totalQ = state.questions.length;
+            const uniqueSetsPossible = Math.floor(totalQ / EXAM_QUESTION_COUNT);
+            const deficitForNextSet = totalQ % EXAM_QUESTION_COUNT === 0 ? 0 : EXAM_QUESTION_COUNT - (totalQ % EXAM_QUESTION_COUNT);
+
+            const missMap = {};
+            const shownMap = {};
+            state.studentIds.forEach(s => {
+                Object.entries(s.missedCounts || {}).forEach(([id, c]) => {
+                    missMap[id] = (missMap[id] || 0) + Number(c || 0);
+                });
+                Object.entries(s.shownCounts || {}).forEach(([id, c]) => {
+                    shownMap[id] = (shownMap[id] || 0) + Number(c || 0);
                 });
             });
-            const cards = Object.entries(byTopic).map(([topic, count]) => {
-                const pct = state.questions.length ? Math.round((count / state.questions.length) * 100) : 0;
-                const misses = topicMisses[topic] || 0;
-                return `
-                    <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-2">
-                        <div class="flex justify-between text-sm">
-                            <span class="font-semibold text-white">${escapeHtml(topic)}</span>
-                            <span class="text-green-400 font-bold">${count} Qs (${pct}%)</span>
-                        </div>
-                        <div class="w-full bg-gray-800 rounded-full h-2">
-                            <div class="bg-green-500 h-2 rounded-full" style="width:${pct}%"></div>
-                        </div>
-                        <p class="text-[11px] text-red-300">Total student misses: <strong>${misses}</strong></p>
-                    </div>`;
-            }).join('');
 
-            const uniqueSetsPossible = Math.floor(state.questions.length / EXAM_QUESTION_COUNT);
+            const topMissed = Object.entries(missMap)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 12)
+                .map(([id, cnt]) => {
+                    const q = state.questions.find(item => item.id === Number(id));
+                    const shown = shownMap[id] || cnt;
+                    const rate = Math.round((cnt / Math.max(1, shown)) * 100);
+                    return `
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="font-mono font-bold text-cyan-400">${formatQuestionCode(id)}</span>
+                                <span class="text-xs font-semibold text-red-300">${cnt} misses (${rate}%)</span>
+                            </div>
+                            <p class="text-xs text-gray-200 line-clamp-2">${escapeHtml(q?.text || 'Question removed from bank')}</p>
+                        </div>`;
+                }).join('');
 
             return `
-                <div class="space-y-4">
+                <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h1 class="text-xl font-bold text-white">Question Distribution &amp; Miss Rate</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Bank: ${state.questions.length} Qs • ${uniqueSetsPossible} full zero-overlap 30-Q sets • Deficit auto-fills from mistakes.</span>
+                        <h1 class="text-xl font-bold text-white">Flat-Pool Distribution Status</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">No manual topic tags • Unseen-first + mistake backfill + least-seen fallback</span>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Total Flat Pool</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
+                            <p class="text-xs text-gray-400 mt-1">Auto-numbered #001..#${String(Math.max(1, totalQ)).padStart(3, '0')}</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Zero-Overlap 30-Q Sets</p>
+                            <p class="text-3xl font-extrabold text-cyan-400 mt-1">${uniqueSetsPossible}</p>
+                            <p class="text-xs text-gray-400 mt-1">${deficitForNextSet ? `${deficitForNextSet} Qs short of next full set (auto-backfilled)` : 'Exact multiple of 30'}</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Tracked Mistake Codes</p>
+                            <p class="text-3xl font-extrabold text-amber-400 mt-1">${Object.keys(missMap).length}</p>
+                            <p class="text-xs text-gray-400 mt-1">Used first when unseen pool runs short</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h2 class="text-base font-bold text-white">Highest-Mistake Questions (Backfill Priority)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${topMissed || `<div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 text-sm text-gray-400 col-span-full">No student misses recorded yet.</div>`}
+                        </div>
+                    </div>
                 </div>`;
         }
 
         function renderClass() {
-            const topics = ['All', ...new Set(state.questions.map(q => q.topic || 'General'))];
-            const filtered = state.questions.filter(q => {
-                const matchTopic = state.classTopic === 'All' || (q.topic || 'General') === state.classTopic;
-                const matchText = !state.classSearch || q.text.toLowerCase().includes(state.classSearch.toLowerCase());
-                return matchTopic && matchText;
-            });
+            const filtered = state.questions.filter(q =>
+                !state.classSearch || q.text.toLowerCase().includes(state.classSearch.toLowerCase())
+            );
 
             const verifiedStudent = findStudentByCode(state.classAccessCode);
             if (!verifiedStudent) {
@@ -1545,10 +1568,7 @@
                             <span class="font-semibold text-white">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-36">
-                            <select id="class-topic" class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs">
-                                ${topics.map(t => `<option value="${escapeHtml(t)}" ${state.classTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
-                            </select>
+                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-44">
                             <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold">
                                 ${state.showAllAnswers ? 'Hide Answers' : 'Show Answers'}
                             </button>
@@ -1590,6 +1610,7 @@
                                         <div class="imt-checkbox">${mark}</div>
                                     </button>`;
                             }).join('')}
+                            ${renderOptionSpacers((cur.options || []).length)}
                         </div>
 
                         <div class="imt-bottom-bar">
@@ -1615,7 +1636,6 @@
             });
             document.getElementById('toggle-answers-btn')?.addEventListener('click', () => { state.showAllAnswers = !state.showAllAnswers; render(); });
             document.getElementById('class-search')?.addEventListener('input', (e) => { state.classSearch = e.target.value; state.classIndex = 0; render(); });
-            document.getElementById('class-topic')?.addEventListener('change', (e) => { state.classTopic = e.target.value; state.classIndex = 0; render(); });
             document.querySelectorAll('[data-class-opt-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const qid = Number(btn.dataset.classOptQ);
@@ -1813,6 +1833,7 @@
                                         <div class="imt-checkbox">${picked ? imtCheckboxX() : ''}</div>
                                     </button>`;
                             }).join('')}
+                            ${renderOptionSpacers((cur.options || []).length)}
                         </div>
 
                         <div class="imt-bottom-bar">
@@ -1825,8 +1846,9 @@
                                 }).join('')}
                             </div>
                             <div class="imt-right-stack">
-                                ${allAnswered ? `<button type="button" id="exam-fim" class="imt-fim-btn">Fim</button>` : ''}
-                                <button type="button" id="exam-next" ${isLastQuestion ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right ${isLastQuestion ? 'last-question' : ''}" aria-label="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
+                                ${allAnswered
+                                    ? `<button type="button" id="exam-fim" class="imt-arrow-btn imt-arrow-right imt-fim-arrow" aria-label="Fim">${imtArrowSvg('right', 'green')}<span class="imt-arrow-num">Fim</span></button>`
+                                    : `<button type="button" id="exam-next" ${isLastQuestion ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right ${isLastQuestion ? 'last-question' : ''}" aria-label="Next">${imtArrowSvg('right', 'blue')}<span class="imt-arrow-num">${nextNum}</span></button>`}
                             </div>
                         </div>
                     </div>
