@@ -25,7 +25,7 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            background: #fdfdee;
+            background: #f7f4e4;
             color: #111827;
             border: 3px solid #9ca3af;
             border-radius: 6px;
@@ -33,10 +33,10 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
         }
 
-        /* Top half: Blue curved backdrop + golden-yellow rim + cream question card + timer circle */
+        /* Top half: Blue curved backdrop + feathered golden-yellow rim + question text + timer circle */
         .imt-top-half {
             position: relative;
-            background: #fdfdee;
+            background: #f7f4e4;
             min-height: 365px;
             overflow: hidden;
         }
@@ -56,16 +56,16 @@
             flex-direction: row;
             align-items: stretch;
             min-height: 365px;
-            padding: 0 20px 24px 0;
-            gap: 18px;
+            padding: 10px 20px 16px 14px;
+            gap: 20px;
         }
         .imt-left-pane {
             width: 53%;
             display: flex;
             align-items: stretch;
             justify-content: stretch;
-            min-height: 341px;
-            overflow: hidden;
+            min-height: 335px;
+            overflow: visible;
         }
         .imt-left-photo {
             width: 100%;
@@ -74,8 +74,8 @@
             max-height: 341px;
             object-fit: cover;
             border: none;
-            border-radius: 0;
-            box-shadow: none;
+            border-radius: 4px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
             background: #0018e0;
             display: block;
         }
@@ -87,7 +87,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px 24px;
+            padding: 4px 8px 10px 4px;
             position: relative;
         }
         .imt-right-pane {
@@ -95,13 +95,13 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            padding-top: 14px;
+            padding-top: 8px;
         }
         .imt-right-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            min-height: 92px;
+            min-height: 96px;
             padding-right: 4px;
         }
         .imt-serial-num {
@@ -111,10 +111,11 @@
             line-height: 1;
             margin-left: 0;
             margin-right: auto;
-            padding-left: 34px;
-            padding-top: 10px;
+            padding-left: 28px;
+            padding-right: 22px;
+            padding-top: 12px;
             letter-spacing: -1px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
         }
         .imt-timer-badge {
             width: 108px;
@@ -142,17 +143,16 @@
             border: 1.5px solid #e6d57a;
         }
         .imt-question-card {
-            background: #fbfbe4;
-            border: 2px solid #e8dc8a;
-            border-radius: 6px;
-            padding: 18px 20px;
+            background: rgba(247, 244, 228, 0.88);
+            border: 1px solid rgba(210, 198, 126, 0.45);
+            border-radius: 4px;
+            padding: 16px 20px;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
-            margin-top: 6px;
-            min-height: 210px;
+            margin-top: 10px;
+            min-height: 205px;
         }
         .imt-question-text {
             font-size: 1.45rem;
@@ -163,7 +163,7 @@
 
         /* Seamless A-D options rows locked to a 4-row vertical footprint */
         .imt-options-wrap {
-            background: #fdfdee;
+            background: #f7f4e4;
             padding: 6px 16px 6px 16px;
             display: flex;
             flex-direction: column;
@@ -244,7 +244,7 @@
             align-items: flex-end;
             justify-content: space-between;
             padding: 14px 14px 12px 14px;
-            background: #fdfdee;
+            background: #f7f4e4;
             gap: 8px;
             min-height: 98px;
             overflow: hidden;
@@ -383,7 +383,7 @@
         .res-opt.wrong-opt .res-letter { background: #b91c1c; color: #ffffff; }
 
         @media (max-width: 860px) {
-            .imt-top-content { flex-direction: column; padding: 0 14px 18px 14px; }
+            .imt-top-content { flex-direction: column; padding: 10px 14px 18px 14px; }
             .imt-left-pane, .imt-right-pane { width: 100%; min-height: auto; }
             .imt-left-photo, .imt-left-logo-panel { min-height: 220px; max-height: 260px; }
             .imt-serial-num { margin-left: 0; margin-right: auto; padding-left: 0; font-size: 3rem; }
@@ -479,28 +479,65 @@
         }
 
         function imtLogoSvg(size = 'large') {
-            const w = size === 'small' ? 190 : 380;
-            const h = size === 'small' ? 130 : 215;
+            if (size === 'small') {
+                return `
+                    <svg viewBox="0 0 240 140" width="210" height="122" class="max-w-full h-auto" aria-label="IMT Logo">
+                        <defs>
+                            <filter id="imtCardShadowSm" x="-18%" y="-18%" width="136%" height="136%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.32"/>
+                            </filter>
+                        </defs>
+                        <g filter="url(#imtCardShadowSm)">
+                            <rect x="10" y="8" width="220" height="120" rx="14" fill="#1724d6"/>
+                            <path d="M16,86 C65,126 175,126 224,86 L224,114 C224,122 218,128 210,128 L30,128 C22,128 16,122 16,114 Z" fill="#f2b729"/>
+                            <path d="M14,80 C65,120 175,120 226,80 L226,108 C226,116 220,122 212,122 L28,122 C20,122 14,116 14,108 Z" fill="#1724d6"/>
+                            <path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#ff1b2d"/>
+                            <path d="M22,62 C22,50 33,42 45,42 C56,42 66,49 74,56 C82,63 91,64 98,57" fill="none" stroke="#00d86c" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M26,88 C38,80 51,78 63,86 C75,94 86,94 95,85" fill="none" stroke="#00d2ff" stroke-width="16" stroke-linecap="round"/>
+                            <rect x="104" y="38" width="18" height="62" rx="6" fill="#00b7e8"/>
+                            <circle cx="113" cy="21" r="10" fill="#00b7e8"/>
+                            <text x="128" y="99" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="84" fill="#00b7e8" letter-spacing="-5">mt</text>
+                        </g>
+                    </svg>`;
+            }
             return `
-                <svg viewBox="0 0 380 215" width="${w}" height="${h}" class="max-w-full h-auto" aria-label="IMT Logo">
-                    <path d="M22,38 C22,22 36,12 52,12 L78,12 C94,12 106,24 106,38 C106,52 94,64 78,64 L52,64 C36,64 22,54 22,38 Z" fill="#ff0022"/>
-                    <path d="M12,86 C12,68 28,56 46,56 C62,56 76,66 88,76 C100,86 112,88 122,78 C130,70 130,54 118,48" fill="none" stroke="#00e066" stroke-width="28" stroke-linecap="round"/>
-                    <path d="M18,128 C34,116 54,112 72,124 C90,136 106,136 118,122" fill="none" stroke="#00d8ff" stroke-width="26" stroke-linecap="round"/>
-                    <rect x="136" y="54" width="32" height="106" rx="10" fill="#00c8ff"/>
-                    <circle cx="152" cy="24" r="18" fill="#00c8ff"/>
-                    <text x="178" y="160" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="146" fill="#00c8ff" letter-spacing="-8">mt</text>
-                    <text x="138" y="182" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">Instituto da</text>
-                    <text x="138" y="200" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">Mobilidade e</text>
-                    <text x="138" y="214" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" fill="#e5f4ff">dos Transportes, I.P.</text>
+                <svg viewBox="0 0 540 315" width="540" height="315" class="w-full h-full max-w-none" aria-label="IMT Logo">
+                    <defs>
+                        <filter id="imtCardShadow" x="-16%" y="-16%" width="132%" height="136%">
+                            <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#000000" flood-opacity="0.34"/>
+                        </filter>
+                        <filter id="imtEmblemSoft" x="-12%" y="-12%" width="124%" height="124%">
+                            <feGaussianBlur stdDeviation="1.4"/>
+                        </filter>
+                    </defs>
+                    <g filter="url(#imtCardShadow)">
+                        <path d="M12,12 L528,12 L528,238 C405,302 135,302 12,238 Z" fill="#f3b828"/>
+                        <path d="M12,12 L528,12 L528,224 C405,288 135,288 12,224 Z" fill="#1827d8"/>
+                        <g filter="url(#imtEmblemSoft)">
+                            <path d="M56,66 C56,43 76,29 102,29 L142,29 C168,29 186,45 186,66 C186,87 168,103 142,103 L102,103 C76,103 56,89 56,66 Z" fill="#ff1b2d"/>
+                            <path d="M40,136 C40,109 64,92 92,92 C117,92 139,108 158,123 C177,138 196,141 212,126" fill="none" stroke="#00d86c" stroke-width="40" stroke-linecap="round"/>
+                            <path d="M50,196 C76,178 106,172 134,190 C162,208 187,208 206,187" fill="none" stroke="#00d2ff" stroke-width="38" stroke-linecap="round"/>
+                            <rect x="234" y="88" width="44" height="142" rx="14" fill="#00b4e6"/>
+                            <circle cx="256" cy="48" r="24" fill="#00b4e6"/>
+                            <text x="292" y="226" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="198" fill="#00b4e6" letter-spacing="-11">mt</text>
+                        </g>
+                        <text x="238" y="254" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="19" fill="#d9eefc">Instituto da</text>
+                        <text x="238" y="274" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="19" fill="#d9eefc">Mobilidade e dos Transportes, I.P.</text>
+                    </g>
                 </svg>`;
         }
 
         function imtTopBgSvg(showTimerCircle = true) {
             return `
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
-                    <rect width="1120" height="365" fill="#fdfdee"/>
-                    <path d="M0,0 L945,0 C895,198 730,336 435,358 C225,372 90,348 0,316 Z" fill="#f2b729"/>
-                    <path d="M0,0 L912,0 C866,184 712,318 425,342 C218,358 86,334 0,302 Z" fill="#0018e0"/>
+                    <defs>
+                        <filter id="imtCurveBlur" x="-15%" y="-15%" width="130%" height="130%">
+                            <feGaussianBlur stdDeviation="7"/>
+                        </filter>
+                    </defs>
+                    <rect width="1120" height="365" fill="#f7f4e4"/>
+                    <path d="M0,0 L930,0 C875,205 715,340 420,360 C215,374 86,348 0,318 Z" fill="#f2b729" filter="url(#imtCurveBlur)"/>
+                    <path d="M0,0 L895,0 C845,188 695,322 410,344 C208,358 82,334 0,304 Z" fill="#0018e0"/>
                     ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#f2a922"/>` : ''}
                 </svg>`;
         }
@@ -1756,7 +1793,7 @@
                                         <div class="pl-12">
                                             ${q.image
                                                 ? `<img src="${escapeHtml(q.image)}" alt="Q${q.id}" class="max-h-52 w-auto rounded-lg border border-gray-400 bg-white object-contain">`
-                                                : `<div class="inline-flex items-center justify-center bg-[#0018e0] rounded-lg p-3 shadow">${imtLogoSvg('small')}</div>`}
+                                                : `<div class="inline-flex items-center justify-center rounded-xl p-1">${imtLogoSvg('small')}</div>`}
                                         </div>
 
                                         <div class="pl-12 space-y-2">
