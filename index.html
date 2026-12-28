@@ -33,7 +33,7 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
         }
 
-        /* Top half: Blue curved backdrop + yellow bottom arc + cream question card + top-right blue timer circle */
+        /* Top half: Blue curved backdrop + soft yellow bottom arc + cream question card + timer circle */
         .imt-top-half {
             position: relative;
             background: #fdfdee;
@@ -56,48 +56,64 @@
             flex-direction: row;
             align-items: stretch;
             min-height: 365px;
-            padding: 16px 20px 26px 24px;
+            padding: 0 20px 24px 0;
             gap: 18px;
         }
         .imt-left-pane {
-            width: 52%;
+            width: 53%;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-bottom: 18px;
+            align-items: stretch;
+            justify-content: stretch;
+            min-height: 341px;
+            overflow: hidden;
         }
         .imt-left-photo {
             width: 100%;
-            max-height: 290px;
+            height: 100%;
+            min-height: 325px;
+            max-height: 341px;
             object-fit: cover;
-            border: 3px solid #ffffff;
-            border-radius: 6px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-            background: #0014d4;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: #0018e0;
+            display: block;
+        }
+        .imt-left-logo-panel {
+            width: 100%;
+            height: 100%;
+            min-height: 325px;
+            background: #0018e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 24px;
+            position: relative;
         }
         .imt-right-pane {
-            width: 48%;
+            width: 47%;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            padding-top: 14px;
         }
         .imt-right-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             min-height: 92px;
-            padding-right: 6px;
+            padding-right: 4px;
         }
         .imt-serial-num {
             color: #00d8ff;
             font-size: 4.1rem;
-            font-weight: 900;
+            font-weight: 800;
             line-height: 1;
             margin-left: 0;
             margin-right: auto;
-            padding-left: 36px;
+            padding-left: 34px;
             padding-top: 10px;
-            letter-spacing: -1.5px;
+            letter-spacing: -1px;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         }
         .imt-timer-badge {
@@ -106,40 +122,40 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ff1a1a;
+            color: #e61919;
             font-size: 3.1rem;
-            font-weight: 900;
+            font-weight: 800;
             line-height: 1;
             margin-top: -10px;
             margin-right: -4px;
         }
         .imt-class-badge {
             background: #0018e0;
-            color: #ffd400;
+            color: #f3e59b;
             font-size: 0.72rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 6px 14px;
             border-radius: 999px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            margin-top: 12px;
-            border: 2px solid #ffd400;
+            margin-top: 10px;
+            border: 1.5px solid #e6d57a;
         }
         .imt-question-card {
-            background: #fbfbe2;
-            border: 1.5px solid #d4d4b0;
+            background: #fbfbe4;
+            border: 2px solid #e8dc8a;
             border-radius: 6px;
             padding: 18px 20px;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
-            margin-top: 8px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+            margin-top: 6px;
             min-height: 210px;
         }
         .imt-question-text {
-            font-size: 1.48rem;
+            font-size: 1.45rem;
             font-weight: 600;
             color: #111827;
             line-height: 1.32;
@@ -159,7 +175,7 @@
             justify-content: space-between;
             background: transparent;
             border: none;
-            border-bottom: 1px solid #d8d8bc;
+            border-bottom: 1px solid #dcdcb8;
             padding: 7px 6px;
             cursor: pointer;
             transition: background 0.12s;
@@ -168,17 +184,23 @@
             min-height: 54px;
         }
         .imt-option-row:last-child { border-bottom: none; }
-        .imt-option-row:hover { background: rgba(0, 24, 224, 0.05); }
-        .imt-option-row.selected { background: rgba(0, 24, 224, 0.07); }
-        .imt-option-row.correct-highlight { background: rgba(220, 38, 38, 0.09); }
+        .imt-option-row:hover { background: rgba(0, 24, 224, 0.04); }
+        .imt-option-row.selected { background: rgba(0, 24, 224, 0.06); }
+        .imt-option-row.correct-highlight { background: rgba(22, 163, 74, 0.08); }
+
+        /* Non-bold letters: black when unselected, blue when selected */
         .imt-opt-letter {
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: #0018e0;
+            font-size: 2.25rem;
+            font-weight: 500;
+            color: #111827;
             width: 52px;
             line-height: 1;
             flex-shrink: 0;
             text-align: center;
+            transition: color 0.12s;
+        }
+        .imt-option-row.selected .imt-opt-letter {
+            color: #0018e0;
         }
         .imt-opt-text-box {
             flex: 1;
@@ -188,7 +210,7 @@
             padding: 10px 14px;
             margin: 0 12px 0 4px;
             font-size: 1.15rem;
-            font-weight: 500;
+            font-weight: 400;
             color: #111827;
             line-height: 1.3;
         }
@@ -204,14 +226,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            font-weight: 900;
-            color: #111827;
             flex-shrink: 0;
             border-radius: 2px;
         }
 
-        /* Bottom bar: Blue corner triangles + strip + large blue triangle pointer + FIM centered on right arrow */
+        /* Bottom bar: balanced arrows + full strip + pointer + FIM centered on right arrow */
         .imt-bottom-bar {
             display: flex;
             align-items: flex-end;
@@ -223,8 +242,8 @@
         }
         .imt-arrow-btn {
             position: relative;
-            width: 82px;
-            height: 70px;
+            width: 70px;
+            height: 64px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -243,18 +262,18 @@
             display: block;
         }
         .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); }
-        .imt-arrow-btn:disabled { opacity: 0.45; cursor: default; }
+        .imt-arrow-btn:disabled { opacity: 0.42; cursor: default; }
         .imt-arrow-btn.last-question { opacity: 1; cursor: default; }
         .imt-arrow-num {
             position: relative;
             z-index: 1;
             color: #00e5ff;
-            font-size: 1.5rem;
-            font-weight: 800;
+            font-size: 1.35rem;
+            font-weight: 600;
             line-height: 1;
         }
-        .imt-arrow-left .imt-arrow-num { padding-left: 14px; }
-        .imt-arrow-right .imt-arrow-num { padding-right: 14px; }
+        .imt-arrow-left .imt-arrow-num { padding-left: 12px; }
+        .imt-arrow-right .imt-arrow-num { padding-right: 12px; }
 
         .imt-strip-scroll {
             display: flex;
@@ -274,7 +293,7 @@
             min-width: 24px;
             height: 24px;
             font-size: 0.88rem;
-            font-weight: 800;
+            font-weight: 400;
             border-radius: 3px;
             display: inline-flex;
             align-items: center;
@@ -287,6 +306,7 @@
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
+        .imt-nav-num.current { color: #0018e0; font-weight: 600; }
         .imt-nav-num.current::after {
             content: "";
             position: absolute;
@@ -306,26 +326,26 @@
             align-items: flex-end;
             justify-content: flex-end;
             flex-shrink: 0;
-            width: 82px;
-            height: 70px;
+            width: 70px;
+            height: 64px;
         }
         .imt-fim-btn {
             position: absolute;
-            top: 17px;
-            left: 44%;
+            top: 16px;
+            left: 42%;
             transform: translateX(-50%);
             z-index: 8;
             background: #16a34a;
             color: #ffffff;
-            font-size: 0.9rem;
-            font-weight: 900;
-            padding: 5px 0;
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 4px 0;
             border-radius: 6px;
             border: 2px solid #14532d;
             cursor: pointer;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-            width: 64px;
-            letter-spacing: 0.04em;
+            width: 56px;
+            letter-spacing: 0.03em;
         }
         .imt-fim-btn:hover { background: #15803d; }
 
@@ -337,14 +357,8 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
             color: #111827;
         }
-        .res-card.right {
-            background: #d9f2e1;
-            border-color: #22c55e;
-        }
-        .res-card.wrong {
-            background: #f9d8d8;
-            border-color: #ef4444;
-        }
+        .res-card.right { background: #d9f2e1; border-color: #22c55e; }
+        .res-card.wrong { background: #f9d8d8; border-color: #ef4444; }
         .res-opt {
             display: flex;
             align-items: center;
@@ -355,22 +369,9 @@
             gap: 10px;
             border: 1.5px solid transparent;
         }
-        .res-opt.neutral {
-            background: rgba(255, 255, 255, 0.65);
-            color: #374151;
-        }
-        .res-opt.correct-opt {
-            background: #bbf7d0;
-            border-color: #16a34a;
-            color: #052e16;
-            font-weight: 700;
-        }
-        .res-opt.wrong-opt {
-            background: #fecaca;
-            border-color: #dc2626;
-            color: #450a0a;
-            font-weight: 700;
-        }
+        .res-opt.neutral { background: rgba(255, 255, 255, 0.65); color: #374151; }
+        .res-opt.correct-opt { background: #bbf7d0; border-color: #16a34a; color: #052e16; font-weight: 700; }
+        .res-opt.wrong-opt { background: #fecaca; border-color: #dc2626; color: #450a0a; font-weight: 700; }
         .res-letter {
             width: 28px;
             height: 28px;
@@ -378,7 +379,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.85rem;
             flex-shrink: 0;
         }
@@ -387,9 +388,10 @@
         .res-opt.wrong-opt .res-letter { background: #b91c1c; color: #ffffff; }
 
         @media (max-width: 860px) {
-            .imt-top-content { flex-direction: column; padding: 14px; }
-            .imt-left-pane, .imt-right-pane { width: 100%; }
-            .imt-serial-num { margin-left: 0; margin-right: 0; padding-left: 0; font-size: 3rem; }
+            .imt-top-content { flex-direction: column; padding: 0 14px 18px 14px; }
+            .imt-left-pane, .imt-right-pane { width: 100%; min-height: auto; }
+            .imt-left-photo, .imt-left-logo-panel { min-height: 220px; max-height: 260px; }
+            .imt-serial-num { margin-left: 0; margin-right: auto; padding-left: 0; font-size: 3rem; }
             .imt-timer-badge { width: 84px; height: 70px; font-size: 2.3rem; }
         }
     </style>
@@ -414,7 +416,7 @@
     <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <!-- CUSTOM CONFIRM / MISSED-QUESTIONS MODAL (Off-white centered box) -->
+    <!-- CUSTOM CONFIRM / INFO MODAL (Off-white centered box, Sim first / Não second) -->
     <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
         <div class="bg-[#f5f4ec] text-gray-900 border-2 border-gray-400 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 id="modal-title" class="text-xl font-extrabold text-gray-900 text-center">Confirm Action</h3>
@@ -431,7 +433,8 @@
         const EXAM_QUESTION_COUNT = 30;
         const MAX_ATTEMPTS_PER_SET = 10;
         const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
-        const STORAGE_KEY = 'tvde_platform_state_v3';
+        const STORAGE_KEY = 'tvde_platform_state_v4';
+        const MAX_IMAGE_DATA_BYTES = 900 * 1024;
 
         const STARTER_QUESTIONS = [
             { id: 1, topic: 'Legislation', text: 'What is the maximum valid duration of a TVDE driver certificate in Portugal?', image: '', options: ['2 years', '5 years', '10 years', 'Lifetime'], correct: 1, explanation: 'The TVDE driver certificate is valid for 5 years and is renewable.' },
@@ -471,6 +474,15 @@
             { id: 35, topic: 'Customer Service', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
+        function formatSetCode(num) {
+            const n = Math.max(1, Number(num) || 1);
+            return String(n).padStart(2, '0');
+        }
+
+        function formatQuestionCode(id) {
+            return `#${String(Number(id) || 0).padStart(3, '0')}`;
+        }
+
         function imtLogoSvg(size = 'large') {
             const w = size === 'small' ? 190 : 380;
             const h = size === 'small' ? 130 : 215;
@@ -492,21 +504,21 @@
             return `
                 <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
                     <rect width="1120" height="365" fill="#fdfdee"/>
-                    <path d="M0,0 L865,0 C815,175 660,315 390,342 C210,360 80,335 0,295 Z" fill="#ffd400"/>
+                    <path d="M0,0 L865,0 C815,175 660,315 390,342 C210,360 80,335 0,295 Z" fill="#f5e69a"/>
                     <path d="M0,0 L852,0 C802,168 650,305 385,331 C205,348 80,322 0,282 Z" fill="#0018e0"/>
-                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#0018e0"/>` : ''}
+                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#f2a922"/>` : ''}
                 </svg>`;
         }
 
         function imtArrowSvg(dir) {
             if (dir === 'left') {
-                return `<svg viewBox="0 0 82 70" width="82" height="70" aria-hidden="true"><polygon points="80,4 80,66 8,35" fill="#0018e0" stroke="#0018e0" stroke-width="5" stroke-linejoin="round"/></svg>`;
+                return `<svg viewBox="0 0 70 64" width="70" height="64" aria-hidden="true"><polygon points="68,4 68,60 6,32" fill="#0018e0" stroke="#0018e0" stroke-width="4" stroke-linejoin="round"/></svg>`;
             }
-            return `<svg viewBox="0 0 82 70" width="82" height="70" aria-hidden="true"><polygon points="2,4 2,66 74,35" fill="#0018e0" stroke="#0018e0" stroke-width="5" stroke-linejoin="round"/></svg>`;
+            return `<svg viewBox="0 0 70 64" width="70" height="64" aria-hidden="true"><polygon points="2,4 2,60 64,32" fill="#0018e0" stroke="#0018e0" stroke-width="4" stroke-linejoin="round"/></svg>`;
         }
 
         function imtCheckboxX() {
-            return `<svg viewBox="0 0 32 32" width="28" height="28" aria-label="Selected"><line x1="6" y1="6" x2="26" y2="26" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/><line x1="26" y1="6" x2="6" y2="26" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+            return `<svg viewBox="0 0 32 32" width="30" height="30" aria-label="Selected"><line x1="5" y1="5" x2="27" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/><line x1="27" y1="5" x2="5" y2="27" stroke="#0018e0" stroke-width="5.2" stroke-linecap="round"/></svg>`;
         }
 
         function createDefaultStudent(id, name) {
@@ -517,7 +529,9 @@
                 setNumber: 1,
                 attemptsOnCurrentSet: 0,
                 currentSetIds: [],
+                setManifests: {},
                 usedQuestionIds: [],
+                shownCounts: {},
                 missedCounts: {},
                 active: true
             };
@@ -559,6 +573,7 @@
             editingQuestionId: null,
             activeExam: null,
             examTimer: null,
+            isSubmittingExam: false,
             classSearch: '',
             classTopic: 'All',
             classIndex: 0,
@@ -568,39 +583,72 @@
             classTest: { questions: [], answers: {}, submitted: false }
         };
 
+        function normalizeQuestion(q, fallbackId) {
+            const opts = Array.isArray(q?.options) ? q.options.map(o => String(o ?? '')).filter(Boolean) : [];
+            const safeOpts = opts.length >= 2 ? opts.slice(0, 4) : ['Option A', 'Option B'];
+            const correctIdx = Math.max(0, Math.min(safeOpts.length - 1, Number(q?.correct) || 0));
+            return {
+                id: Number(q?.id) || fallbackId,
+                topic: String(q?.topic || 'General').trim() || 'General',
+                text: String(q?.text || '').trim(),
+                image: typeof q?.image === 'string' ? q.image : '',
+                options: safeOpts,
+                correct: correctIdx,
+                explanation: String(q?.explanation || '').trim()
+            };
+        }
+
         function saveState() {
+            const payload = JSON.stringify({
+                questions: state.questions,
+                studentIds: state.studentIds,
+                sessions: state.sessions
+            });
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    questions: state.questions,
-                    studentIds: state.studentIds,
-                    sessions: state.sessions
-                }));
+                localStorage.setItem(STORAGE_KEY, payload);
+                return true;
             } catch (err) {
-                console.warn('localStorage save skipped:', err);
+                console.warn('localStorage save error:', err);
+                if (err && err.name === 'QuotaExceededError') {
+                    showToast('Storage full! Remove large uploaded images or export JSON backup.', 'error');
+                }
+                return false;
             }
         }
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                let raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) raw = localStorage.getItem('tvde_platform_state_v3');
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.questions) && parsed.questions.length) state.questions = parsed.questions;
+                if (Array.isArray(parsed.questions) && parsed.questions.length) {
+                    const seenIds = new Set();
+                    state.questions = parsed.questions
+                        .map((q, idx) => normalizeQuestion(q, idx + 1))
+                        .filter(q => {
+                            if (!q.text || seenIds.has(q.id)) return false;
+                            seenIds.add(q.id);
+                            return true;
+                        });
+                }
                 if (Array.isArray(parsed.studentIds) && parsed.studentIds.length) {
-                    state.studentIds = parsed.studentIds.map(s => ({
-                        ...createDefaultStudent(s.id, s.name),
+                    state.studentIds = parsed.studentIds.map((s, idx) => ({
+                        ...createDefaultStudent(s?.id || `TVDE-${2000 + idx}`, s?.name || 'Student'),
                         ...s,
-                        setNumber: s.setNumber || 1,
-                        attemptsOnCurrentSet: s.attemptsOnCurrentSet || 0,
-                        currentSetIds: Array.isArray(s.currentSetIds) ? s.currentSetIds : [],
-                        usedQuestionIds: Array.isArray(s.usedQuestionIds) ? s.usedQuestionIds : [],
-                        missedCounts: (s.missedCounts && typeof s.missedCounts === 'object') ? s.missedCounts : {},
-                        active: s.active !== false
+                        setNumber: Math.max(1, Number(s?.setNumber) || 1),
+                        attemptsOnCurrentSet: Math.max(0, Number(s?.attemptsOnCurrentSet) || 0),
+                        currentSetIds: Array.isArray(s?.currentSetIds) ? Array.from(new Set(s.currentSetIds.map(Number))) : [],
+                        setManifests: (s?.setManifests && typeof s.setManifests === 'object') ? s.setManifests : {},
+                        usedQuestionIds: Array.isArray(s?.usedQuestionIds) ? Array.from(new Set(s.usedQuestionIds.map(Number))) : [],
+                        shownCounts: (s?.shownCounts && typeof s.shownCounts === 'object') ? s.shownCounts : {},
+                        missedCounts: (s?.missedCounts && typeof s.missedCounts === 'object') ? s.missedCounts : {},
+                        active: s?.active !== false
                     }));
                 }
                 if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
             } catch (err) {
-                console.warn('localStorage load skipped:', err);
+                console.warn('localStorage load fallback:', err);
             }
         }
 
@@ -614,13 +662,14 @@
         }
 
         function formatTime(sec) {
-            const m = Math.floor(Math.max(0, sec) / 60);
-            const s = Math.max(0, sec) % 60;
+            const safe = Math.max(0, Math.floor(Number(sec) || 0));
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
         function formatMinutesOnly(sec) {
-            return Math.max(0, Math.ceil(sec / 60));
+            return Math.max(0, Math.ceil(Math.max(0, Number(sec) || 0) / 60));
         }
 
         function getNextQuestionId() {
@@ -681,10 +730,19 @@
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-message').innerHTML = messageHtml;
 
+            const cleanup = () => {
+                overlay.classList.add('hidden');
+                document.removeEventListener('keydown', onKeyDown);
+                overlay.onclick = null;
+            };
+            const onKeyDown = (e) => { if (e.key === 'Escape') cleanup(); };
+            document.addEventListener('keydown', onKeyDown);
+            overlay.onclick = (e) => { if (e.target === overlay) cleanup(); };
+
             if (options.infoOnly) {
                 actions.innerHTML = `<button id="modal-cancel" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition">Close</button>`;
                 overlay.classList.remove('hidden');
-                document.getElementById('modal-cancel').onclick = () => overlay.classList.add('hidden');
+                document.getElementById('modal-cancel').onclick = cleanup;
                 return;
             }
 
@@ -698,17 +756,11 @@
                 <button id="modal-cancel" class="px-6 py-2.5 rounded-lg ${cancelCls} text-sm font-bold transition">${cancelLabel}</button>
             `;
             overlay.classList.remove('hidden');
-
-            const cleanup = () => {
-                overlay.classList.add('hidden');
-                document.removeEventListener('keydown', onKeyDown);
-            };
-            const onKeyDown = (e) => {
-                if (e.key === 'Escape') cleanup();
-            };
-            document.addEventListener('keydown', onKeyDown);
             document.getElementById('modal-cancel').onclick = cleanup;
-            document.getElementById('modal-confirm').onclick = () => { cleanup(); onConfirm(); };
+            document.getElementById('modal-confirm').onclick = () => {
+                cleanup();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
         }
 
         function findStudentByCode(code) {
@@ -717,32 +769,79 @@
         }
 
         function buildSetForStudent(student, forceRotate = false) {
+            const setCode = formatSetCode(student.setNumber || 1);
             const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
             const bankMap = new Map(state.questions.map(q => [q.id, q]));
 
-            if (!forceRotate && Array.isArray(student.currentSetIds) && student.currentSetIds.length === targetCount) {
-                const existing = student.currentSetIds.map(id => bankMap.get(id)).filter(Boolean);
-                if (existing.length === targetCount) return existing;
-            }
-
-            const usedSet = new Set(student.usedQuestionIds || []);
-            const unseen = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
-
-            let chosen = [];
-            if (unseen.length >= targetCount) {
-                chosen = unseen.slice(0, targetCount);
-            } else {
-                const recycled = shuffle(state.questions.filter(q => usedSet.has(q.id)));
-                chosen = [...unseen, ...recycled].slice(0, targetCount);
-                student.usedQuestionIds = [];
-                if (unseen.length === 0) {
-                    showToast('All bank questions seen! Starting a fresh cycle.', 'info');
+            student.setManifests = student.setManifests || {};
+            if (!forceRotate && Array.isArray(student.setManifests[setCode]) && student.setManifests[setCode].length === targetCount) {
+                const existing = student.setManifests[setCode]
+                    .map(entry => bankMap.get(Number(entry.id)))
+                    .filter(Boolean);
+                if (existing.length === targetCount) {
+                    student.currentSetIds = existing.map(q => q.id);
+                    return { questions: existing, setCode, stats: summarizeSetManifest(student.setManifests[setCode]) };
                 }
             }
 
-            student.currentSetIds = chosen.map(q => q.id);
+            const usedSet = new Set(student.usedQuestionIds || []);
+            const unseenPool = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
+
+            const chosenEntries = [];
+            const chosenIds = new Set();
+
+            // 1. Unseen questions first
+            for (const q of unseenPool) {
+                if (chosenEntries.length >= targetCount) break;
+                chosenEntries.push({ id: q.id, source: 'unseen' });
+                chosenIds.add(q.id);
+            }
+
+            // 2. Mistake-backfill when bank cannot satisfy all 30 unique unseen questions
+            if (chosenEntries.length < targetCount) {
+                const missedEntries = Object.entries(student.missedCounts || {})
+                    .map(([id, count]) => ({ id: Number(id), count: Number(count) || 0 }))
+                    .filter(x => x.count > 0 && bankMap.has(x.id) && !chosenIds.has(x.id))
+                    .sort((a, b) => b.count - a.count);
+
+                for (const m of missedEntries) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: m.id, source: 'mistake-fill' });
+                    chosenIds.add(m.id);
+                }
+            }
+
+            // 3. Least-recently-seen fallback only if still short
+            if (chosenEntries.length < targetCount) {
+                const shownMap = student.shownCounts || {};
+                const fallbackPool = [...state.questions]
+                    .filter(q => !chosenIds.has(q.id))
+                    .sort((a, b) => (shownMap[a.id] || 0) - (shownMap[b.id] || 0));
+
+                for (const q of fallbackPool) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: q.id, source: 'recycled' });
+                    chosenIds.add(q.id);
+                }
+            }
+
+            const finalEntries = shuffle(chosenEntries).slice(0, targetCount);
+            student.setManifests[setCode] = finalEntries;
+            student.currentSetIds = finalEntries.map(e => e.id);
             student.usedQuestionIds = Array.from(new Set([...(student.usedQuestionIds || []), ...student.currentSetIds]));
-            return chosen;
+
+            const questions = finalEntries.map(e => bankMap.get(e.id)).filter(Boolean);
+            return { questions, setCode, stats: summarizeSetManifest(finalEntries) };
+        }
+
+        function summarizeSetManifest(entries = []) {
+            const summary = { unseen: 0, mistakeFill: 0, recycled: 0 };
+            entries.forEach(e => {
+                if (e.source === 'unseen') summary.unseen++;
+                else if (e.source === 'mistake-fill') summary.mistakeFill++;
+                else summary.recycled++;
+            });
+            return summary;
         }
 
         function setView(viewName) {
@@ -797,7 +896,7 @@
             const passed = state.sessions.filter(s => s.score / s.total >= 0.7).length;
 
             const rows = state.sessions.length === 0
-                ? `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Open Exam Tab ↗</strong> to launch a 30-question (60-minute) exam in a new tab.</td></tr>`
+                ? `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Exam Start ↗</strong> to launch a 30-question (60-minute) exam in a new tab.</td></tr>`
                 : [...state.sessions].reverse().map((s, revIdx) => {
                     const realIdx = state.sessions.length - 1 - revIdx;
                     const pct = Math.round((s.score / s.total) * 100);
@@ -807,7 +906,7 @@
                         <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
                             <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.studentId)}</td>
                             <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(s.studentName)}</td>
-                            <td class="px-4 py-3 text-gray-700 text-xs font-semibold">Set #${s.setNumber || 1} (${s.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET})</td>
+                            <td class="px-4 py-3 text-gray-700 text-xs font-semibold">Set ${escapeHtml(s.setCode || formatSetCode(s.setNumber || 1))} (${s.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET})</td>
                             <td class="px-4 py-3 text-gray-600 text-xs">${new Date(s.date).toLocaleString()}</td>
                             <td class="px-4 py-3 font-bold text-gray-900">${s.score}/${s.total} (${pct}%)</td>
                             <td class="px-4 py-3">
@@ -826,12 +925,12 @@
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Question Bank</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
-                            <p class="text-xs text-gray-400 mt-1">All-new sets first</p>
+                            <p class="text-xs text-gray-400 mt-1">Unseen-first + mistake backfill</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Active Student Codes</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${totalStudents}</p>
-                            <p class="text-xs text-gray-400 mt-1">${MAX_ATTEMPTS_PER_SET} attempts / set</p>
+                            <p class="text-xs text-gray-400 mt-1">Auto-rotates every ${MAX_ATTEMPTS_PER_SET} tries</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
                             <p class="text-xs font-semibold text-gray-400 uppercase">Exam Sessions</p>
@@ -848,7 +947,11 @@
                     <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
                         <div class="px-5 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
                             <h2 class="font-bold text-lg">Recent Exam Sessions</h2>
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap gap-2">
+                                <button id="backup-all-btn" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Backup JSON</button>
+                                <label class="px-3 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-semibold cursor-pointer">
+                                    Restore JSON <input id="restore-all-input" type="file" accept="application/json" class="hidden">
+                                </label>
                                 <a href="${buildModeUrl('class')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Open Class Tab ↗</a>
                                 <a href="${buildModeUrl('exam')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Open Exam Tab ↗</a>
                             </div>
@@ -875,6 +978,42 @@
         }
 
         function bindDashboard() {
+            document.getElementById('backup-all-btn')?.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify({
+                    exportedAt: new Date().toISOString(),
+                    questions: state.questions,
+                    studentIds: state.studentIds,
+                    sessions: state.sessions
+                }, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `tvde-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                showToast('Exported full backup JSON.');
+            });
+
+            document.getElementById('restore-all-input')?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const data = JSON.parse(String(reader.result || '{}'));
+                        if (Array.isArray(data.questions) && data.questions.length) {
+                            state.questions = data.questions.map((q, i) => normalizeQuestion(q, i + 1));
+                        }
+                        if (Array.isArray(data.studentIds)) state.studentIds = data.studentIds;
+                        if (Array.isArray(data.sessions)) state.sessions = data.sessions;
+                        saveState();
+                        showToast('Restored backup successfully.');
+                        render();
+                    } catch {
+                        showToast('Invalid backup JSON file.', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            });
+
             document.querySelectorAll('[data-view-missed]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const s = state.sessions[Number(btn.dataset.viewMissed)];
@@ -884,12 +1023,12 @@
                         return openConfirmModal(`Missed Questions — ${escapeHtml(s.studentName)}`, '<p class="text-green-700 font-semibold">Perfect score! Zero missed questions.</p>', null, { infoOnly: true });
                     }
                     const html = `
-                        <p class="text-xs text-gray-600 mb-3">${escapeHtml(s.studentId)} • Set #${s.setNumber || 1} (Attempt ${s.attemptNumber || 1})</p>
+                        <p class="text-xs text-gray-600 mb-3">${escapeHtml(s.studentId)} • Set ${escapeHtml(s.setCode || formatSetCode(s.setNumber || 1))} (Attempt ${s.attemptNumber || 1})</p>
                         <div class="space-y-2 text-left">
                             ${missed.map(m => `
                                 <div class="p-2.5 rounded-lg bg-red-50 border border-red-300 text-xs">
                                     <div class="flex justify-between font-bold text-red-800 mb-1">
-                                        <span>Q#${m.id} • ${escapeHtml(m.topic || 'General')}</span>
+                                        <span>${formatQuestionCode(m.id)} • ${escapeHtml(m.topic || 'General')}</span>
                                         <span>Picked: ${m.pickedLabel} | Right: ${m.correctLabel}</span>
                                     </div>
                                     <p class="text-gray-900">${escapeHtml(m.text)}</p>
@@ -903,11 +1042,11 @@
         function renderQuestions() {
             const items = state.questions.map(q => `
                 <tr class="border-b border-gray-200 hover:bg-gray-50 align-top">
-                    <td class="px-4 py-3 font-mono text-xs font-bold text-gray-700">#${q.id}</td>
+                    <td class="px-4 py-3 font-mono text-xs font-bold text-gray-700">${formatQuestionCode(q.id)}</td>
                     <td class="px-4 py-3">
                         <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 mb-1">${escapeHtml(q.topic || 'General')}</span>
                         <p class="text-sm font-medium text-gray-900">${escapeHtml(q.text)}</p>
-                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question #${q.id}" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
+                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question ${q.id}" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">
                             ${(q.options || []).map((opt, idx) => `
                                 <div class="px-2 py-1 rounded ${idx === q.correct ? 'bg-green-100 text-green-800 font-semibold border border-green-300' : 'bg-gray-100 text-gray-700'}">
@@ -936,7 +1075,7 @@
                             <table class="w-full text-left border-collapse">
                                 <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
                                     <tr>
-                                        <th class="px-4 py-3 w-16">ID</th>
+                                        <th class="px-4 py-3 w-20">Code</th>
                                         <th class="px-4 py-3">Question &amp; Options (2–4)</th>
                                         <th class="px-4 py-3 w-36 text-right">Actions</th>
                                     </tr>
@@ -987,10 +1126,10 @@
             document.querySelectorAll('[data-del-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const id = Number(btn.dataset.delQ);
-                    openConfirmModal('Delete Question?', `Remove Question #${id} permanently?`, () => {
+                    openConfirmModal('Delete Question?', `Remove ${formatQuestionCode(id)} permanently?`, () => {
                         state.questions = state.questions.filter(q => q.id !== id);
                         saveState();
-                        showToast(`Deleted Question #${id}`, 'info');
+                        showToast(`Deleted ${formatQuestionCode(id)}`, 'info');
                         render();
                     });
                 });
@@ -1004,7 +1143,7 @@
             return `
                 <div class="max-w-3xl mx-auto space-y-5">
                     <div class="flex items-center justify-between">
-                        <h1 class="text-xl font-bold text-white">${editing ? `Edit Question #${editing.id}` : 'Add New Question'}</h1>
+                        <h1 class="text-xl font-bold text-white">${editing ? `Edit Question ${formatQuestionCode(editing.id)}` : 'Add New Question'}</h1>
                         ${editing ? `<button id="cancel-edit-q" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-xs font-medium text-white">Cancel Edit</button>` : ''}
                     </div>
                     <form id="question-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 sm:p-6 space-y-5">
@@ -1026,7 +1165,7 @@
                         </div>
                         <div class="bg-[#1e2631] border border-gray-700 rounded-xl p-4 space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <label class="block text-xs font-semibold text-gray-300 uppercase">Question Image (Optional)</label>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase">Question Image (Optional, borderless on IMT kiosk)</label>
                                 <button type="button" id="q-img-clear" class="${q.image ? '' : 'hidden'} text-xs text-red-400 hover:text-red-300 font-medium">Remove Image</button>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1090,6 +1229,9 @@
             imgFileInput?.addEventListener('change', (e) => {
                 const file = e.target.files?.[0];
                 if (!file) return;
+                if (file.size > MAX_IMAGE_DATA_BYTES) {
+                    showToast('Image is large (>900KB); prefer a URL or smaller image to avoid storage limits.', 'info');
+                }
                 const reader = new FileReader();
                 reader.onload = () => { if (imgUrlInput) imgUrlInput.value = ''; setImagePreview(reader.result); };
                 reader.readAsDataURL(file);
@@ -1131,7 +1273,7 @@
                 } else {
                     const newQ = { id: getNextQuestionId(), topic, text, image, options, correct, explanation };
                     state.questions.push(newQ);
-                    showToast(`Added Question #${newQ.id}`);
+                    showToast(`Added Question ${formatQuestionCode(newQ.id)}`);
                 }
                 saveState();
                 setView('questions');
@@ -1140,6 +1282,7 @@
 
         function renderStudentIds() {
             const rows = state.studentIds.map(s => {
+                const setCode = formatSetCode(s.setNumber || 1);
                 const statusBadge = s.active === false
                     ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-200 text-gray-600">Replaced</span>`
                     : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span>`;
@@ -1147,7 +1290,14 @@
                     <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
                         <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.id)}</td>
                         <td class="px-4 py-3 text-gray-900">${escapeHtml(s.name)}</td>
-                        <td class="px-4 py-3 text-xs font-semibold text-gray-700">Set #${s.setNumber || 1} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET} tries)</td>
+                        <td class="px-4 py-3 text-xs font-semibold text-gray-700">
+                            <div class="flex items-center gap-1.5">
+                                <span>Set ${setCode} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</span>
+                                <select data-set-jump="${escapeHtml(s.id)}" class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-gray-800 text-xs">
+                                    ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${(s.setNumber || 1) === n ? 'selected' : ''}>${formatSetCode(n)}</option>`).join('')}
+                                </select>
+                            </div>
+                        </td>
                         <td class="px-4 py-3">${statusBadge}</td>
                         <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
                             <button data-copy-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-medium">Copy</button>
@@ -1163,8 +1313,8 @@
             return `
                 <div class="space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h1 class="text-xl font-bold text-white">Student IDs &amp; 10-Attempt Rotation</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Rule: Same set up to ${MAX_ATTEMPTS_PER_SET} times per ID, then auto-rotates to all-new unseen questions.</span>
+                        <h1 class="text-xl font-bold text-white">Student IDs &amp; Numeric Set Rotation</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries • Manual set override enabled • Backfills from mistakes if bank is short.</span>
                     </div>
                     <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
                         <div class="flex-1 min-w-[200px]">
@@ -1180,7 +1330,7 @@
                                     <tr>
                                         <th class="px-4 py-3">Student ID</th>
                                         <th class="px-4 py-3">Name</th>
-                                        <th class="px-4 py-3">Set Progress</th>
+                                        <th class="px-4 py-3">Numeric Set</th>
                                         <th class="px-4 py-3">Status</th>
                                         <th class="px-4 py-3 text-right">Actions</th>
                                     </tr>
@@ -1204,6 +1354,18 @@
                 showToast(`Created ${id} for ${name}`);
                 render();
             });
+            document.querySelectorAll('[data-set-jump]').forEach(sel => {
+                sel.addEventListener('change', () => {
+                    const s = state.studentIds.find(x => x.id === sel.dataset.setJump);
+                    if (!s) return;
+                    s.setNumber = Math.max(1, Number(sel.value) || 1);
+                    s.attemptsOnCurrentSet = 0;
+                    s.currentSetIds = [];
+                    saveState();
+                    showToast(`${s.id} switched to Set ${formatSetCode(s.setNumber)}`);
+                    render();
+                });
+            });
             document.querySelectorAll('[data-copy-id]').forEach(btn => {
                 btn.addEventListener('click', () => copyTextSafe(btn.dataset.copyId));
             });
@@ -1215,7 +1377,7 @@
                     s.attemptsOnCurrentSet = 0;
                     s.currentSetIds = [];
                     saveState();
-                    showToast(`${s.id} rotated to Set #${s.setNumber} (all-new questions)`);
+                    showToast(`${s.id} rotated to Set ${formatSetCode(s.setNumber)}`);
                     render();
                 });
             });
@@ -1229,9 +1391,11 @@
                     const freshStudent = createDefaultStudent(newId, oldStudent.name);
                     freshStudent.setNumber = (oldStudent.setNumber || 1) + 1;
                     freshStudent.usedQuestionIds = [...(oldStudent.usedQuestionIds || [])];
+                    freshStudent.missedCounts = { ...(oldStudent.missedCounts || {}) };
+                    freshStudent.shownCounts = { ...(oldStudent.shownCounts || {}) };
                     state.studentIds.unshift(freshStudent);
                     saveState();
-                    showToast(`Issued new code ${newId} (Set #${freshStudent.setNumber})`);
+                    showToast(`Issued new code ${newId} (Set ${formatSetCode(freshStudent.setNumber)})`);
                     render();
                 });
             });
@@ -1252,12 +1416,16 @@
                 const avg = attempts.length ? Math.round(attempts.reduce((sum, a) => sum + (a.score / a.total) * 100, 0) / attempts.length) : null;
                 const best = attempts.length ? Math.max(...attempts.map(a => Math.round((a.score / a.total) * 100))) : null;
                 const missedEntries = Object.entries(s.missedCounts || {}).sort((a, b) => b[1] - a[1]);
-                const topMissed = missedEntries.slice(0, 5).map(([qid, cnt]) => `#${qid}(×${cnt})`).join(', ') || '—';
+                const topMissed = missedEntries.slice(0, 5).map(([qid, cnt]) => {
+                    const shown = (s.shownCounts && s.shownCounts[qid]) ? s.shownCounts[qid] : cnt;
+                    const rate = Math.round((cnt / Math.max(1, shown)) * 100);
+                    return `${formatQuestionCode(qid)}(×${cnt}, ${rate}%)`;
+                }).join(', ') || '—';
                 return `
                     <tr class="border-b border-gray-200 text-sm">
                         <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.id)}</td>
                         <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(s.name)}</td>
-                        <td class="px-4 py-3 text-gray-700 text-xs">Set #${s.setNumber || 1} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</td>
+                        <td class="px-4 py-3 text-gray-700 text-xs">Set ${formatSetCode(s.setNumber || 1)} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</td>
                         <td class="px-4 py-3 text-gray-700">${attempts.length}</td>
                         <td class="px-4 py-3 font-semibold ${avg !== null && avg >= 70 ? 'text-green-700' : 'text-gray-600'}">${avg !== null ? `${avg}%` : '—'}</td>
                         <td class="px-4 py-3 font-semibold text-gray-800">${best !== null ? `${best}%` : '—'}</td>
@@ -1267,7 +1435,7 @@
 
             return `
                 <div class="space-y-4">
-                    <h1 class="text-xl font-bold text-white">Student Roster &amp; Missed Questions</h1>
+                    <h1 class="text-xl font-bold text-white">Student Roster &amp; Most-Missed Question Codes</h1>
                     <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
@@ -1279,7 +1447,7 @@
                                         <th class="px-4 py-3">Exams Taken</th>
                                         <th class="px-4 py-3">Avg Score</th>
                                         <th class="px-4 py-3">Best Score</th>
-                                        <th class="px-4 py-3">Top Missed Qs</th>
+                                        <th class="px-4 py-3">Most Missed (Code, Count, Rate)</th>
                                     </tr>
                                 </thead>
                                 <tbody>${rows}</tbody>
@@ -1318,11 +1486,13 @@
                     </div>`;
             }).join('');
 
+            const uniqueSetsPossible = Math.floor(state.questions.length / EXAM_QUESTION_COUNT);
+
             return `
                 <div class="space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h1 class="text-xl font-bold text-white">Question Distribution &amp; Miss Rate</h1>
-                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">10 full non-overlapping 30-Q sets require 300 questions.</span>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Bank: ${state.questions.length} Qs • ${uniqueSetsPossible} full zero-overlap 30-Q sets • Deficit auto-fills from mistakes.</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
                 </div>`;
@@ -1391,8 +1561,8 @@
                             <div class="imt-top-content">
                                 <div class="imt-left-pane">
                                     ${cur.image
-                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${cur.id}" class="imt-left-photo">`
-                                        : imtLogoSvg('large')}
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${cur.id}" class="imt-left-photo" onerror="this.outerHTML='<div class=\\'imt-left-logo-panel\\'>' + imtLogoSvg('large') + '</div>'">`
+                                        : `<div class="imt-left-logo-panel">${imtLogoSvg('large')}</div>`}
                                 </div>
                                 <div class="imt-right-pane">
                                     <div class="imt-right-top">
@@ -1411,8 +1581,8 @@
                             ${(cur.options || []).map((opt, oi) => {
                                 const isPicked = pickedOpt === oi;
                                 const isCorrect = state.showAllAnswers && oi === cur.correct;
-                                const rowCls = isCorrect ? 'correct-highlight' : (isPicked ? 'selected' : '');
-                                const mark = isCorrect ? '❌' : (isPicked ? imtCheckboxX() : '');
+                                const rowCls = `${isCorrect ? 'correct-highlight' : ''} ${isPicked ? 'selected' : ''}`.trim();
+                                const mark = isPicked ? imtCheckboxX() : (isCorrect ? '<span class="text-green-700 font-bold text-lg">✓</span>' : '');
                                 return `
                                     <button type="button" data-class-opt-q="${cur.id}" data-class-opt-i="${oi}" class="imt-option-row ${rowCls}">
                                         <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
@@ -1517,7 +1687,7 @@
                         </div>
                         <div class="text-center space-y-1">
                             <h1 class="text-2xl font-extrabold text-white">TVDE Official Exam</h1>
-                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • ${MAX_ATTEMPTS_PER_SET} Attempts per Set</p>
+                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries</p>
                         </div>
                         <form id="start-exam-form" class="space-y-4">
                             <div>
@@ -1541,7 +1711,7 @@
                             <div>
                                 <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${pass ? 'EXAM PASSED' : 'EXAM FAILED'}</span>
                                 <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
-                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
+                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
                             </div>
                             <div class="flex gap-2">
                                 <a href="${getAdminUrl()}" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold">← Admin</a>
@@ -1557,7 +1727,7 @@
                                     <div class="res-card ${right ? 'right' : 'wrong'} space-y-3">
                                         <div class="flex items-start justify-between gap-3">
                                             <div class="flex items-start gap-3">
-                                                <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-extrabold text-sm flex items-center justify-center shrink-0">${q.id}</div>
+                                                <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-bold text-sm flex items-center justify-center shrink-0">${q.id}</div>
                                                 <h3 class="text-base font-bold text-gray-900 leading-snug pt-1">Q${q.id}. ${escapeHtml(q.text)}</h3>
                                             </div>
                                             <div class="w-9 h-9 rounded-full ${right ? 'bg-green-600' : 'bg-red-600'} text-white font-black text-lg flex items-center justify-center shrink-0">${right ? '✓' : '✕'}</div>
@@ -1607,7 +1777,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1 overflow-x-auto whitespace-nowrap">
                         <div class="flex items-center gap-3">
                             <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
-                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set #${ex.setNumber} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
+                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
                         </div>
                         <span>Answered: ${answeredCount}/${ex.questions.length}</span>
                     </div>
@@ -1618,8 +1788,8 @@
                             <div class="imt-top-content">
                                 <div class="imt-left-pane">
                                     ${cur.image
-                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ex.currentIndex + 1}" class="imt-left-photo">`
-                                        : imtLogoSvg('large')}
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ex.currentIndex + 1}" class="imt-left-photo" onerror="this.outerHTML='<div class=\\'imt-left-logo-panel\\'>' + imtLogoSvg('large') + '</div>'">`
+                                        : `<div class="imt-left-logo-panel">${imtLogoSvg('large')}</div>`}
                                 </div>
                                 <div class="imt-right-pane">
                                     <div class="imt-right-top">
@@ -1665,9 +1835,10 @@
 
         function submitActiveExam(forceByTimeout = false) {
             const ex = state.activeExam;
-            if (!ex || ex.submitted) return;
+            if (!ex || ex.submitted || state.isSubmittingExam) return;
             if (!forceByTimeout && Object.keys(ex.answers).length < ex.questions.length) return;
 
+            state.isSubmittingExam = true;
             clearInterval(state.examTimer);
 
             let score = 0;
@@ -1691,10 +1862,15 @@
             });
             ex.score = score;
             ex.submitted = true;
+            ex.remaining = Math.max(0, Number(ex.remaining) || 0);
 
             const student = state.studentIds.find(s => s.id === ex.studentId);
             if (student) {
+                student.shownCounts = student.shownCounts || {};
                 student.missedCounts = student.missedCounts || {};
+                ex.questions.forEach(q => {
+                    student.shownCounts[q.id] = (student.shownCounts[q.id] || 0) + 1;
+                });
                 missedQuestionIds.forEach(qid => {
                     student.missedCounts[qid] = (student.missedCounts[qid] || 0) + 1;
                 });
@@ -1710,16 +1886,18 @@
                 studentId: ex.studentId,
                 studentName: ex.studentName,
                 setNumber: ex.setNumber,
+                setCode: ex.setCode,
                 attemptNumber: ex.attemptNumber,
                 date: new Date().toISOString(),
                 score,
                 total: ex.questions.length,
-                timeSpent: EXAM_DURATION_SECONDS - ex.remaining,
+                timeSpent: Math.max(0, EXAM_DURATION_SECONDS - ex.remaining),
                 missedQuestionIds,
                 missedDetails
             });
 
             saveState();
+            state.isSubmittingExam = false;
             showToast(`Exam submitted! Score: ${score}/${ex.questions.length}`);
             render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1733,14 +1911,19 @@
                 if (!student) {
                     return showToast('Student ID not found or replaced. Ask Admin for a valid code.', 'error');
                 }
+                if (!state.questions.length) {
+                    return showToast('Question bank is empty.', 'error');
+                }
 
-                const drawn = buildSetForStudent(student, false);
+                const built = buildSetForStudent(student, false);
                 state.activeExam = {
                     studentId: student.id,
                     studentName: student.name,
                     setNumber: student.setNumber || 1,
+                    setCode: built.setCode,
+                    setStats: built.stats,
+                    questions: built.questions,
                     attemptNumber: (student.attemptsOnCurrentSet || 0) + 1,
-                    questions: drawn,
                     answers: {},
                     currentIndex: 0,
                     remaining: EXAM_DURATION_SECONDS,
@@ -1751,7 +1934,7 @@
                 clearInterval(state.examTimer);
                 state.examTimer = setInterval(() => {
                     if (!state.activeExam || state.activeExam.submitted) return clearInterval(state.examTimer);
-                    state.activeExam.remaining--;
+                    state.activeExam.remaining = Math.max(0, state.activeExam.remaining - 1);
                     const el = document.getElementById('exam-timer-minutes');
                     if (el) el.textContent = formatMinutesOnly(state.activeExam.remaining);
                     if (state.activeExam.remaining <= 0) submitActiveExam(true);
@@ -1761,6 +1944,7 @@
 
             document.querySelectorAll('[data-pick-opt]').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    if (!state.activeExam || state.activeExam.submitted) return;
                     state.activeExam.answers[state.activeExam.currentIndex] = Number(btn.dataset.pickOpt);
                     render();
                 });
