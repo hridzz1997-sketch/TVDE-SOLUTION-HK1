@@ -3,26 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TVDE Admin — Student Study & 30-Question Exam Platform</title>
+    <title>TVDE Admin — Student Study &amp; 30-Question Exam Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #1c2430;
-            color: #f3f4f6;
+            background-color: #181f2a;
+            color: #e5e7eb;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #141a22; }
-        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
 
-        /* Exact IMT Monitor Shell */
+        /* Official IMT-style Exam Kiosk Shell */
         .imt-shell {
-            max-width: 1120px;
-            margin: 0 auto;
             display: flex;
             flex-direction: column;
             background: #f7f4e4;
@@ -424,6 +415,21 @@
         </div>
     </div>
 
+    <!-- BLOCKING PASSWORD GATE (Admin + Classroom/Tablet Devices) -->
+    <div id="access-gate-overlay" class="hidden fixed inset-0 bg-[#0d1218]/95 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#252f3e] border border-gray-700 rounded-xl max-w-md w-full p-6 space-y-4 text-white shadow-2xl">
+            <h2 id="gate-title" class="text-xl font-extrabold">Access Required</h2>
+            <p id="gate-desc" class="text-xs text-gray-300">Enter the password provided by your instructor to unlock this device.</p>
+            <form id="access-gate-form" class="space-y-3">
+                <input id="gate-password-input" type="password" required autocomplete="off"
+                    placeholder="Enter password"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">
+                <p id="gate-error" class="hidden text-xs text-red-400 font-semibold"></p>
+                <button id="gate-submit-btn" type="submit" class="w-full py-2.5 rounded-lg bg-green-600 hover:bg-green-500 font-bold text-sm transition">Unlock</button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const EXAM_DURATION_SECONDS = 60 * 60;
         const EXAM_QUESTION_COUNT = 30;
@@ -433,11 +439,16 @@
         const STORAGE_KEY = 'tvde_platform_state_v4';
         const MAX_IMAGE_DATA_BYTES = 900 * 1024;
 
-        // Cloudflare Worker sync config
+        // Cloudflare Worker sync & auth config
         const COLLECTOR_URL = 'https://tvde-collector-hk.hanifa1999hridoy.workers.dev';
         const SYNC_QUEUE_KEY = 'tvde_sync_queue_v1';
         const CLASS_KEY_STORAGE_KEY = 'tvde_class_key_v1';
         const ADMIN_KEY_SESSION_KEY = 'tvde_admin_key_v1';
+        const AUTO_SYNC_INTERVAL_MS = 20000;
+        const AUTO_SYNC_ENABLED_KEY = 'tvde_auto_sync_enabled_v1';
+
+        let autoSyncTimer = null;
+        let isAutoSyncing = false;
 
         const STARTER_QUESTIONS = [
             { id: 1, topic: 'General', text: 'What is the maximum valid duration of a TVDE driver certificate in Portugal?', image: '', options: ['2 years', '5 years', '10 years', 'Lifetime'], correct: 1, explanation: 'The TVDE driver certificate is valid for 5 years and is renewable.' },
@@ -477,7 +488,7 @@
             { id: 35, topic: 'General', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
-        // --- Offline-first queue & Worker sync helpers ---
+        // --- Offline-first queue, Worker auth & auto-sync helpers ---
         function readSyncQueue() {
             try { return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); }
             catch { return []; }
@@ -492,14 +503,28 @@
             if (entered) localStorage.setItem(CLASS_KEY_STORAGE_KEY, entered);
             return entered;
         }
+        function isAutoSyncEnabled() {
+            const saved = localStorage.getItem(AUTO_SYNC_ENABLED_KEY);
+            return saved === null ? true : saved === 'true';
+        }
         function updateSyncBadges() {
             const pending = readSyncQueue().length;
             const badge = document.getElementById('sync-queue-badge');
-            if (!badge) return;
-            badge.textContent = pending > 0 ? `Queued: ${pending}` : 'Synced';
-            badge.className = pending > 0
-                ? 'px-2 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300'
-                : 'px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+            if (badge) {
+                badge.textContent = pending > 0 ? `Queued: ${pending}` : 'Synced';
+                badge.className = pending > 0
+                    ? 'px-2 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300'
+                    : 'px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+            }
+            const autoBtn = document.getElementById('auto-sync-toggle-btn');
+            if (autoBtn) {
+                const enabled = isAutoSyncEnabled();
+                const hasKey = Boolean((sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim());
+                autoBtn.textContent = enabled ? (hasKey ? 'Auto: ON (20s)' : 'Auto: ON (needs key)') : 'Auto: OFF';
+                autoBtn.className = enabled
+                    ? 'px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold'
+                    : 'px-3 py-1.5 rounded-lg bg-gray-500 hover:bg-gray-400 text-white text-xs font-semibold';
+            }
         }
         function enqueueSubmission(record) {
             const q = readSyncQueue();
@@ -582,6 +607,139 @@
             }
             if (added > 0) saveState();
             return added;
+        }
+        async function syncFromCloudSilently() {
+            if (isAutoSyncing) return;
+            if (state.tabMode !== 'admin' || state.view !== 'dashboard') return;
+            if (!isAutoSyncEnabled() || document.hidden || !navigator.onLine) return;
+
+            const adminKey = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+            if (!adminKey) return;
+
+            isAutoSyncing = true;
+            try {
+                const subs = await fetchCloudSubmissions(adminKey);
+                const added = mergeCloudSubmissionsIntoState(subs);
+                if (added > 0) {
+                    showToast(`Auto-synced ${added} new KV submission(s).`, 'info');
+                    render();
+                }
+            } catch {
+                // Silent background retry on next tick
+            } finally {
+                isAutoSyncing = false;
+            }
+        }
+        function startAutoSync() {
+            stopAutoSync();
+            if (state.tabMode !== 'admin' || state.view !== 'dashboard' || !isAutoSyncEnabled()) return;
+            autoSyncTimer = setInterval(syncFromCloudSilently, AUTO_SYNC_INTERVAL_MS);
+        }
+        function stopAutoSync() {
+            if (autoSyncTimer) {
+                clearInterval(autoSyncTimer);
+                autoSyncTimer = null;
+            }
+        }
+
+        async function verifyAdminPassword(key) {
+            const res = await fetch(`${COLLECTOR_URL}/verify-admin`, {
+                headers: { 'X-Admin-Key': key.trim() }
+            });
+            return res.ok;
+        }
+        async function verifyClassPassword(key) {
+            const res = await fetch(`${COLLECTOR_URL}/verify-class`, {
+                method: 'POST',
+                headers: { 'X-Class-Key': key.trim() }
+            });
+            return res.ok;
+        }
+        function showAccessGate({ title, desc, onSubmit }) {
+            const overlay = document.getElementById('access-gate-overlay');
+            const form = document.getElementById('access-gate-form');
+            const input = document.getElementById('gate-password-input');
+            const submitBtn = document.getElementById('gate-submit-btn');
+            const errEl = document.getElementById('gate-error');
+
+            document.getElementById('gate-title').textContent = title;
+            document.getElementById('gate-desc').textContent = desc;
+            errEl.classList.add('hidden');
+            input.value = '';
+            overlay.classList.remove('hidden');
+            input.focus();
+
+            form.onsubmit = async (e) => {
+                e.preventDefault();
+                errEl.classList.add('hidden');
+                const val = input.value.trim();
+                if (!val) return;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Verifying...';
+                try {
+                    const ok = await onSubmit(val);
+                    if (ok) {
+                        overlay.classList.add('hidden');
+                        render();
+                        flushSyncQueue(false);
+                        syncFromCloudSilently();
+                    } else {
+                        errEl.textContent = 'Invalid password. Try again.';
+                        errEl.classList.remove('hidden');
+                    }
+                } catch {
+                    errEl.textContent = 'Could not reach server. Check your connection.';
+                    errEl.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Unlock';
+                }
+            };
+        }
+        async function enforceAccessGate() {
+            if (state.tabMode === 'admin') {
+                const savedAdmin = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+                if (savedAdmin) {
+                    if (!navigator.onLine) return true;
+                    try {
+                        if (await verifyAdminPassword(savedAdmin)) return true;
+                    } catch {
+                        return true;
+                    }
+                }
+                sessionStorage.removeItem(ADMIN_KEY_SESSION_KEY);
+                showAccessGate({
+                    title: 'TVDE Admin Lock',
+                    desc: 'Enter ADMIN_KEY to access the Admin Dashboard.',
+                    onSubmit: async (pw) => {
+                        if (!await verifyAdminPassword(pw)) return false;
+                        sessionStorage.setItem(ADMIN_KEY_SESSION_KEY, pw);
+                        return true;
+                    }
+                });
+                return false;
+            }
+
+            const savedClass = (localStorage.getItem(CLASS_KEY_STORAGE_KEY) || '').trim();
+            if (savedClass) {
+                if (!navigator.onLine) return true;
+                try {
+                    if (await verifyClassPassword(savedClass)) return true;
+                } catch {
+                    return true;
+                }
+            }
+            localStorage.removeItem(CLASS_KEY_STORAGE_KEY);
+            showAccessGate({
+                title: 'Classroom Device Lock',
+                desc: 'Enter the Class Password to unlock this exam/study device.',
+                onSubmit: async (pw) => {
+                    if (!await verifyClassPassword(pw)) return false;
+                    localStorage.setItem(CLASS_KEY_STORAGE_KEY, pw);
+                    return true;
+                }
+            });
+            return false;
         }
 
         function formatSetCode(num) {
@@ -849,7 +1007,7 @@
                 document.execCommand('copy');
                 input.remove();
                 showToast(`Copied ${text}`, 'info');
-            } catch (e) {
+            } catch {
                 showToast(`Code: ${text}`, 'info');
             }
         }
@@ -1092,6 +1250,7 @@
                             <h2 class="font-bold text-lg">Recent Exam Sessions</h2>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                                <button id="auto-sync-toggle-btn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold">Auto: ON (20s)</button>
                                 <button id="flush-queue-btn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold">Flush Queue</button>
                                 <button id="sync-now-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Sync Now (KV)</button>
                                 <button id="backup-all-btn" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Backup JSON</button>
@@ -1125,6 +1284,20 @@
 
         function bindDashboard() {
             updateSyncBadges();
+
+            document.getElementById('auto-sync-toggle-btn')?.addEventListener('click', () => {
+                const next = !isAutoSyncEnabled();
+                localStorage.setItem(AUTO_SYNC_ENABLED_KEY, String(next));
+                if (next) {
+                    startAutoSync();
+                    syncFromCloudSilently();
+                    showToast('Auto-sync enabled (every 20s).', 'info');
+                } else {
+                    stopAutoSync();
+                    showToast('Auto-sync paused.', 'info');
+                }
+                updateSyncBadges();
+            });
 
             document.getElementById('flush-queue-btn')?.addEventListener('click', async () => {
                 const r = await flushSyncQueue(true);
@@ -2200,14 +2373,32 @@
                 case 'exam': app.innerHTML = renderExam(); bindExam(); break;
                 default: app.innerHTML = renderDashboard(); bindDashboard();
             }
+            if (state.tabMode === 'admin' && state.view === 'dashboard') {
+                startAutoSync();
+            } else {
+                stopAutoSync();
+            }
         }
 
-        window.addEventListener('online', () => { flushSyncQueue(false); });
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('online', () => {
+            flushSyncQueue(false);
+            syncFromCloudSilently();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                flushSyncQueue(false);
+                syncFromCloudSilently();
+            }
+        });
+        window.addEventListener('DOMContentLoaded', async () => {
             try {
                 loadState();
-                render();
-                flushSyncQueue(false);
+                const unlocked = await enforceAccessGate();
+                if (unlocked) {
+                    render();
+                    flushSyncQueue(false);
+                    syncFromCloudSilently();
+                }
             } catch (err) {
                 console.error('TVDE render error:', err);
                 const app = document.getElementById('app');
