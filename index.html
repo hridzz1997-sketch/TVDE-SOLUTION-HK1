@@ -9,66 +9,380 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #1c2430; color: #f3f4f6; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #1c2430;
+            color: #f3f4f6;
+        }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #141a22; }
         ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
 
-        .imt-shell { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; background: #f7f4e4; color: #111827; border: 3px solid #9ca3af; border-radius: 6px; overflow: hidden; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
-        .imt-top-half { position: relative; background: #f7f4e4; min-height: 365px; overflow: hidden; }
-        .imt-blue-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-        .imt-top-content { position: relative; z-index: 2; display: flex; flex-direction: row; align-items: stretch; min-height: 365px; padding: 10px 20px 16px 14px; gap: 20px; }
-        .imt-left-pane { width: 53%; display: flex; align-items: stretch; justify-content: stretch; min-height: 335px; overflow: visible; }
-        .imt-left-photo { width: 100%; height: 100%; min-height: 325px; max-height: 341px; object-fit: cover; border: none; border-radius: 4px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); background: #1220b8; display: block; }
-        .imt-left-logo-panel { width: 100%; height: 100%; min-height: 325px; background: transparent; display: flex; align-items: center; justify-content: center; padding: 4px 8px 10px 4px; position: relative; }
-        .imt-right-pane { width: 47%; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 8px; }
-        .imt-right-top { display: flex; align-items: flex-start; justify-content: space-between; min-height: 96px; padding-right: 4px; }
-        .imt-serial-num { color: #00d8ff; font-size: 4.1rem; font-weight: 800; line-height: 1; margin-left: 0; margin-right: auto; padding-left: 28px; padding-right: 22px; padding-top: 12px; letter-spacing: -1px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); }
-        .imt-timer-badge { width: 108px; height: 88px; display: flex; align-items: center; justify-content: center; color: #e61919; font-size: 3.1rem; font-weight: 800; line-height: 1; margin-top: -10px; margin-right: -4px; }
-        .imt-class-badge { background: #1220b8; color: #f3e59b; font-size: 0.72rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 10px; border: 1.5px solid #e6d57a; white-space: nowrap; }
-        .imt-question-card { background: rgba(247, 244, 228, 0.88); border: 1px solid rgba(210, 198, 126, 0.45); border-radius: 4px; padding: 16px 20px; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; margin-top: 10px; min-height: 205px; }
-        .imt-question-text { font-size: 1.45rem; font-weight: 600; color: #111827; line-height: 1.32; }
-        .imt-options-wrap { background: #f7f4e4; padding: 6px 16px 6px 16px; display: flex; flex-direction: column; justify-content: flex-start; min-height: 252px; gap: 0; }
-        .imt-option-row { display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; border-bottom: 1px solid #dcdcb8; padding: 7px 6px; cursor: pointer; transition: background 0.12s; width: 100%; text-align: left; min-height: 60px; }
-        .imt-option-spacer { min-height: 60px; border-bottom: 1px solid #dcdcb8; background: transparent; pointer-events: none; }
+        /* Exact IMT Monitor Shell */
+        .imt-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            background: #f7f4e4;
+            color: #111827;
+            border: 3px solid #9ca3af;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Top half: Blue curved backdrop + feathered golden-yellow rim + question text + timer circle */
+        .imt-top-half {
+            position: relative;
+            background: #f7f4e4;
+            min-height: 365px;
+            overflow: hidden;
+        }
+        .imt-blue-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .imt-top-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            min-height: 365px;
+            padding: 10px 20px 16px 14px;
+            gap: 20px;
+        }
+        .imt-left-pane {
+            width: 53%;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            min-height: 335px;
+            overflow: visible;
+        }
+        .imt-left-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 325px;
+            max-height: 341px;
+            object-fit: cover;
+            border: none;
+            border-radius: 4px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            background: #1220b8;
+            display: block;
+        }
+        .imt-left-logo-panel {
+            width: 100%;
+            height: 100%;
+            min-height: 325px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px 10px 4px;
+            position: relative;
+        }
+        .imt-right-pane {
+            width: 47%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 8px;
+        }
+        .imt-right-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 96px;
+            padding-right: 4px;
+        }
+        .imt-serial-num {
+            color: #00d8ff;
+            font-size: 4.1rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-left: 0;
+            margin-right: auto;
+            padding-left: 28px;
+            padding-right: 22px;
+            padding-top: 12px;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+        }
+        .imt-timer-badge {
+            width: 108px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e61919;
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-top: -10px;
+            margin-right: -4px;
+        }
+        .imt-class-badge {
+            background: #1220b8;
+            color: #f3e59b;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 10px;
+            border: 1.5px solid #e6d57a;
+            white-space: nowrap;
+        }
+        .imt-question-card {
+            background: rgba(247, 244, 228, 0.88);
+            border: 1px solid rgba(210, 198, 126, 0.45);
+            border-radius: 4px;
+            padding: 16px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-top: 10px;
+            min-height: 205px;
+        }
+        .imt-question-text {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.32;
+        }
+
+        /* Seamless A-D options rows locked to a 4-row vertical footprint */
+        .imt-options-wrap {
+            background: #f7f4e4;
+            padding: 6px 16px 6px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-height: 252px;
+            gap: 0;
+        }
+        .imt-option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #dcdcb8;
+            padding: 7px 6px;
+            cursor: pointer;
+            transition: background 0.12s;
+            width: 100%;
+            text-align: left;
+            min-height: 60px;
+        }
+        .imt-option-spacer {
+            min-height: 60px;
+            border-bottom: 1px solid #dcdcb8;
+            background: transparent;
+            pointer-events: none;
+        }
         .imt-options-wrap > :last-child { border-bottom: none; }
         .imt-option-row:hover { background: rgba(18, 32, 184, 0.04); }
         .imt-option-row.selected { background: rgba(18, 32, 184, 0.06); }
         .imt-option-row.correct-highlight { background: rgba(22, 163, 74, 0.08); }
-        .imt-opt-letter { font-size: 2.25rem; font-weight: 500; color: #111827; width: 52px; line-height: 1; flex-shrink: 0; text-align: center; transition: color 0.12s; }
-        .imt-option-row.selected .imt-opt-letter { color: #1220b8; }
-        .imt-opt-text-box { flex: 1; background: #f6f6e6; border: 1px solid #dedec6; border-radius: 4px; padding: 10px 14px; margin: 0 12px 0 4px; font-size: 1.15rem; font-weight: 400; color: #111827; line-height: 1.3; }
-        .imt-option-row.selected .imt-opt-text-box { border-color: #1220b8; background: #eff2ff; }
-        .imt-checkbox { width: 48px; height: 44px; border: 2.5px solid #1f2937; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 2px; }
-        .imt-bottom-bar { display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 14px 12px 14px; background: #f7f4e4; gap: 8px; min-height: 98px; overflow: hidden; }
-        .imt-arrow-btn { position: relative; width: 70px; height: 62px; background: transparent; border: none; cursor: pointer; flex-shrink: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.12s, opacity 0.15s; }
-        .imt-arrow-btn svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+        /* Non-bold letters: black when unselected, blue when selected */
+        .imt-opt-letter {
+            font-size: 2.25rem;
+            font-weight: 500;
+            color: #111827;
+            width: 52px;
+            line-height: 1;
+            flex-shrink: 0;
+            text-align: center;
+            transition: color 0.12s;
+        }
+        .imt-option-row.selected .imt-opt-letter {
+            color: #1220b8;
+        }
+        .imt-opt-text-box {
+            flex: 1;
+            background: #f6f6e6;
+            border: 1px solid #dedec6;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin: 0 12px 0 4px;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .imt-option-row.selected .imt-opt-text-box {
+            border-color: #1220b8;
+            background: #eff2ff;
+        }
+        .imt-checkbox {
+            width: 48px;
+            height: 44px;
+            border: 2.5px solid #1f2937;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 2px;
+        }
+
+        /* Bottom bar: balanced arrows + full strip + pointer + green FIM arrow */
+        .imt-bottom-bar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 14px 14px 12px 14px;
+            background: #f7f4e4;
+            gap: 8px;
+            min-height: 98px;
+            overflow: hidden;
+        }
+        .imt-arrow-btn {
+            position: relative;
+            width: 70px;
+            height: 62px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.12s, opacity 0.15s;
+        }
+        .imt-arrow-btn svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
         .imt-arrow-btn:hover:not(:disabled) { transform: scale(1.04); }
         .imt-arrow-btn:disabled { opacity: 0.42; cursor: default; }
         .imt-arrow-btn.last-question { opacity: 1; cursor: default; }
-        .imt-arrow-num { position: relative; z-index: 1; color: #00e5ff; font-size: 1.3rem; font-weight: 600; line-height: 1; }
+        .imt-arrow-num {
+            position: relative;
+            z-index: 1;
+            color: #00e5ff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1;
+        }
         .imt-arrow-left .imt-arrow-num { padding-left: 10px; }
         .imt-arrow-right .imt-arrow-num { padding-right: 10px; }
-        .imt-fim-arrow .imt-arrow-num { color: #ffffff; font-size: 1.05rem; font-weight: 800; padding-right: 10px; letter-spacing: 0.02em; }
-        .imt-strip-scroll { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 2px; overflow: hidden; flex: 1; min-width: 0; padding: 2px 6px 34px 6px; }
-        .imt-nav-num { min-width: 21px; height: 24px; font-size: 0.82rem; font-weight: 400; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; background: transparent; border: none; flex-shrink: 0; }
+        .imt-fim-arrow .imt-arrow-num {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            padding-right: 10px;
+            letter-spacing: 0.02em;
+        }
+
+        .imt-strip-scroll {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 2px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 0;
+            padding: 2px 6px 34px 6px;
+        }
+
+        .imt-nav-num {
+            min-width: 21px;
+            height: 24px;
+            font-size: 0.82rem;
+            font-weight: 400;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            background: transparent;
+            border: none;
+            flex-shrink: 0;
+        }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
         .imt-nav-num.current { color: #1220b8; font-weight: 600; }
-        .imt-nav-num.current::after { content: ""; position: absolute; bottom: -31px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 26px solid #1220b8; }
-        .imt-right-stack { position: relative; display: inline-flex; align-items: flex-end; justify-content: flex-end; flex-shrink: 0; width: 70px; height: 62px; }
-        .res-card { border-radius: 10px; padding: 18px 20px; border: 2px solid transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); color: #111827; }
+        .imt-nav-num.current::after {
+            content: "";
+            position: absolute;
+            bottom: -31px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 26px solid #1220b8;
+        }
+
+        .imt-right-stack {
+            position: relative;
+            display: inline-flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            flex-shrink: 0;
+            width: 70px;
+            height: 62px;
+        }
+
+        /* Darker High-Contrast Post-Exam Review Cards */
+        .res-card {
+            border-radius: 10px;
+            padding: 18px 20px;
+            border: 2px solid transparent;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            color: #111827;
+        }
         .res-card.right { background: #d9f2e1; border-color: #22c55e; }
         .res-card.wrong { background: #f9d8d8; border-color: #ef4444; }
-        .res-opt { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 8px; font-size: 0.94rem; gap: 10px; border: 1.5px solid transparent; }
+        .res-opt {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            gap: 10px;
+            border: 1.5px solid transparent;
+        }
         .res-opt.neutral { background: rgba(255, 255, 255, 0.65); color: #374151; }
         .res-opt.correct-opt { background: #bbf7d0; border-color: #16a34a; color: #052e16; font-weight: 700; }
         .res-opt.wrong-opt { background: #fecaca; border-color: #dc2626; color: #450a0a; font-weight: 700; }
-        .res-letter { width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+        .res-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
         .res-opt.neutral .res-letter { background: #9ca3af; color: #ffffff; }
         .res-opt.correct-opt .res-letter { background: #15803d; color: #ffffff; }
         .res-opt.wrong-opt .res-letter { background: #b91c1c; color: #ffffff; }
+
         @media (max-width: 860px) {
             .imt-top-content { flex-direction: column; padding: 10px 14px 18px 14px; }
             .imt-left-pane, .imt-right-pane { width: 100%; min-height: auto; }
@@ -80,6 +394,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+    <!-- ADMIN TOP NAVIGATION BAR -->
     <header id="admin-header" class="bg-[#111720] border-b border-gray-800 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6">
             <div class="flex items-center justify-between h-14 gap-3">
@@ -91,9 +406,13 @@
         </div>
     </header>
 
+    <!-- MAIN CONTENT CONTAINER -->
     <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5"></main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
+    <!-- CUSTOM CONFIRM / INFO MODAL (Off-white centered box, Sim first / Não second) -->
     <div id="modal-overlay" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
         <div class="bg-[#f5f4ec] text-gray-900 border-2 border-gray-400 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 id="modal-title" class="text-xl font-extrabold text-gray-900 text-center">Confirm Action</h3>
@@ -130,7 +449,32 @@
             { id: 7, topic: 'General', text: 'What is the universal European emergency telephone number?', image: '', options: ['112', '911', '115', '118'], correct: 0, explanation: '112 works across all EU countries including Portugal.' },
             { id: 8, topic: 'General', text: 'Who regulates and licenses TVDE operators and drivers in Portugal?', image: '', options: ['PSP', 'IMT', 'GNR', 'ANSR'], correct: 1, explanation: 'IMT (Instituto da Mobilidade e dos Transportes) issues TVDE licenses.' },
             { id: 9, topic: 'General', text: 'When must passengers wear seatbelts in a TVDE vehicle?', image: '', options: ['Only on highways', 'Only in the front seat', 'Always, in front and rear seats', 'Only outside cities'], correct: 2, explanation: 'All occupants must wear seatbelts whenever the vehicle is moving.' },
-            { id: 10, topic: 'General', text: 'How should a TVDE driver handle a passenger with a guide dog?', image: '', options: ['Refuse the ride', 'Charge an extra fee', 'Accept the ride without extra charge', 'Ask the dog to sit in the trunk'], correct: 2, explanation: 'Assistance animals must be transported free of charge.' }
+            { id: 10, topic: 'General', text: 'How should a TVDE driver handle a passenger with a guide dog?', image: '', options: ['Refuse the ride', 'Charge an extra fee', 'Accept the ride without extra charge', 'Ask the dog to sit in the trunk'], correct: 2, explanation: 'Assistance animals must be transported free of charge.' },
+            { id: 11, topic: 'General', text: 'Which mandatory badge must be visibly displayed on the TVDE windshield?', image: '', options: ['TAXI sign', 'IMT TVDE badge', 'Municipal sticker', 'No badge required'], correct: 1, explanation: 'A removable TVDE identification badge must be displayed on the windshield.' },
+            { id: 12, topic: 'General', text: 'What is the general speed limit on motorways (autoestradas) for light passenger cars?', image: '', options: ['90 km/h', '100 km/h', '110 km/h', '120 km/h'], correct: 3, explanation: 'The general motorway limit is 120 km/h.' },
+            { id: 13, topic: 'General', text: 'Using a handheld mobile phone while driving is:', image: '', options: ['Allowed under 30 km/h', 'Allowed at red lights', 'Prohibited', 'Allowed for TVDE'], correct: 2, explanation: 'Handheld phone use while driving is strictly prohibited.' },
+            { id: 14, topic: 'General', text: 'Can TVDE vehicles legally use dedicated BUS lanes?', image: '', options: ['Yes, always', 'No, unless specifically authorized', 'Only on weekends', 'Only with passengers'], correct: 1, explanation: 'BUS lanes are generally restricted to buses and taxis unless signage permits TVDE.' },
+            { id: 15, topic: 'General', text: 'Before helping at an accident scene, what is the FIRST priority?', image: '', options: ['Move injured people immediately', 'Ensure the scene is safe', 'Take photos for insurance', 'Drive away'], correct: 1, explanation: 'Always follow Protect, Alert, Aid (PAS): secure the scene first.' },
+            { id: 16, topic: 'General', text: 'What does a continuous white line in the center of the road indicate?', image: '', options: ['Overtaking allowed', 'Do not cross or straddle', 'Parking zone', 'Bus stop ahead'], correct: 1, explanation: 'A solid continuous line must not be crossed.' },
+            { id: 17, topic: 'General', text: 'How often must a 5-year-old TVDE vehicle undergo mandatory periodic inspection (IPO)?', image: '', options: ['Every 6 months', 'Every year', 'Every 2 years', 'Every 4 years'], correct: 1, explanation: 'Public passenger transport vehicles require annual inspections.' },
+            { id: 18, topic: 'General', text: 'If a passenger forgets an item in the vehicle, what should you do?', image: '', options: ['Keep it', 'Throw it away', 'Report it via the platform and return it', 'Sell it after 24h'], correct: 2, explanation: 'Always report lost items promptly through the operator platform.' },
+            { id: 19, topic: 'General', text: 'When approaching a pedestrian crossing with a person waiting to cross, you must:', image: '', options: ['Speed up to pass first', 'Honk to warn them', 'Slow down and stop to give way', 'Only stop if they step out'], correct: 2, explanation: 'Drivers must yield to pedestrians crossing or intending to cross.' },
+            { id: 20, topic: 'General', text: 'Which habit most effectively reduces fuel consumption?', image: '', options: ['Hard acceleration', 'Anticipating traffic and smooth braking', 'Driving in low gear at high RPM', 'Leaving the engine idling for long periods'], correct: 1, explanation: 'Smooth driving and anticipation save significant fuel.' },
+            { id: 21, topic: 'General', text: 'How many hours of training are required for the initial TVDE driver course?', image: '', options: ['10 hours', '25 hours', '50 hours', '100 hours'], correct: 2, explanation: 'The initial TVDE driver training course lasts 50 hours.' },
+            { id: 22, topic: 'General', text: 'What must you carry in the vehicle in case of a breakdown on the road?', image: '', options: ['Warning triangle and reflective vest', 'Spare bumper', 'Fire extinguisher only', 'Extra license plate'], correct: 0, explanation: 'A warning triangle and high-visibility vest are mandatory.' },
+            { id: 23, topic: 'General', text: 'At a roundabout without traffic lights, who normally has priority?', image: '', options: ['Vehicles entering', 'Vehicles already inside the roundabout', 'The largest vehicle', 'The fastest vehicle'], correct: 1, explanation: 'Traffic already circulating inside the roundabout has right of way.' },
+            { id: 24, topic: 'General', text: 'How is the fare for a TVDE trip typically communicated to the passenger?', image: '', options: ['Negotiated verbally', 'Meter on the roof', 'Displayed upfront or calculated in the app', 'Paid in cash only'], correct: 2, explanation: 'TVDE fares are shown and processed electronically through the app.' },
+            { id: 25, topic: 'General', text: 'What does ABS in a vehicle braking system prevent?', image: '', options: ['Engine overheating', 'Wheel lock-up during hard braking', 'Tire punctures', 'Battery drain'], correct: 1, explanation: 'ABS prevents wheels from locking so you retain steering control.' },
+            { id: 26, topic: 'General', text: 'What is the best approach when a passenger wants a specific safe route?', image: '', options: ['Ignore them', 'Follow their reasonable preference', 'Cancel immediately', 'Argue with them'], correct: 1, explanation: 'Good service respects safe, reasonable passenger route requests.' },
+            { id: 27, topic: 'General', text: 'Can a TVDE driver accept payments outside the electronic platform?', image: '', options: ['Yes, cash is fine', 'Only tips', 'No, fares must go through the platform', 'Only on holidays'], correct: 2, explanation: 'All TVDE trip payments must be processed electronically via the platform.' },
+            { id: 28, topic: 'General', text: 'What happens to braking distance when road surfaces are wet?', image: '', options: ['It stays the same', 'It decreases', 'It increases significantly', 'Only affects trucks'], correct: 2, explanation: 'Wet roads reduce tire grip and increase stopping distance.' },
+            { id: 29, topic: 'General', text: 'What is the recovery position used for?', image: '', options: ['Conscious broken arm', 'Unconscious person who is breathing normally', 'Nosebleed', 'Mild headache'], correct: 1, explanation: 'The recovery position keeps the airway clear for an unconscious breathing person.' },
+            { id: 30, topic: 'General', text: 'What is the minimum number of passenger doors required on a standard TVDE car?', image: '', options: ['2 doors', '3 doors', '4 doors (or equivalent access)', '6 doors'], correct: 2, explanation: 'TVDE vehicles must comfortably accommodate passengers with easy access.' },
+            { id: 31, topic: 'General', text: 'When driving in heavy fog, which lights should you use?', image: '', options: ['High beams', 'Dipped headlights and fog lights', 'Hazard lights while driving normally', 'No lights'], correct: 1, explanation: 'High beams reflect off fog; use dipped beams and fog lights.' },
+            { id: 32, topic: 'General', text: 'If you feel drowsy while driving, the safest action is to:', image: '', options: ['Open the window and speed up', 'Drink energy drinks and continue', 'Pull over safely and rest', 'Turn up the music'], correct: 2, explanation: 'Only proper rest cures driver fatigue.' },
+            { id: 33, topic: 'General', text: 'Is smoking allowed inside a TVDE vehicle carrying passengers?', image: '', options: ['Yes, with windows open', 'Yes, driver only', 'No, prohibited', 'Only e-cigarettes'], correct: 2, explanation: 'Smoking is prohibited in public passenger transport vehicles.' },
+            { id: 34, topic: 'General', text: 'Under-inflated tires primarily cause:', image: '', options: ['Lower fuel use', 'Higher fuel consumption and uneven wear', 'Better handling', 'Longer brake life'], correct: 1, explanation: 'Low tire pressure increases rolling resistance and wear.' },
+            { id: 35, topic: 'General', text: 'What is the minimum rating standard expected of a professional TVDE driver?', image: '', options: ['Polite, punctual, safe, and clean vehicle', 'Fastest possible driving', 'Playing loud music', 'Ignoring GPS'], correct: 0, explanation: 'Professionalism, safety, punctuality, and cleanliness are core standards.' }
         ];
 
         // --- Offline-first queue & Worker sync helpers ---
@@ -151,12 +495,11 @@
         function updateSyncBadges() {
             const pending = readSyncQueue().length;
             const badge = document.getElementById('sync-queue-badge');
-            if (badge) {
-                badge.textContent = pending > 0 ? `Queued: ${pending}` : 'Synced';
-                badge.className = pending > 0
-                    ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                    : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-            }
+            if (!badge) return;
+            badge.textContent = pending > 0 ? `Queued: ${pending}` : 'Synced';
+            badge.className = pending > 0
+                ? 'px-2 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300'
+                : 'px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
         }
         function enqueueSubmission(record) {
             const q = readSyncQueue();
@@ -169,9 +512,7 @@
         }
         async function flushSyncQueue(promptIfMissing = false) {
             const q = readSyncQueue();
-            if (!q.length) { updateSyncBadges(); return { synced: 0, pending: 0 }; }
-            if (!navigator.onLine) { updateSyncBadges(); return { synced: 0, pending: q.length }; }
-
+            if (!q.length || !navigator.onLine) { updateSyncBadges(); return { synced: 0, pending: q.length }; }
             const classKey = getClassKey(promptIfMissing);
             if (!classKey) { updateSyncBadges(); return { synced: 0, pending: q.length }; }
 
@@ -182,10 +523,7 @@
                 try {
                     const res = await fetch(`${COLLECTOR_URL}/submit`, {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-Class-Key': classKey
-                        },
+                        headers: { 'Content-Type': 'application/json', 'X-Class-Key': classKey },
                         body: JSON.stringify(item)
                     });
                     if (res.status === 401) {
@@ -203,7 +541,6 @@
             updateSyncBadges();
             return { synced, pending: remaining.length };
         }
-
         async function fetchCloudSubmissions(adminKey) {
             const all = [];
             let cursor = null;
@@ -211,9 +548,7 @@
                 const url = new URL(`${COLLECTOR_URL}/submissions`);
                 url.searchParams.set('limit', '500');
                 if (cursor) url.searchParams.set('cursor', cursor);
-                const res = await fetch(url.toString(), {
-                    headers: { 'X-Admin-Key': adminKey }
-                });
+                const res = await fetch(url.toString(), { headers: { 'X-Admin-Key': adminKey } });
                 if (!res.ok) throw new Error(`Cloud pull failed (${res.status})`);
                 const data = await res.json();
                 if (Array.isArray(data.submissions)) all.push(...data.submissions);
@@ -221,7 +556,6 @@
             } while (cursor);
             return all;
         }
-
         function mergeCloudSubmissionsIntoState(cloudSubs) {
             const existingIds = new Set(state.sessions.map(s => s.attemptId).filter(Boolean));
             let added = 0;
@@ -250,38 +584,111 @@
             return added;
         }
 
-        // --- Existing helpers & IMT visuals ---
-        function formatSetCode(num) { return String(Math.max(1, Number(num) || 1)).padStart(2, '0'); }
-        function formatQuestionCode(id) { return `#${String(Number(id) || 0).padStart(3, '0')}`; }
+        function formatSetCode(num) {
+            const n = Math.max(1, Number(num) || 1);
+            return String(n).padStart(2, '0');
+        }
+
+        function formatQuestionCode(id) {
+            return `#${String(Number(id) || 0).padStart(3, '0')}`;
+        }
+
         function imtLogoSvg(size = 'large') {
             if (size === 'small') {
-                return `<svg viewBox="0 0 240 132" width="210" height="116" class="max-w-full h-auto" aria-label="IMT Logo"><rect x="10" y="8" width="220" height="114" rx="12" fill="#1422c4"/><path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#e6192b"/><text x="128" y="99" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="84" fill="#00a3dc" letter-spacing="-5">mt</text></svg>`;
+                return `
+                    <svg viewBox="0 0 240 132" width="210" height="116" class="max-w-full h-auto" aria-label="IMT Logo">
+                        <defs>
+                            <filter id="imtCardShadowSm" x="-16%" y="-16%" width="132%" height="136%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <g filter="url(#imtCardShadowSm)">
+                            <rect x="10" y="8" width="220" height="114" rx="12" fill="#1422c4"/>
+                            <path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#e6192b"/>
+                            <path d="M22,62 C22,50 33,42 45,42 C56,42 66,49 74,56 C82,63 91,64 98,57" fill="none" stroke="#00c462" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M26,88 C38,80 51,78 63,86 C75,94 86,94 95,85" fill="none" stroke="#00a8de" stroke-width="16" stroke-linecap="round"/>
+                            <rect x="104" y="38" width="18" height="62" rx="6" fill="#00a3dc"/>
+                            <circle cx="113" cy="21" r="10" fill="#00a3dc"/>
+                            <text x="128" y="99" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="84" fill="#00a3dc" letter-spacing="-5">mt</text>
+                        </g>
+                    </svg>`;
             }
-            return `<svg viewBox="0 0 540 300" width="540" height="300" class="w-full h-full max-w-none" aria-label="IMT Logo"><path d="M12,10 L528,10 L528,226 C405,278 135,278 12,226 Z" fill="#1422c4"/><text x="290" y="216" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="184" fill="#00a3dc" letter-spacing="-10">mt</text></svg>`;
+            return `
+                <svg viewBox="0 0 540 300" width="540" height="300" class="w-full h-full max-w-none" aria-label="IMT Logo">
+                    <defs>
+                        <filter id="imtCardShadow" x="-14%" y="-14%" width="128%" height="132%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.28"/>
+                        </filter>
+                    </defs>
+                    <g filter="url(#imtCardShadow)">
+                        <path d="M12,10 L528,10 L528,226 C405,278 135,278 12,226 Z" fill="#1422c4"/>
+                        <path d="M56,64 C56,42 76,28 102,28 L142,28 C168,28 186,44 186,64 C186,85 168,101 142,101 L102,101 C76,101 56,87 56,64 Z" fill="#e6192b"/>
+                        <path d="M40,132 C40,106 64,90 92,90 C117,90 139,106 158,121 C177,136 196,139 212,124" fill="none" stroke="#00c462" stroke-width="38" stroke-linecap="round"/>
+                        <path d="M50,190 C76,173 106,167 134,185 C162,202 187,202 206,182" fill="none" stroke="#00a8de" stroke-width="36" stroke-linecap="round"/>
+                        <rect x="234" y="84" width="42" height="136" rx="13" fill="#00a3dc"/>
+                        <circle cx="255" cy="46" r="22" fill="#00a3dc"/>
+                        <text x="290" y="216" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="184" fill="#00a3dc" letter-spacing="-10">mt</text>
+                        <text x="234" y="242" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#cfe6f7">Instituto da</text>
+                        <text x="234" y="261" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16" fill="#cfe6f7">Mobilidade e dos Transportes, I.P.</text>
+                    </g>
+                </svg>`;
         }
+
         function imtTopBgSvg(showTimerCircle = true) {
-            return `<svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true"><rect width="1120" height="365" fill="#f7f4e4"/><path d="M0,0 L892,0 C844,186 694,318 408,340 C206,354 82,332 0,302 Z" fill="#1220b8"/>${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#e5a220"/>` : ''}</svg>`;
+            return `
+                <svg class="imt-blue-bg" viewBox="0 0 1120 365" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <filter id="imtCurveBlur" x="-15%" y="-15%" width="130%" height="130%">
+                            <feGaussianBlur stdDeviation="5"/>
+                        </filter>
+                    </defs>
+                    <rect width="1120" height="365" fill="#f7f4e4"/>
+                    <path d="M0,0 L925,0 C872,202 712,336 418,356 C214,370 86,346 0,316 Z" fill="#e5ad24" filter="url(#imtCurveBlur)"/>
+                    <path d="M0,0 L892,0 C844,186 694,318 408,340 C206,354 82,332 0,302 Z" fill="#1220b8"/>
+                    ${showTimerCircle ? `<circle cx="1040" cy="18" r="96" fill="#e5a220"/>` : ''}
+                </svg>`;
         }
+
         function imtArrowSvg(dir, variant = 'blue') {
             const fill = variant === 'green' ? '#16a34a' : '#1220b8';
             const stroke = variant === 'green' ? '#14532d' : '#1220b8';
-            return dir === 'left'
-                ? `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="72,4 72,60 6,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`
-                : `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="2,4 2,60 68,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+            if (dir === 'left') {
+                return `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="72,4 72,60 6,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+            }
+            return `<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><polygon points="2,4 2,60 68,32" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
         }
+
         function imtCheckboxX() {
             return `<svg viewBox="0 0 32 32" width="30" height="30" aria-label="Selected"><line x1="5" y1="5" x2="27" y2="27" stroke="#1220b8" stroke-width="5.2" stroke-linecap="round"/><line x1="27" y1="5" x2="5" y2="27" stroke="#1220b8" stroke-width="5.2" stroke-linecap="round"/></svg>`;
         }
+
         function renderOptionSpacers(count) {
-            return Array.from({ length: Math.max(0, 4 - count) }, () => `<div class="imt-option-spacer" aria-hidden="true"></div>`).join('');
+            const missing = Math.max(0, 4 - count);
+            return Array.from({ length: missing }, () => `<div class="imt-option-spacer" aria-hidden="true"></div>`).join('');
         }
+
         function createDefaultStudent(id, name) {
-            return { id, name, createdAt: new Date().toISOString(), setNumber: 1, attemptsOnCurrentSet: 0, currentSetIds: [], setManifests: {}, usedQuestionIds: [], shownCounts: {}, missedCounts: {}, active: true };
+            return {
+                id,
+                name,
+                createdAt: new Date().toISOString(),
+                setNumber: 1,
+                attemptsOnCurrentSet: 0,
+                currentSetIds: [],
+                setManifests: {},
+                usedQuestionIds: [],
+                shownCounts: {},
+                missedCounts: {},
+                active: true
+            };
         }
+
         function getTabMode() {
-            const mode = (new URLSearchParams(window.location.search).get('mode') || '').toLowerCase();
+            const params = new URLSearchParams(window.location.search);
+            const mode = (params.get('mode') || '').toLowerCase();
             return (mode === 'class' || mode === 'exam') ? mode : 'admin';
         }
+
         function buildModeUrl(mode, studentId = '') {
             const url = new URL(window.location.href);
             url.searchParams.set('mode', mode);
@@ -289,6 +696,7 @@
             else url.searchParams.delete('code');
             return url.toString();
         }
+
         function getAdminUrl() {
             const url = new URL(window.location.href);
             url.searchParams.delete('mode');
@@ -303,7 +711,10 @@
             tabMode: initialMode,
             view: initialMode === 'class' ? 'class' : initialMode === 'exam' ? 'exam' : 'dashboard',
             questions: [...STARTER_QUESTIONS],
-            studentIds: [createDefaultStudent('TVDE-1001', 'Carlos Silva'), createDefaultStudent('TVDE-1002', 'Ana Pereira')],
+            studentIds: [
+                createDefaultStudent('TVDE-1001', 'Carlos Silva'),
+                createDefaultStudent('TVDE-1002', 'Ana Pereira')
+            ],
             sessions: [],
             editingQuestionId: null,
             activeExam: null,
@@ -320,133 +731,406 @@
         function normalizeQuestion(q, fallbackId) {
             const opts = Array.isArray(q?.options) ? q.options.map(o => String(o ?? '')).filter(Boolean) : [];
             const safeOpts = opts.length >= 2 ? opts.slice(0, 4) : ['Option A', 'Option B'];
+            const correctIdx = Math.max(0, Math.min(safeOpts.length - 1, Number(q?.correct) || 0));
             return {
                 id: Number(q?.id) || fallbackId,
                 topic: String(q?.topic || 'General').trim() || 'General',
                 text: String(q?.text || '').trim(),
                 image: typeof q?.image === 'string' ? q.image : '',
                 options: safeOpts,
-                correct: Math.max(0, Math.min(safeOpts.length - 1, Number(q?.correct) || 0)),
+                correct: correctIdx,
                 explanation: String(q?.explanation || '').trim()
             };
         }
+
         function saveState() {
+            const payload = JSON.stringify({
+                questions: state.questions,
+                studentIds: state.studentIds,
+                sessions: state.sessions
+            });
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({ questions: state.questions, studentIds: state.studentIds, sessions: state.sessions }));
+                localStorage.setItem(STORAGE_KEY, payload);
                 return true;
-            } catch { return false; }
+            } catch (err) {
+                console.warn('localStorage save error:', err);
+                if (err && err.name === 'QuotaExceededError') {
+                    showToast('Storage full! Remove large uploaded images or export JSON backup.', 'error');
+                }
+                return false;
+            }
         }
+
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tvde_platform_state_v3');
+                let raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) raw = localStorage.getItem('tvde_platform_state_v3');
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.questions) && parsed.questions.length) state.questions = parsed.questions.map((q, i) => normalizeQuestion(q, i + 1));
-                if (Array.isArray(parsed.studentIds) && parsed.studentIds.length) state.studentIds = parsed.studentIds;
+                if (Array.isArray(parsed.questions) && parsed.questions.length) {
+                    const seenIds = new Set();
+                    state.questions = parsed.questions
+                        .map((q, idx) => normalizeQuestion(q, idx + 1))
+                        .filter(q => {
+                            if (!q.text || seenIds.has(q.id)) return false;
+                            seenIds.add(q.id);
+                            return true;
+                        });
+                }
+                if (Array.isArray(parsed.studentIds) && parsed.studentIds.length) {
+                    state.studentIds = parsed.studentIds.map((s, idx) => ({
+                        ...createDefaultStudent(s?.id || `TVDE-${2000 + idx}`, s?.name || 'Student'),
+                        ...s,
+                        setNumber: Math.max(1, Number(s?.setNumber) || 1),
+                        attemptsOnCurrentSet: Math.max(0, Number(s?.attemptsOnCurrentSet) || 0),
+                        currentSetIds: Array.isArray(s?.currentSetIds) ? Array.from(new Set(s.currentSetIds.map(Number))) : [],
+                        setManifests: (s?.setManifests && typeof s.setManifests === 'object') ? s.setManifests : {},
+                        usedQuestionIds: Array.isArray(s?.usedQuestionIds) ? Array.from(new Set(s.usedQuestionIds.map(Number))) : [],
+                        shownCounts: (s?.shownCounts && typeof s.shownCounts === 'object') ? s.shownCounts : {},
+                        missedCounts: (s?.missedCounts && typeof s.missedCounts === 'object') ? s.missedCounts : {},
+                        active: s?.active !== false
+                    }));
+                }
                 if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
-            } catch {}
+            } catch (err) {
+                console.warn('localStorage load fallback:', err);
+            }
         }
-        function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
-        function formatTime(sec) { const s = Math.max(0, Math.floor(Number(sec) || 0)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
-        function formatMinutesOnly(sec) { return Math.max(0, Math.ceil(Math.max(0, Number(sec) || 0) / 60)); }
-        function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatTime(sec) {
+            const safe = Math.max(0, Math.floor(Number(sec) || 0));
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function formatMinutesOnly(sec) {
+            return Math.max(0, Math.ceil(Math.max(0, Number(sec) || 0) / 60));
+        }
+
+        function getNextQuestionId() {
+            return state.questions.length ? Math.max(...state.questions.map(q => q.id)) + 1 : 1;
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function copyTextSafe(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(`Copied ${text}`, 'info'))
+                    .catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            try {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+                showToast(`Copied ${text}`, 'info');
+            } catch (e) {
+                showToast(`Code: ${text}`, 'info');
+            }
+        }
+
         function showToast(msg, type = 'success') {
-            const c = document.getElementById('toast-container'); if (!c) return;
-            const colors = { success: 'bg-green-600 border-green-400', error: 'bg-red-600 border-red-400', info: 'bg-blue-600 border-blue-400' };
+            const c = document.getElementById('toast-container');
+            if (!c) return;
+            const colors = {
+                success: 'bg-green-600 border-green-400',
+                error: 'bg-red-600 border-red-400',
+                info: 'bg-blue-600 border-blue-400'
+            };
             const el = document.createElement('div');
-            el.className = `${colors[type] || colors.info} border text-white px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium`;
-            el.textContent = msg; c.appendChild(el);
+            el.className = `${colors[type] || colors.info} border text-white px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium transition-opacity duration-300`;
+            el.textContent = msg;
+            c.appendChild(el);
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
         }
+
         function openConfirmModal(title, messageHtml, onConfirm, options = {}) {
             const overlay = document.getElementById('modal-overlay');
             const actions = document.getElementById('modal-actions');
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-message').innerHTML = messageHtml;
-            const cleanup = () => overlay.classList.add('hidden');
+
+            const cleanup = () => {
+                overlay.classList.add('hidden');
+                document.removeEventListener('keydown', onKeyDown);
+                overlay.onclick = null;
+            };
+            const onKeyDown = (e) => { if (e.key === 'Escape') cleanup(); };
+            document.addEventListener('keydown', onKeyDown);
+            overlay.onclick = (e) => { if (e.target === overlay) cleanup(); };
+
             if (options.infoOnly) {
-                actions.innerHTML = `<button id="modal-cancel" class="px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-bold">Close</button>`;
+                actions.innerHTML = `<button id="modal-cancel" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition">Close</button>`;
                 overlay.classList.remove('hidden');
                 document.getElementById('modal-cancel').onclick = cleanup;
                 return;
             }
-            actions.innerHTML = `<button id="modal-confirm" class="px-6 py-2.5 rounded-lg bg-green-600 text-white text-sm font-bold">${options.confirmText || 'Sim'}</button><button id="modal-cancel" class="px-6 py-2.5 rounded-lg bg-red-600 text-white text-sm font-bold">${options.cancelText || 'Não'}</button>`;
+
+            const confirmLabel = options.confirmText || 'Sim';
+            const cancelLabel = options.cancelText || 'Não';
+            const confirmCls = options.confirmClass || 'bg-green-600 hover:bg-green-500 text-white';
+            const cancelCls = options.cancelClass || 'bg-red-600 hover:bg-red-500 text-white';
+
+            actions.innerHTML = `
+                <button id="modal-confirm" class="px-6 py-2.5 rounded-lg ${confirmCls} text-sm font-bold transition">${confirmLabel}</button>
+                <button id="modal-cancel" class="px-6 py-2.5 rounded-lg ${cancelCls} text-sm font-bold transition">${cancelLabel}</button>
+            `;
             overlay.classList.remove('hidden');
             document.getElementById('modal-cancel').onclick = cleanup;
-            document.getElementById('modal-confirm').onclick = () => { cleanup(); if (typeof onConfirm === 'function') onConfirm(); };
+            document.getElementById('modal-confirm').onclick = () => {
+                cleanup();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
         }
+
         function findStudentByCode(code) {
             const norm = String(code || '').trim().toUpperCase();
             return state.studentIds.find(s => s.id.toUpperCase() === norm && s.active !== false) || null;
         }
-        function buildSetForStudent(student) {
+
+        function summarizeSetManifest(entries = []) {
+            const summary = { unseen: 0, mistakeFill: 0, recycled: 0 };
+            entries.forEach(e => {
+                if (e.source === 'unseen') summary.unseen++;
+                else if (e.source === 'mistake-fill') summary.mistakeFill++;
+                else summary.recycled++;
+            });
+            return summary;
+        }
+
+        function buildSetForStudent(student, forceRotate = false) {
             const setCode = formatSetCode(student.setNumber || 1);
             const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
-            const chosen = shuffle(state.questions).slice(0, targetCount);
-            student.currentSetIds = chosen.map(q => q.id);
-            return { questions: chosen, setCode };
+            const bankMap = new Map(state.questions.map(q => [q.id, q]));
+
+            student.setManifests = student.setManifests || {};
+            if (!forceRotate && Array.isArray(student.setManifests[setCode]) && student.setManifests[setCode].length === targetCount) {
+                const existing = student.setManifests[setCode]
+                    .map(entry => bankMap.get(Number(entry.id)))
+                    .filter(Boolean);
+                if (existing.length === targetCount) {
+                    student.currentSetIds = existing.map(q => q.id);
+                    return { questions: existing, setCode, stats: summarizeSetManifest(student.setManifests[setCode]) };
+                }
+            }
+
+            const usedSet = new Set(student.usedQuestionIds || []);
+            const unseenPool = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
+
+            const chosenEntries = [];
+            const chosenIds = new Set();
+
+            for (const q of unseenPool) {
+                if (chosenEntries.length >= targetCount) break;
+                chosenEntries.push({ id: q.id, source: 'unseen' });
+                chosenIds.add(q.id);
+            }
+
+            if (chosenEntries.length < targetCount) {
+                const missedEntries = Object.entries(student.missedCounts || {})
+                    .map(([id, count]) => ({ id: Number(id), count: Number(count) || 0 }))
+                    .filter(x => x.count > 0 && bankMap.has(x.id) && !chosenIds.has(x.id))
+                    .sort((a, b) => b.count - a.count);
+
+                for (const m of missedEntries) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: m.id, source: 'mistake-fill' });
+                    chosenIds.add(m.id);
+                }
+            }
+
+            if (chosenEntries.length < targetCount) {
+                const shownMap = student.shownCounts || {};
+                const fallbackPool = [...state.questions]
+                    .filter(q => !chosenIds.has(q.id))
+                    .sort((a, b) => (shownMap[a.id] || 0) - (shownMap[b.id] || 0));
+
+                for (const q of fallbackPool) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: q.id, source: 'recycled' });
+                    chosenIds.add(q.id);
+                }
+            }
+
+            const finalEntries = shuffle(chosenEntries).slice(0, targetCount);
+            student.setManifests[setCode] = finalEntries;
+            student.currentSetIds = finalEntries.map(e => e.id);
+            student.usedQuestionIds = Array.from(new Set([...(student.usedQuestionIds || []), ...student.currentSetIds]));
+
+            const questions = finalEntries.map(e => bankMap.get(e.id)).filter(Boolean);
+            return { questions, setCode, stats: summarizeSetManifest(finalEntries) };
         }
+
+        function setView(viewName) {
+            state.view = viewName;
+            if (viewName !== 'add-question') state.editingQuestionId = null;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const NAV_ITEMS = [
+            { id: 'dashboard', label: 'Dashboard' },
+            { id: 'questions', label: 'Questions' },
+            { id: 'add-question', label: 'Add Question' },
+            { id: 'student-ids', label: 'Student IDs' },
+            { id: 'students', label: 'Students' },
+            { id: 'distribution', label: 'Pool Status' },
+            { id: 'class', label: 'Class ↗', href: () => buildModeUrl('class', state.classAccessCode) },
+            { id: 'class-test', label: 'Class Test' },
+            { id: 'exam', label: 'Exam Start ↗', accent: true, href: () => buildModeUrl('exam') }
+        ];
 
         function renderNav() {
             const header = document.getElementById('admin-header');
-            if (state.tabMode !== 'admin') { header.classList.add('hidden'); return; }
+            if (state.tabMode !== 'admin') {
+                header.classList.add('hidden');
+                return;
+            }
             header.classList.remove('hidden');
+
             const nav = document.getElementById('main-nav');
-            const items = [
-                { id: 'dashboard', label: 'Dashboard' },
-                { id: 'class', label: 'Class ↗', href: () => buildModeUrl('class', state.classAccessCode) },
-                { id: 'exam', label: 'Exam Start ↗', accent: true, href: () => buildModeUrl('exam') }
-            ];
-            nav.innerHTML = items.map(item => item.href
-                ? `<a href="${item.href()}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-xs sm:text-sm ${item.accent ? 'bg-green-700 text-white font-semibold' : 'text-gray-300 hover:bg-gray-800'}">${item.label}</a>`
-                : `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-md text-xs sm:text-sm ${state.view === item.id ? 'bg-green-500 text-[#0f172a] font-bold' : 'text-gray-300 hover:bg-gray-800'}">${item.label}</button>`
-            ).join('');
-            nav.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.nav; render(); }));
+            nav.innerHTML = NAV_ITEMS.map(item => {
+                const active = state.view === item.id;
+                const cls = active
+                    ? 'bg-green-500 text-[#0f172a] font-bold shadow'
+                    : item.accent
+                        ? 'bg-green-700/85 hover:bg-green-600 text-white font-semibold'
+                        : 'text-gray-300 hover:text-white hover:bg-gray-800 font-medium';
+                if (item.href) {
+                    return `<a href="${item.href()}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition ${cls}">${item.label}</a>`;
+                }
+                return `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition ${cls}">${item.label}</button>`;
+            }).join('');
+            nav.querySelectorAll('[data-nav]').forEach(btn => {
+                btn.addEventListener('click', () => setView(btn.dataset.nav));
+            });
         }
 
         function renderDashboard() {
+            const totalQ = state.questions.length;
+            const totalStudents = state.studentIds.filter(s => s.active !== false).length;
+            const totalSessions = state.sessions.length;
+            const passed = state.sessions.filter(s => s.score / s.total >= 0.7).length;
+
             const rows = state.sessions.length === 0
-                ? `<tr><td colspan="6" class="px-4 py-8 text-center text-gray-500 text-sm">No sessions yet. Click <strong>Sync Now</strong> to pull from KV or launch <strong>Exam Start ↗</strong>.</td></tr>`
-                : [...state.sessions].reverse().map(s => {
-                    const pct = Math.round((s.score / (s.total || 30)) * 100);
-                    const mastered = s.score === (s.total || 30);
-                    return `<tr class="border-b border-gray-200 text-sm">
-                        <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.studentId)}</td>
-                        <td class="px-4 py-3 text-gray-900">${escapeHtml(s.studentName)}</td>
-                        <td class="px-4 py-3 text-xs font-semibold text-gray-700">Set ${escapeHtml(s.setCode || '01')}</td>
-                        <td class="px-4 py-3 font-bold text-gray-900">${s.score}/${s.total || 30} (${pct}%)</td>
-                        <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${mastered ? 'bg-emerald-100 text-emerald-800' : (pct >= 70 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700')}">${mastered ? '30/30 MASTERED' : (pct >= 70 ? 'PASS' : 'FAIL')}</span></td>
-                        <td class="px-4 py-3 text-xs text-gray-600">${new Date(s.date).toLocaleString()}</td>
-                    </tr>`;
+                ? `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Sync Now (KV)</strong> or launch <strong>Exam Start ↗</strong>.</td></tr>`
+                : [...state.sessions].reverse().map((s, revIdx) => {
+                    const realIdx = state.sessions.length - 1 - revIdx;
+                    const pct = Math.round((s.score / s.total) * 100);
+                    const mastered = s.score === s.total;
+                    const ok = pct >= 70;
+                    const missedCount = Array.isArray(s.missedQuestionIds) ? s.missedQuestionIds.length : 0;
+                    return `
+                        <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
+                            <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.studentId)}</td>
+                            <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(s.studentName)}</td>
+                            <td class="px-4 py-3 text-gray-700 text-xs font-semibold">Set ${escapeHtml(s.setCode || formatSetCode(s.setNumber || 1))} (${s.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET})</td>
+                            <td class="px-4 py-3 text-gray-600 text-xs">${new Date(s.date).toLocaleString()}</td>
+                            <td class="px-4 py-3 font-bold text-gray-900">${s.score}/${s.total} (${pct}%)</td>
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${mastered ? 'bg-emerald-100 text-emerald-800' : (ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700')}">${mastered ? '30/30' : (ok ? 'PASS' : 'FAIL')}</span>
+                            </td>
+                            <td class="px-4 py-3 text-gray-600 text-xs">${formatTime(s.timeSpent)}</td>
+                            <td class="px-4 py-3 text-right">
+                                <button data-view-missed="${realIdx}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Missed (${missedCount})</button>
+                            </td>
+                        </tr>`;
                 }).join('');
 
             return `
-                <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
-                    <div class="px-5 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="font-bold text-lg">Exam Sessions &amp; Cloud Sync</h2>
-                        <div class="flex items-center gap-2">
-                            <span id="sync-queue-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-700">Synced</span>
-                            <button id="flush-queue-btn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold">Flush Queue</button>
-                            <button id="sync-now-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Sync Now (KV)</button>
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Question Bank</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
+                            <p class="text-xs text-gray-400 mt-1">Flat pool • unseen-first + backfill</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Active Student Codes</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${totalStudents}</p>
+                            <p class="text-xs text-gray-400 mt-1">Auto-rotates every ${MAX_ATTEMPTS_PER_SET} tries</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Exam Sessions</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${totalSessions}</p>
+                            <p class="text-xs text-gray-400 mt-1">30 Qs / 60 min each</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Passed (≥70%)</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${passed}</p>
+                            <p class="text-xs text-gray-400 mt-1">${totalSessions ? Math.round((passed / totalSessions) * 100) : 0}% pass rate</p>
                         </div>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
-                                <tr><th class="px-4 py-3">Student ID</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Set</th><th class="px-4 py-3">Score</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Date</th></tr>
-                            </thead>
-                            <tbody>${rows}</tbody>
-                        </table>
+
+                    <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
+                        <div class="px-5 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="font-bold text-lg">Recent Exam Sessions</h2>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                                <button id="flush-queue-btn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold">Flush Queue</button>
+                                <button id="sync-now-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Sync Now (KV)</button>
+                                <button id="backup-all-btn" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Backup JSON</button>
+                                <label class="px-3 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-semibold cursor-pointer">
+                                    Restore JSON <input id="restore-all-input" type="file" accept="application/json" class="hidden">
+                                </label>
+                                <a href="${buildModeUrl('class')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Open Class Tab ↗</a>
+                                <a href="${buildModeUrl('exam')}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">Open Exam Tab ↗</a>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3">Student ID</th>
+                                        <th class="px-4 py-3">Name</th>
+                                        <th class="px-4 py-3">Set / Attempt</th>
+                                        <th class="px-4 py-3">Date</th>
+                                        <th class="px-4 py-3">Score</th>
+                                        <th class="px-4 py-3">Status</th>
+                                        <th class="px-4 py-3">Time Used</th>
+                                        <th class="px-4 py-3 text-right">Missed Qs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>`;
         }
 
         function bindDashboard() {
             updateSyncBadges();
+
             document.getElementById('flush-queue-btn')?.addEventListener('click', async () => {
                 const r = await flushSyncQueue(true);
                 showToast(`Flushed ${r.synced} queued attempt(s); ${r.pending} remaining.`, 'info');
             });
+
             document.getElementById('sync-now-btn')?.addEventListener('click', async () => {
                 let adminKey = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
                 if (!adminKey) {
@@ -464,87 +1148,941 @@
                     showToast(err.message || 'Cloud sync failed.', 'error');
                 }
             });
+
+            document.getElementById('backup-all-btn')?.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify({
+                    exportedAt: new Date().toISOString(),
+                    questions: state.questions,
+                    studentIds: state.studentIds,
+                    sessions: state.sessions
+                }, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `tvde-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                showToast('Exported full backup JSON.');
+            });
+
+            document.getElementById('restore-all-input')?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const data = JSON.parse(String(reader.result || '{}'));
+                        if (Array.isArray(data.questions) && data.questions.length) {
+                            state.questions = data.questions.map((q, i) => normalizeQuestion(q, i + 1));
+                        }
+                        if (Array.isArray(data.studentIds)) state.studentIds = data.studentIds;
+                        if (Array.isArray(data.sessions)) state.sessions = data.sessions;
+                        saveState();
+                        showToast('Restored backup successfully.');
+                        render();
+                    } catch {
+                        showToast('Invalid backup JSON file.', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            document.querySelectorAll('[data-view-missed]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const s = state.sessions[Number(btn.dataset.viewMissed)];
+                    if (!s) return;
+                    const missed = Array.isArray(s.missedDetails) ? s.missedDetails : [];
+                    if (!missed.length) {
+                        return openConfirmModal(`Missed Questions — ${escapeHtml(s.studentName)}`, '<p class="text-green-700 font-semibold">Perfect score! Zero missed questions.</p>', null, { infoOnly: true });
+                    }
+                    const html = `
+                        <p class="text-xs text-gray-600 mb-3">${escapeHtml(s.studentId)} • Set ${escapeHtml(s.setCode || formatSetCode(s.setNumber || 1))} (Attempt ${s.attemptNumber || 1})</p>
+                        <div class="space-y-2 text-left">
+                            ${missed.map(m => `
+                                <div class="p-2.5 rounded-lg bg-red-50 border border-red-300 text-xs">
+                                    <div class="flex justify-between font-bold text-red-800 mb-1">
+                                        <span>${formatQuestionCode(m.id)}</span>
+                                        <span>Picked: ${m.pickedLabel} | Right: ${m.correctLabel}</span>
+                                    </div>
+                                    <p class="text-gray-900">${escapeHtml(m.text)}</p>
+                                </div>`).join('')}
+                        </div>`;
+                    openConfirmModal(`Missed Questions (${missed.length}) — ${escapeHtml(s.studentName)}`, html, null, { infoOnly: true });
+                });
+            });
+        }
+
+        function renderQuestions() {
+            const items = state.questions.map(q => `
+                <tr class="border-b border-gray-200 hover:bg-gray-50 align-top">
+                    <td class="px-4 py-3 font-mono text-xs font-bold text-gray-700">${formatQuestionCode(q.id)}</td>
+                    <td class="px-4 py-3">
+                        <p class="text-sm font-medium text-gray-900">${escapeHtml(q.text)}</p>
+                        ${q.image ? `<img src="${escapeHtml(q.image)}" alt="Question ${q.id}" class="mt-2 max-h-40 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" onerror="this.style.display='none'">` : ''}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">
+                            ${(q.options || []).map((opt, idx) => `
+                                <div class="px-2 py-1 rounded ${idx === q.correct ? 'bg-green-100 text-green-800 font-semibold border border-green-300' : 'bg-gray-100 text-gray-700'}">
+                                    ${OPTION_LETTERS[idx]}. ${escapeHtml(opt)}
+                                </div>`).join('')}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-right space-x-2">
+                        <button data-edit-q="${q.id}" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">Edit</button>
+                        <button data-del-q="${q.id}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-medium">Delete</button>
+                    </td>
+                </tr>`).join('');
+
+            return `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h1 class="text-xl font-bold text-white">Questions Bank (${state.questions.length})</h1>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="fill-300-btn" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Fill to 300 Demo Qs</button>
+                            <button id="export-json-btn" class="px-3 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Export JSON</button>
+                            <button id="goto-add-q" class="px-3.5 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">+ Add Question</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3 w-20">Code</th>
+                                        <th class="px-4 py-3">Question &amp; Options (2–4)</th>
+                                        <th class="px-4 py-3 w-36 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${items || `<tr><td colspan="3" class="px-4 py-8 text-center text-gray-500">No questions yet.</td></tr>`}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function bindQuestions() {
+            document.getElementById('goto-add-q')?.addEventListener('click', () => setView('add-question'));
+            document.getElementById('fill-300-btn')?.addEventListener('click', () => {
+                const need = 300 - state.questions.length;
+                if (need <= 0) return showToast('You already have 300+ questions!', 'info');
+                for (let i = 0; i < need; i++) {
+                    const id = getNextQuestionId();
+                    state.questions.push({
+                        id,
+                        topic: 'General',
+                        text: `Sample TVDE Practice Question #${id}: Which procedure follows road safety and regulatory compliance?`,
+                        image: '',
+                        options: ['Option A — Standard compliant action', 'Option B — Partial check only', 'Option C — Ignore regulation', 'Option D — Delay action'],
+                        correct: id % 4,
+                        explanation: 'Always follow official IMT and Portuguese Road Code standards.'
+                    });
+                }
+                saveState();
+                showToast(`Filled bank to ${state.questions.length} questions!`);
+                render();
+            });
+            document.getElementById('export-json-btn')?.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'tvde-questions.json';
+                a.click();
+                showToast('Exported tvde-questions.json');
+            });
+            document.querySelectorAll('[data-edit-q]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.editingQuestionId = Number(btn.dataset.editQ);
+                    setView('add-question');
+                });
+            });
+            document.querySelectorAll('[data-del-q]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.dataset.delQ);
+                    openConfirmModal('Delete Question?', `Remove ${formatQuestionCode(id)} permanently?`, () => {
+                        state.questions = state.questions.filter(q => q.id !== id);
+                        saveState();
+                        showToast(`Deleted ${formatQuestionCode(id)}`, 'info');
+                        render();
+                    });
+                });
+            });
+        }
+
+        function renderAddQuestion() {
+            const editing = state.editingQuestionId ? state.questions.find(q => q.id === state.editingQuestionId) : null;
+            const q = editing || { topic: 'General', text: '', image: '', options: ['', '', '', ''], correct: 0, explanation: '' };
+            const nextCode = editing ? formatQuestionCode(editing.id) : formatQuestionCode(getNextQuestionId());
+
+            return `
+                <div class="max-w-3xl mx-auto space-y-5">
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-xl font-bold text-white">${editing ? `Edit Question ${nextCode}` : `Add Question (${nextCode} auto-assigned)`}</h1>
+                        ${editing ? `<button id="cancel-edit-q" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-xs font-medium text-white">Cancel Edit</button>` : ''}
+                    </div>
+                    <form id="question-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 sm:p-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-[#1b222c] border border-gray-700 rounded-lg px-3.5 py-2 flex items-center justify-between text-xs text-gray-300">
+                                <span>Flat-Pool Code</span>
+                                <span class="font-mono font-bold text-green-400">${nextCode}</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Correct Answer</label>
+                                <select id="q-correct-select" class="w-full px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">
+                                    ${OPTION_LETTERS.map((l, i) => `<option value="${i}" ${q.correct === i ? 'selected' : ''}>Option ${l}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Question Text</label>
+                            <textarea id="q-text" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">${escapeHtml(q.text)}</textarea>
+                        </div>
+                        <div class="bg-[#1e2631] border border-gray-700 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="block text-xs font-semibold text-gray-300 uppercase">Question Image (Optional, borderless on IMT kiosk)</label>
+                                <button type="button" id="q-img-clear" class="${q.image ? '' : 'hidden'} text-xs text-red-400 hover:text-red-300 font-medium">Remove Image</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="q-image-url" type="text" value="${escapeHtml(q.image && !q.image.startsWith('data:') ? q.image : '')}" placeholder="https://example.com/sign.png" class="w-full px-3 py-2 rounded-lg bg-[#141a22] border border-gray-600 text-white text-xs">
+                                <input id="q-image-file" type="file" accept="image/*" class="w-full text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-700 file:text-white cursor-pointer">
+                            </div>
+                            <input id="q-image-data" type="hidden" value="${escapeHtml(q.image || '')}">
+                            <div id="q-image-preview-wrap" class="${q.image ? '' : 'hidden'} pt-1">
+                                <img id="q-image-preview" src="${escapeHtml(q.image || '')}" alt="Preview" class="max-h-48 w-auto rounded-lg border border-gray-600 bg-[#141a22] object-contain">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-xs font-semibold text-gray-300 uppercase">Answer Options (A &amp; B required; C &amp; D optional)</label>
+                            ${OPTION_LETTERS.map((l, i) => `
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="q-correct-radio" value="${i}" ${q.correct === i ? 'checked' : ''} class="w-4 h-4 accent-green-500 cursor-pointer">
+                                    <span class="w-7 text-sm font-bold text-green-400">${l}.</span>
+                                    <input id="q-opt-${i}" type="text" ${i < 2 ? 'required' : ''} value="${escapeHtml(q.options?.[i] || '')}" placeholder="Option ${l}${i >= 2 ? ' (optional)' : ''}" class="flex-1 px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">
+                                </div>`).join('')}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Explanation (Optional)</label>
+                            <textarea id="q-explanation" rows="2" class="w-full px-3.5 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">${escapeHtml(q.explanation || '')}</textarea>
+                        </div>
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="submit" class="px-6 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white font-semibold text-sm shadow">${editing ? 'Save Changes' : 'Save Question'}</button>
+                        </div>
+                    </form>
+                </div>`;
+        }
+
+        function bindAddQuestion() {
+            document.getElementById('cancel-edit-q')?.addEventListener('click', () => setView('questions'));
+            const sel = document.getElementById('q-correct-select');
+            const radios = document.querySelectorAll('input[name="q-correct-radio"]');
+            const imgUrlInput = document.getElementById('q-image-url');
+            const imgFileInput = document.getElementById('q-image-file');
+            const imgDataInput = document.getElementById('q-image-data');
+            const imgPreviewWrap = document.getElementById('q-image-preview-wrap');
+            const imgPreview = document.getElementById('q-image-preview');
+            const imgClearBtn = document.getElementById('q-img-clear');
+
+            const setImagePreview = (src) => {
+                if (imgDataInput) imgDataInput.value = src || '';
+                if (src) {
+                    if (imgPreview) imgPreview.src = src;
+                    imgPreviewWrap?.classList.remove('hidden');
+                    imgClearBtn?.classList.remove('hidden');
+                } else {
+                    if (imgPreview) imgPreview.src = '';
+                    imgPreviewWrap?.classList.add('hidden');
+                    imgClearBtn?.classList.add('hidden');
+                }
+            };
+
+            imgUrlInput?.addEventListener('input', () => {
+                const url = imgUrlInput.value.trim();
+                if (url) { if (imgFileInput) imgFileInput.value = ''; setImagePreview(url); }
+                else if (!imgDataInput?.value.startsWith('data:')) setImagePreview('');
+            });
+            imgFileInput?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (file.size > MAX_IMAGE_DATA_BYTES) {
+                    showToast('Image is large (>900KB); prefer a URL or smaller image to avoid storage limits.', 'info');
+                }
+                const reader = new FileReader();
+                reader.onload = () => { if (imgUrlInput) imgUrlInput.value = ''; setImagePreview(reader.result); };
+                reader.readAsDataURL(file);
+            });
+            imgClearBtn?.addEventListener('click', () => {
+                if (imgUrlInput) imgUrlInput.value = '';
+                if (imgFileInput) imgFileInput.value = '';
+                setImagePreview('');
+            });
+            sel?.addEventListener('change', () => radios.forEach(r => { r.checked = Number(r.value) === Number(sel.value); }));
+            radios.forEach(r => r.addEventListener('change', () => { if (r.checked && sel) sel.value = r.value; }));
+
+            document.getElementById('question-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const topic = 'General';
+                const text = document.getElementById('q-text').value.trim();
+                const image = (document.getElementById('q-image-data')?.value || document.getElementById('q-image-url')?.value || '').trim();
+                const rawOptions = [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim());
+                const selectedCorrect = Number(sel.value);
+
+                const options = [];
+                let correct = 0;
+                rawOptions.forEach((opt, idx) => {
+                    if (opt !== '') {
+                        if (idx === selectedCorrect) correct = options.length;
+                        options.push(opt);
+                    }
+                });
+                const explanation = document.getElementById('q-explanation').value.trim();
+
+                if (!text || options.length < 2) return showToast('Enter question text and at least 2 options (A & B).', 'error');
+                if (!rawOptions[selectedCorrect]) return showToast(`Option ${OPTION_LETTERS[selectedCorrect]} is empty.`, 'error');
+
+                if (state.editingQuestionId) {
+                    const idx = state.questions.findIndex(q => q.id === state.editingQuestionId);
+                    if (idx !== -1) state.questions[idx] = { id: state.editingQuestionId, topic, text, image, options, correct, explanation };
+                    state.editingQuestionId = null;
+                    showToast('Updated question.');
+                } else {
+                    const newQ = { id: getNextQuestionId(), topic, text, image, options, correct, explanation };
+                    state.questions.push(newQ);
+                    showToast(`Added Question ${formatQuestionCode(newQ.id)}`);
+                }
+                saveState();
+                setView('questions');
+            });
+        }
+
+        function renderStudentIds() {
+            const rows = state.studentIds.map(s => {
+                const setCode = formatSetCode(s.setNumber || 1);
+                const statusBadge = s.active === false
+                    ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-200 text-gray-600">Replaced</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span>`;
+                return `
+                    <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
+                        <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.id)}</td>
+                        <td class="px-4 py-3 text-gray-900">${escapeHtml(s.name)}</td>
+                        <td class="px-4 py-3 text-xs font-semibold text-gray-700">
+                            <div class="flex items-center gap-1.5">
+                                <span>Set ${setCode} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</span>
+                                <select data-set-jump="${escapeHtml(s.id)}" class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-gray-800 text-xs">
+                                    ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${(s.setNumber || 1) === n ? 'selected' : ''}>${formatSetCode(n)}</option>`).join('')}
+                                </select>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">${statusBadge}</td>
+                        <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                            <button data-copy-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-medium">Copy</button>
+                            <a href="${buildModeUrl('class', s.id)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium">Class ↗</a>
+                            <a href="${buildModeUrl('exam', s.id)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-green-600 hover:bg-green-500 text-white text-xs font-medium">Exam ↗</a>
+                            <button data-rotate-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium">Rotate Set</button>
+                            <button data-reissue-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">New Code</button>
+                            <button data-del-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-medium">Delete</button>
+                        </td>
+                    </tr>`;
+            }).join('');
+
+            return `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h1 class="text-xl font-bold text-white">Student IDs &amp; Numeric Set Rotation</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries • Flat-pool unseen-first + mistake backfill.</span>
+                    </div>
+                    <form id="add-student-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 flex flex-wrap gap-3 items-end">
+                        <div class="flex-1 min-w-[200px]">
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student Name</label>
+                            <input id="new-student-name" type="text" required placeholder="e.g. Maria Santos" class="w-full px-3 py-2 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm">
+                        </div>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Generate Student ID</button>
+                    </form>
+                    <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3">Student ID</th>
+                                        <th class="px-4 py-3">Name</th>
+                                        <th class="px-4 py-3">Numeric Set</th>
+                                        <th class="px-4 py-3">Status</th>
+                                        <th class="px-4 py-3 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function bindStudentIds() {
+            document.getElementById('add-student-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('new-student-name').value.trim();
+                if (!name) return;
+                let id = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
+                while (state.studentIds.some(s => s.id === id)) id = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
+                state.studentIds.unshift(createDefaultStudent(id, name));
+                saveState();
+                showToast(`Created ${id} for ${name}`);
+                render();
+            });
+            document.querySelectorAll('[data-set-jump]').forEach(sel => {
+                sel.addEventListener('change', () => {
+                    const s = state.studentIds.find(x => x.id === sel.dataset.setJump);
+                    if (!s) return;
+                    s.setNumber = Math.max(1, Number(sel.value) || 1);
+                    s.attemptsOnCurrentSet = 0;
+                    s.currentSetIds = [];
+                    saveState();
+                    showToast(`${s.id} switched to Set ${formatSetCode(s.setNumber)}`);
+                    render();
+                });
+            });
+            document.querySelectorAll('[data-copy-id]').forEach(btn => {
+                btn.addEventListener('click', () => copyTextSafe(btn.dataset.copyId));
+            });
+            document.querySelectorAll('[data-rotate-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const s = state.studentIds.find(x => x.id === btn.dataset.rotateId);
+                    if (!s) return;
+                    s.setNumber = (s.setNumber || 1) + 1;
+                    s.attemptsOnCurrentSet = 0;
+                    s.currentSetIds = [];
+                    saveState();
+                    showToast(`${s.id} rotated to Set ${formatSetCode(s.setNumber)}`);
+                    render();
+                });
+            });
+            document.querySelectorAll('[data-reissue-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const oldStudent = state.studentIds.find(x => x.id === btn.dataset.reissueId);
+                    if (!oldStudent) return;
+                    oldStudent.active = false;
+                    let newId = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
+                    while (state.studentIds.some(s => s.id === newId)) newId = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
+                    const freshStudent = createDefaultStudent(newId, oldStudent.name);
+                    freshStudent.setNumber = (oldStudent.setNumber || 1) + 1;
+                    freshStudent.usedQuestionIds = [...(oldStudent.usedQuestionIds || [])];
+                    freshStudent.missedCounts = { ...(oldStudent.missedCounts || {}) };
+                    freshStudent.shownCounts = { ...(oldStudent.shownCounts || {}) };
+                    state.studentIds.unshift(freshStudent);
+                    saveState();
+                    showToast(`Issued new code ${newId} (Set ${formatSetCode(freshStudent.setNumber)})`);
+                    render();
+                });
+            });
+            document.querySelectorAll('[data-del-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.delId;
+                    state.studentIds = state.studentIds.filter(s => s.id !== id);
+                    saveState();
+                    showToast(`Removed ${id}`, 'info');
+                    render();
+                });
+            });
+        }
+
+        function renderStudents() {
+            const rows = state.studentIds.map(s => {
+                const attempts = state.sessions.filter(x => x.studentId === s.id);
+                const masteredSets = new Set(
+                    attempts
+                        .filter(x => x.score === (x.total || EXAM_QUESTION_COUNT))
+                        .map(x => String(x.setCode || formatSetCode(x.setNumber || 1)))
+                );
+                const avg = attempts.length ? Math.round(attempts.reduce((sum, a) => sum + (a.score / a.total) * 100, 0) / attempts.length) : null;
+                const best = attempts.length ? Math.max(...attempts.map(a => Math.round((a.score / a.total) * 100))) : null;
+                const missedEntries = Object.entries(s.missedCounts || {}).sort((a, b) => b[1] - a[1]);
+                const topMissed = missedEntries.slice(0, 5).map(([qid, cnt]) => {
+                    const shown = (s.shownCounts && s.shownCounts[qid]) ? s.shownCounts[qid] : cnt;
+                    const rate = Math.round((cnt / Math.max(1, shown)) * 100);
+                    return `${formatQuestionCode(qid)}(×${cnt}, ${rate}%)`;
+                }).join(', ') || '—';
+                return `
+                    <tr class="border-b border-gray-200 text-sm">
+                        <td class="px-4 py-3 font-mono font-bold text-gray-800">${escapeHtml(s.id)}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(s.name)}</td>
+                        <td class="px-4 py-3 text-gray-700 text-xs">Set ${formatSetCode(s.setNumber || 1)} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</td>
+                        <td class="px-4 py-3 text-xs font-bold ${masteredSets.size >= MASTERY_SETS_REQUIRED ? 'text-emerald-700' : 'text-gray-800'}">${masteredSets.size}/${MASTERY_SETS_REQUIRED}</td>
+                        <td class="px-4 py-3 text-gray-700">${attempts.length}</td>
+                        <td class="px-4 py-3 font-semibold ${avg !== null && avg >= 70 ? 'text-green-700' : 'text-gray-600'}">${avg !== null ? `${avg}%` : '—'}</td>
+                        <td class="px-4 py-3 font-semibold text-gray-800">${best !== null ? `${best}%` : '—'}</td>
+                        <td class="px-4 py-3 text-xs font-mono text-red-700">${topMissed}</td>
+                    </tr>`;
+            }).join('');
+
+            return `
+                <div class="space-y-4">
+                    <h1 class="text-xl font-bold text-white">Student Roster, 30/30 Mastery &amp; Most-Missed Question Codes</h1>
+                    <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3">ID</th>
+                                        <th class="px-4 py-3">Name</th>
+                                        <th class="px-4 py-3">Current Set</th>
+                                        <th class="px-4 py-3">30/30 Sets</th>
+                                        <th class="px-4 py-3">Exams Taken</th>
+                                        <th class="px-4 py-3">Avg Score</th>
+                                        <th class="px-4 py-3">Best Score</th>
+                                        <th class="px-4 py-3">Most Missed (Code, Count, Rate)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderDistribution() {
+            const totalQ = state.questions.length;
+            const uniqueSetsPossible = Math.floor(totalQ / EXAM_QUESTION_COUNT);
+            const deficitForNextSet = totalQ % EXAM_QUESTION_COUNT === 0 ? 0 : EXAM_QUESTION_COUNT - (totalQ % EXAM_QUESTION_COUNT);
+
+            const missMap = {};
+            const shownMap = {};
+            state.studentIds.forEach(s => {
+                Object.entries(s.missedCounts || {}).forEach(([id, c]) => {
+                    missMap[id] = (missMap[id] || 0) + Number(c || 0);
+                });
+                Object.entries(s.shownCounts || {}).forEach(([id, c]) => {
+                    shownMap[id] = (shownMap[id] || 0) + Number(c || 0);
+                });
+            });
+
+            const topMissed = Object.entries(missMap)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 12)
+                .map(([id, cnt]) => {
+                    const q = state.questions.find(item => item.id === Number(id));
+                    const shown = shownMap[id] || cnt;
+                    const rate = Math.round((cnt / Math.max(1, shown)) * 100);
+                    return `
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="font-mono font-bold text-cyan-400">${formatQuestionCode(id)}</span>
+                                <span class="text-xs font-semibold text-red-300">${cnt} misses (${rate}%)</span>
+                            </div>
+                            <p class="text-xs text-gray-200 line-clamp-2">${escapeHtml(q?.text || 'Question removed from bank')}</p>
+                        </div>`;
+                }).join('');
+
+            return `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h1 class="text-xl font-bold text-white">Flat-Pool Distribution Status</h1>
+                        <span class="text-xs text-gray-300 bg-[#252f3e] border border-gray-700 px-3 py-1.5 rounded-lg">No manual topic tags • Unseen-first + mistake backfill + least-seen fallback</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Total Flat Pool</p>
+                            <p class="text-3xl font-extrabold text-green-400 mt-1">${totalQ}</p>
+                            <p class="text-xs text-gray-400 mt-1">Auto-numbered #001..#${String(Math.max(1, totalQ)).padStart(3, '0')}</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Zero-Overlap 30-Q Sets</p>
+                            <p class="text-3xl font-extrabold text-cyan-400 mt-1">${uniqueSetsPossible}</p>
+                            <p class="text-xs text-gray-400 mt-1">${deficitForNextSet ? `${deficitForNextSet} Qs short of next full set (auto-backfilled)` : 'Exact multiple of 30'}</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Tracked Mistake Codes</p>
+                            <p class="text-3xl font-extrabold text-amber-400 mt-1">${Object.keys(missMap).length}</p>
+                            <p class="text-xs text-gray-400 mt-1">Used first when unseen pool runs short</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h2 class="text-base font-bold text-white">Highest-Mistake Questions (Backfill Priority)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${topMissed || `<div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 text-sm text-gray-400 col-span-full">No student misses recorded yet.</div>`}
+                        </div>
+                    </div>
+                </div>`;
         }
 
         function renderClass() {
+            const filtered = state.questions.filter(q =>
+                !state.classSearch || q.text.toLowerCase().includes(state.classSearch.toLowerCase())
+            );
+
             const verifiedStudent = findStudentByCode(state.classAccessCode);
             if (!verifiedStudent) {
-                return `<div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 space-y-4">
-                    <h1 class="text-xl font-bold text-white">Class Study Tab</h1>
-                    <form id="start-class-form" class="space-y-3">
-                        <input id="class-entry-id" type="text" required placeholder="TVDE-1001" value="${escapeHtml(state.classAccessCode)}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">Start Class Study</button>
-                    </form>
-                </div>`;
+                return `
+                    <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <a href="${getAdminUrl()}" class="text-xs text-blue-400 hover:text-blue-300 font-semibold">← Back to Admin</a>
+                        </div>
+                        <div class="text-center space-y-1">
+                            <h1 class="text-2xl font-extrabold text-white">Class Study Tab</h1>
+                            <p class="text-sm text-gray-300">Enter a valid Student ID to open Class Study.</p>
+                        </div>
+                        <form id="start-class-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
+                                <input id="class-entry-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.classAccessCode)}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition">Start Class Study</button>
+                        </form>
+                    </div>`;
             }
-            const cur = state.questions[state.classIndex] || state.questions[0];
-            return `<div class="imt-shell w-full"><div class="imt-top-half">${imtTopBgSvg(false)}<div class="imt-top-content"><div class="imt-left-pane"><div class="imt-left-logo-panel">${imtLogoSvg('large')}</div></div><div class="imt-right-pane"><div class="imt-right-top"><div class="imt-serial-num">${state.classIndex + 1}</div><div class="imt-class-badge">Class Study</div></div><div class="imt-question-card"><h2 class="imt-question-text">${escapeHtml(cur.text)}</h2></div></div></div></div></div>`;
+
+            if (!filtered.length) {
+                return `<div class="space-y-4"><h1 class="text-xl font-bold text-white">Class Mode</h1><p class="text-gray-400 text-sm">No matching questions found.</p></div>`;
+            }
+
+            if (state.classIndex >= filtered.length) state.classIndex = 0;
+            const cur = filtered[state.classIndex];
+            const pickedOpt = state.classAnswers[cur.id];
+            const prevNum = state.classIndex > 0 ? state.classIndex : '';
+            const nextNum = state.classIndex < filtered.length - 1 ? state.classIndex + 2 : '';
+
+            return `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold shrink-0">← Admin</a>
+                            <span class="font-semibold text-white truncate">Class Study • ${escapeHtml(verifiedStudent.name)} (${escapeHtml(verifiedStudent.id)})</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <input id="class-search" type="text" value="${escapeHtml(state.classSearch)}" placeholder="Search..." class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-white text-xs w-40 sm:w-44">
+                            <button id="toggle-answers-btn" class="px-3 py-1 rounded ${state.showAllAnswers ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-green-600 hover:bg-green-500'} text-white text-xs font-semibold whitespace-nowrap">
+                                ${state.showAllAnswers ? 'Hide Answers' : 'Show Answers'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="imt-shell w-full">
+                        <div class="imt-top-half">
+                            ${imtTopBgSvg(false)}
+                            <div class="imt-top-content">
+                                <div class="imt-left-pane">
+                                    ${cur.image
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${cur.id}" class="imt-left-photo" onerror="this.outerHTML='<div class=\\'imt-left-logo-panel\\'>' + imtLogoSvg('large') + '</div>'">`
+                                        : `<div class="imt-left-logo-panel">${imtLogoSvg('large')}</div>`}
+                                </div>
+                                <div class="imt-right-pane">
+                                    <div class="imt-right-top">
+                                        <div class="imt-serial-num">${state.classIndex + 1}</div>
+                                        <div class="imt-class-badge">Class Study</div>
+                                    </div>
+                                    <div class="imt-question-card">
+                                        <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                        ${state.showAllAnswers && cur.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-500 rounded p-2 mt-4"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="imt-options-wrap">
+                            ${(cur.options || []).map((opt, oi) => {
+                                const isPicked = pickedOpt === oi;
+                                const isCorrect = state.showAllAnswers && oi === cur.correct;
+                                const rowCls = `${isCorrect ? 'correct-highlight' : ''} ${isPicked ? 'selected' : ''}`.trim();
+                                const mark = isPicked ? imtCheckboxX() : (isCorrect ? '<span class="text-green-700 font-bold text-lg">✓</span>' : '');
+                                return `
+                                    <button type="button" data-class-opt-q="${cur.id}" data-class-opt-i="${oi}" class="imt-option-row ${rowCls}">
+                                        <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
+                                        <div class="imt-opt-text-box">${escapeHtml(opt)}</div>
+                                        <div class="imt-checkbox">${mark}</div>
+                                    </button>`;
+                            }).join('')}
+                            ${renderOptionSpacers((cur.options || []).length)}
+                        </div>
+
+                        <div class="imt-bottom-bar">
+                            <button type="button" id="class-prev" ${state.classIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" aria-label="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
+                            <div class="imt-strip-scroll">
+                                ${filtered.map((q, i) => `
+                                    <button type="button" data-class-jump="${i}" class="imt-nav-num ${state.classAnswers[q.id] !== undefined ? 'answered' : 'unanswered'} ${i === state.classIndex ? 'current' : ''}">${i + 1}</button>`).join('')}
+                            </div>
+                            <button type="button" id="class-next" ${state.classIndex >= filtered.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right" aria-label="Next">${imtArrowSvg('right')}<span class="imt-arrow-num">${nextNum}</span></button>
+                        </div>
+                    </div>
+                </div>`;
         }
+
         function bindClass() {
             document.getElementById('start-class-form')?.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const found = findStudentByCode(document.getElementById('class-entry-id').value);
-                if (!found) return showToast('Invalid Student ID.', 'error');
-                state.classAccessCode = found.id; render();
+                const code = (document.getElementById('class-entry-id')?.value || '').trim().toUpperCase();
+                const found = findStudentByCode(code);
+                if (!found) return showToast('Invalid or inactive Student ID.', 'error');
+                state.classAccessCode = found.id;
+                render();
             });
+            document.getElementById('toggle-answers-btn')?.addEventListener('click', () => { state.showAllAnswers = !state.showAllAnswers; render(); });
+            document.getElementById('class-search')?.addEventListener('input', (e) => { state.classSearch = e.target.value; state.classIndex = 0; render(); });
+            document.querySelectorAll('[data-class-opt-q]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qid = Number(btn.dataset.classOptQ);
+                    const oi = Number(btn.dataset.classOptI);
+                    if (state.classAnswers[qid] === oi) delete state.classAnswers[qid];
+                    else state.classAnswers[qid] = oi;
+                    render();
+                });
+            });
+            document.getElementById('class-prev')?.addEventListener('click', () => { if (state.classIndex > 0) { state.classIndex--; render(); } });
+            document.getElementById('class-next')?.addEventListener('click', () => { state.classIndex++; render(); });
+            document.querySelectorAll('[data-class-jump]').forEach(btn => {
+                btn.addEventListener('click', () => { state.classIndex = Number(btn.dataset.classJump); render(); });
+            });
+        }
+
+        function renderClassTest() {
+            if (!state.classTest.questions.length) {
+                return `
+                    <div class="max-w-xl mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-8 text-center space-y-4">
+                        <h1 class="text-2xl font-bold text-white">Class Practice Test</h1>
+                        <p class="text-sm text-gray-300">Generate a quick 10-question practice quiz for classroom review.</p>
+                        <button id="start-class-test" class="px-6 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white font-semibold text-sm">Start 10-Question Practice</button>
+                    </div>`;
+            }
+            const ct = state.classTest;
+            return `
+                <div class="space-y-4 max-w-3xl mx-auto">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-xl font-bold text-white">Class Practice Test</h1>
+                        <button id="reset-class-test" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-xs text-white">New Set</button>
+                    </div>
+                    ${ct.questions.map((q, idx) => `
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-3">
+                            <p class="text-sm font-semibold text-white">${idx + 1}. ${escapeHtml(q.text)}</p>
+                            <div class="space-y-1.5">
+                                ${q.options.map((opt, oi) => {
+                                    const picked = ct.answers[q.id] === oi;
+                                    let cls = 'bg-[#1b222c] border-gray-700 text-gray-200 hover:border-gray-500';
+                                    if (ct.submitted) {
+                                        if (oi === q.correct) cls = 'bg-green-900/50 border-green-500 text-green-200 font-semibold';
+                                        else if (picked) cls = 'bg-red-900/50 border-red-500 text-red-200';
+                                    } else if (picked) {
+                                        cls = 'bg-blue-900/50 border-blue-400 text-white font-semibold';
+                                    }
+                                    return `<button data-ct-q="${q.id}" data-ct-o="${oi}" ${ct.submitted ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">${OPTION_LETTERS[oi]}. ${escapeHtml(opt)}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>`).join('')}
+                    ${!ct.submitted ? `<button id="submit-class-test" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold">Check Answers</button>` : `<p class="text-center text-green-400 font-bold text-lg">Score: ${ct.questions.filter(q => ct.answers[q.id] === q.correct).length} / ${ct.questions.length}</p>`}
+                </div>`;
+        }
+
+        function bindClassTest() {
+            document.getElementById('start-class-test')?.addEventListener('click', () => { state.classTest = { questions: shuffle(state.questions).slice(0, 10), answers: {}, submitted: false }; render(); });
+            document.getElementById('reset-class-test')?.addEventListener('click', () => { state.classTest = { questions: shuffle(state.questions).slice(0, 10), answers: {}, submitted: false }; render(); });
+            document.querySelectorAll('[data-ct-q]').forEach(btn => {
+                btn.addEventListener('click', () => { state.classTest.answers[Number(btn.dataset.ctQ)] = Number(btn.dataset.ctO); render(); });
+            });
+            document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
         }
 
         function renderExam() {
             if (!state.activeExam) {
-                return `<div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h1 class="text-xl font-bold text-white">TVDE Official Exam</h1>
-                        <span id="sync-queue-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Synced</span>
-                    </div>
-                    <form id="start-exam-form" class="space-y-3">
-                        <input id="exam-student-id" type="text" required placeholder="TVDE-1001" value="${escapeHtml(initialCode || state.studentIds[0]?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
-                        <button type="submit" class="w-full py-3 rounded-xl bg-green-600 text-white font-bold text-sm">Verify ID &amp; Begin Exam</button>
-                    </form>
-                </div>`;
-            }
-            const ex = state.activeExam;
-            if (ex.submitted) {
-                const mastered = ex.score === ex.questions.length;
-                return `<div class="max-w-3xl mx-auto bg-[#252f3e] border-2 ${mastered ? 'border-emerald-400' : 'border-green-500'} rounded-xl p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length}</h2>
-                            <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Attempt ID: <span class="font-mono">${escapeHtml(ex.attemptId)}</span></p>
+                return `
+                    <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <a href="${getAdminUrl()}" class="text-xs text-blue-400 hover:text-blue-300 font-semibold">← Back to Admin</a>
+                            <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
                         </div>
-                        <span id="sync-queue-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">Synced</span>
-                    </div>
-                    <button id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold">Next Attempt</button>
-                </div>`;
+                        <div class="text-center space-y-1">
+                            <h1 class="text-2xl font-extrabold text-white">TVDE Official Exam</h1>
+                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries</p>
+                        </div>
+                        <form id="start-exam-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
+                                <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(initialCode || state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Begin Exam</button>
+                        </form>
+                    </div>`;
             }
+
+            const ex = state.activeExam;
+
+            if (ex.submitted) {
+                const pct = Math.round((ex.score / ex.questions.length) * 100);
+                const pass = pct >= 70;
+
+                return `
+                    <div class="max-w-4xl mx-auto space-y-5">
+                        <div class="bg-[#252f3e] border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${ex.score === ex.questions.length ? '30/30 MASTERED' : (pass ? 'EXAM PASSED' : 'EXAM FAILED')}</span>
+                                <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
+                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                                <a href="${getAdminUrl()}" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold">← Admin</a>
+                                <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            ${ex.questions.map((q, rIdx) => {
+                                const picked = ex.answers[rIdx];
+                                const right = picked === q.correct;
+                                return `
+                                    <div class="res-card ${right ? 'right' : 'wrong'} space-y-3">
+                                        <div class="flex items-start justify-between gap-3">
+                                            <div class="flex items-start gap-3">
+                                                <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-bold text-sm flex items-center justify-center shrink-0">${q.id}</div>
+                                                <h3 class="text-base font-bold text-gray-900 leading-snug pt-1">Q${q.id}. ${escapeHtml(q.text)}</h3>
+                                            </div>
+                                            <div class="w-9 h-9 rounded-full ${right ? 'bg-green-600' : 'bg-red-600'} text-white font-black text-lg flex items-center justify-center shrink-0">${right ? '✓' : '✕'}</div>
+                                        </div>
+
+                                        <div class="pl-12">
+                                            ${q.image
+                                                ? `<img src="${escapeHtml(q.image)}" alt="Q${q.id}" class="max-h-52 w-auto rounded-lg border border-gray-400 bg-white object-contain">`
+                                                : `<div class="inline-flex items-center justify-center rounded-xl p-1">${imtLogoSvg('small')}</div>`}
+                                        </div>
+
+                                        <div class="pl-12 space-y-2">
+                                            ${(q.options || []).map((opt, oi) => {
+                                                const isPicked = picked === oi;
+                                                const isCorrect = oi === q.correct;
+                                                const cls = isCorrect ? 'correct-opt' : (isPicked ? 'wrong-opt' : 'neutral');
+                                                const badge = isCorrect
+                                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-green-700 text-white text-xs font-bold shrink-0">✓ Correct</span>`
+                                                    : (isPicked ? `<span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-xs font-bold shrink-0">✕ Your Answer</span>` : '');
+                                                return `
+                                                    <div class="res-opt ${cls}">
+                                                        <div class="flex items-center gap-2.5">
+                                                            <span class="res-letter">${OPTION_LETTERS[oi]}</span>
+                                                            <span class="${isPicked && !isCorrect ? 'line-through' : ''}">${escapeHtml(opt)}</span>
+                                                        </div>
+                                                        ${badge}
+                                                    </div>`;
+                                            }).join('')}
+                                            ${q.explanation ? `<p class="text-xs text-gray-800 bg-white/75 border border-gray-400 rounded-md px-3 py-2 mt-2"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+                                        </div>
+                                    </div>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+            }
+
             const cur = ex.questions[ex.currentIndex];
-            const allAnswered = Object.keys(ex.answers).length === ex.questions.length;
-            return `<div class="imt-shell w-full">
-                <div class="imt-top-half">${imtTopBgSvg(true)}<div class="imt-top-content"><div class="imt-left-pane"><div class="imt-left-logo-panel">${imtLogoSvg('large')}</div></div><div class="imt-right-pane"><div class="imt-right-top"><div class="imt-serial-num">${ex.currentIndex + 1}</div><div id="exam-timer-minutes" class="imt-timer-badge">${formatMinutesOnly(ex.remaining)}</div></div><div class="imt-question-card"><h2 class="imt-question-text">${escapeHtml(cur.text)}</h2></div></div></div></div>
-                <div class="imt-options-wrap">${cur.options.map((opt, i) => `<button type="button" data-pick-opt="${i}" class="imt-option-row ${ex.answers[ex.currentIndex] === i ? 'selected' : ''}"><span class="imt-opt-letter">${OPTION_LETTERS[i]}</span><div class="imt-opt-text-box">${escapeHtml(opt)}</div><div class="imt-checkbox">${ex.answers[ex.currentIndex] === i ? imtCheckboxX() : ''}</div></button>`).join('')}${renderOptionSpacers(cur.options.length)}</div>
-                <div class="imt-bottom-bar">
-                    <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left">${imtArrowSvg('left')}<span class="imt-arrow-num">${ex.currentIndex > 0 ? ex.currentIndex : ''}</span></button>
-                    <div class="imt-strip-scroll">${ex.questions.map((_, i) => `<button type="button" data-jump-q="${i}" class="imt-nav-num ${ex.answers[i] !== undefined ? 'answered' : 'unanswered'} ${i === ex.currentIndex ? 'current' : ''}">${i + 1}</button>`).join('')}</div>
-                    <div class="imt-right-stack">${allAnswered ? `<button type="button" id="exam-fim" class="imt-arrow-btn imt-arrow-right imt-fim-arrow">${imtArrowSvg('right', 'green')}<span class="imt-arrow-num">Fim</span></button>` : `<button type="button" id="exam-next" ${ex.currentIndex >= ex.questions.length - 1 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right">${imtArrowSvg('right', 'blue')}<span class="imt-arrow-num">${ex.currentIndex < ex.questions.length - 1 ? ex.currentIndex + 2 : ''}</span></button>`}</div>
-                </div>
-            </div>`;
+            const minsLeft = formatMinutesOnly(ex.remaining);
+            const answeredCount = Object.keys(ex.answers).length;
+            const allAnswered = answeredCount === ex.questions.length;
+            const isLastQuestion = ex.currentIndex >= ex.questions.length - 1;
+            const prevNum = ex.currentIndex > 0 ? ex.currentIndex : '';
+            const nextNum = !isLastQuestion ? ex.currentIndex + 2 : '';
+
+            return `
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1 overflow-x-auto whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
+                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
+                        </div>
+                        <span>Answered: ${answeredCount}/${ex.questions.length}</span>
+                    </div>
+
+                    <div class="imt-shell w-full">
+                        <div class="imt-top-half">
+                            ${imtTopBgSvg(true)}
+                            <div class="imt-top-content">
+                                <div class="imt-left-pane">
+                                    ${cur.image
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ex.currentIndex + 1}" class="imt-left-photo" onerror="this.outerHTML='<div class=\\'imt-left-logo-panel\\'>' + imtLogoSvg('large') + '</div>'">`
+                                        : `<div class="imt-left-logo-panel">${imtLogoSvg('large')}</div>`}
+                                </div>
+                                <div class="imt-right-pane">
+                                    <div class="imt-right-top">
+                                        <div class="imt-serial-num">${ex.currentIndex + 1}</div>
+                                        <div id="exam-timer-minutes" class="imt-timer-badge" title="Remaining minutes">${minsLeft}</div>
+                                    </div>
+                                    <div class="imt-question-card">
+                                        <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="imt-options-wrap">
+                            ${(cur.options || []).map((opt, i) => {
+                                const picked = ex.answers[ex.currentIndex] === i;
+                                return `
+                                    <button type="button" data-pick-opt="${i}" class="imt-option-row ${picked ? 'selected' : ''}">
+                                        <span class="imt-opt-letter">${OPTION_LETTERS[i]}</span>
+                                        <div class="imt-opt-text-box">${escapeHtml(opt)}</div>
+                                        <div class="imt-checkbox">${picked ? imtCheckboxX() : ''}</div>
+                                    </button>`;
+                            }).join('')}
+                            ${renderOptionSpacers((cur.options || []).length)}
+                        </div>
+
+                        <div class="imt-bottom-bar">
+                            <button type="button" id="exam-prev" ${ex.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" aria-label="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
+                            <div class="imt-strip-scroll">
+                                ${ex.questions.map((_, i) => {
+                                    const isAns = ex.answers[i] !== undefined;
+                                    const cls = (isAns ? 'answered' : 'unanswered') + (i === ex.currentIndex ? ' current' : '');
+                                    return `<button type="button" data-jump-q="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
+                                }).join('')}
+                            </div>
+                            <div class="imt-right-stack">
+                                ${allAnswered
+                                    ? `<button type="button" id="exam-fim" class="imt-arrow-btn imt-arrow-right imt-fim-arrow" aria-label="Fim">${imtArrowSvg('right', 'green')}<span class="imt-arrow-num">Fim</span></button>`
+                                    : `<button type="button" id="exam-next" ${isLastQuestion ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right ${isLastQuestion ? 'last-question' : ''}" aria-label="Next">${imtArrowSvg('right', 'blue')}<span class="imt-arrow-num">${nextNum}</span></button>`}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
         }
 
         function submitActiveExam(forceByTimeout = false) {
             const ex = state.activeExam;
             if (!ex || ex.submitted || state.isSubmittingExam) return;
             if (!forceByTimeout && Object.keys(ex.answers).length < ex.questions.length) return;
+
             state.isSubmittingExam = true;
             clearInterval(state.examTimer);
 
             let score = 0;
             const missedQuestionIds = [];
-            ex.questions.forEach((q, i) => {
-                if (ex.answers[i] === q.correct) score++;
-                else missedQuestionIds.push(q.id);
-            });
+            const missedDetails = [];
 
+            ex.questions.forEach((q, i) => {
+                const picked = ex.answers[i];
+                if (picked === q.correct) {
+                    score++;
+                } else {
+                    missedQuestionIds.push(q.id);
+                    missedDetails.push({
+                        id: q.id,
+                        topic: q.topic || 'General',
+                        text: q.text,
+                        pickedLabel: picked !== undefined ? OPTION_LETTERS[picked] : '—',
+                        correctLabel: OPTION_LETTERS[q.correct]
+                    });
+                }
+            });
             ex.score = score;
             ex.submitted = true;
+            ex.remaining = Math.max(0, Number(ex.remaining) || 0);
+
+            const student = state.studentIds.find(s => s.id === ex.studentId);
+            if (student) {
+                student.shownCounts = student.shownCounts || {};
+                student.missedCounts = student.missedCounts || {};
+                ex.questions.forEach(q => {
+                    student.shownCounts[q.id] = (student.shownCounts[q.id] || 0) + 1;
+                });
+                missedQuestionIds.forEach(qid => {
+                    student.missedCounts[qid] = (student.missedCounts[qid] || 0) + 1;
+                });
+                student.attemptsOnCurrentSet = (student.attemptsOnCurrentSet || 0) + 1;
+                if (student.attemptsOnCurrentSet >= MAX_ATTEMPTS_PER_SET) {
+                    student.setNumber = (student.setNumber || 1) + 1;
+                    student.attemptsOnCurrentSet = 0;
+                    student.currentSetIds = [];
+                }
+            }
+
             const attemptId = ex.attemptId || `${ex.studentId}:${ex.setCode}:${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
             ex.attemptId = attemptId;
 
@@ -559,30 +2097,42 @@
                 score,
                 total: ex.questions.length,
                 mastered: score === ex.questions.length,
-                timeSpent: Math.max(0, EXAM_DURATION_SECONDS - (ex.remaining || 0)),
-                missedQuestionIds
+                timeSpent: Math.max(0, EXAM_DURATION_SECONDS - ex.remaining),
+                missedQuestionIds,
+                missedDetails
             };
 
             state.sessions.push(record);
             saveState();
-            enqueueSubmission(record); // Saves to offline queue immediately, then flushes to /submit
+            enqueueSubmission(record);
             state.isSubmittingExam = false;
+            showToast(`Exam submitted! Score: ${score}/${ex.questions.length}`);
             render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function bindExam() {
             updateSyncBadges();
+
             document.getElementById('start-exam-form')?.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const student = findStudentByCode(document.getElementById('exam-student-id').value);
-                if (!student) return showToast('Student ID not found.', 'error');
-                const built = buildSetForStudent(student);
+                const code = (document.getElementById('exam-student-id').value || '').trim().toUpperCase();
+                const student = findStudentByCode(code);
+                if (!student) {
+                    return showToast('Student ID not found or replaced. Ask Admin for a valid code.', 'error');
+                }
+                if (!state.questions.length) {
+                    return showToast('Question bank is empty.', 'error');
+                }
+
+                const built = buildSetForStudent(student, false);
                 state.activeExam = {
                     attemptId: `${student.id}:${built.setCode}:${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                     studentId: student.id,
                     studentName: student.name,
                     setNumber: student.setNumber || 1,
                     setCode: built.setCode,
+                    setStats: built.stats,
                     questions: built.questions,
                     attemptNumber: (student.attemptsOnCurrentSet || 0) + 1,
                     answers: {},
@@ -591,6 +2141,7 @@
                     submitted: false,
                     score: 0
                 };
+
                 clearInterval(state.examTimer);
                 state.examTimer = setInterval(() => {
                     if (!state.activeExam || state.activeExam.submitted) return clearInterval(state.examTimer);
@@ -601,27 +2152,77 @@
                 }, 1000);
                 render();
             });
-            document.querySelectorAll('[data-pick-opt]').forEach(btn => btn.addEventListener('click', () => { state.activeExam.answers[state.activeExam.currentIndex] = Number(btn.dataset.pickOpt); render(); }));
-            document.querySelectorAll('[data-jump-q]').forEach(btn => btn.addEventListener('click', () => { state.activeExam.currentIndex = Number(btn.dataset.jumpQ); render(); }));
-            document.getElementById('exam-prev')?.addEventListener('click', () => { if (state.activeExam.currentIndex > 0) { state.activeExam.currentIndex--; render(); } });
-            document.getElementById('exam-next')?.addEventListener('click', () => { if (state.activeExam.currentIndex < state.activeExam.questions.length - 1) { state.activeExam.currentIndex++; render(); } });
-            document.getElementById('exam-fim')?.addEventListener('click', () => openConfirmModal('Fim', 'Submeter o exame?', () => submitActiveExam(false)));
+
+            document.querySelectorAll('[data-pick-opt]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!state.activeExam || state.activeExam.submitted) return;
+                    state.activeExam.answers[state.activeExam.currentIndex] = Number(btn.dataset.pickOpt);
+                    render();
+                });
+            });
+            document.querySelectorAll('[data-jump-q]').forEach(btn => {
+                btn.addEventListener('click', () => { state.activeExam.currentIndex = Number(btn.dataset.jumpQ); render(); });
+            });
+            document.getElementById('exam-prev')?.addEventListener('click', () => {
+                if (state.activeExam.currentIndex > 0) { state.activeExam.currentIndex--; render(); }
+            });
+            document.getElementById('exam-next')?.addEventListener('click', () => {
+                if (state.activeExam.currentIndex < state.activeExam.questions.length - 1) { state.activeExam.currentIndex++; render(); }
+            });
+            document.getElementById('exam-fim')?.addEventListener('click', () => {
+                openConfirmModal(
+                    'Fim',
+                    'Submeter o exame?',
+                    () => submitActiveExam(false),
+                    {
+                        confirmText: 'Sim',
+                        cancelText: 'Não',
+                        confirmClass: 'bg-green-600 hover:bg-green-500 text-white',
+                        cancelClass: 'bg-red-600 hover:bg-red-500 text-white'
+                    }
+                );
+            });
             document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; render(); });
         }
 
         function render() {
             renderNav();
             const app = document.getElementById('app');
-            if (state.view === 'class') { app.innerHTML = renderClass(); bindClass(); }
-            else if (state.view === 'exam') { app.innerHTML = renderExam(); bindExam(); }
-            else { app.innerHTML = renderDashboard(); bindDashboard(); }
+            switch (state.view) {
+                case 'dashboard': app.innerHTML = renderDashboard(); bindDashboard(); break;
+                case 'questions': app.innerHTML = renderQuestions(); bindQuestions(); break;
+                case 'add-question': app.innerHTML = renderAddQuestion(); bindAddQuestion(); break;
+                case 'student-ids': app.innerHTML = renderStudentIds(); bindStudentIds(); break;
+                case 'students': app.innerHTML = renderStudents(); break;
+                case 'distribution': app.innerHTML = renderDistribution(); break;
+                case 'class': app.innerHTML = renderClass(); bindClass(); break;
+                case 'class-test': app.innerHTML = renderClassTest(); bindClassTest(); break;
+                case 'exam': app.innerHTML = renderExam(); bindExam(); break;
+                default: app.innerHTML = renderDashboard(); bindDashboard();
+            }
         }
 
         window.addEventListener('online', () => { flushSyncQueue(false); });
         window.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            render();
-            flushSyncQueue(false);
+            try {
+                loadState();
+                render();
+                flushSyncQueue(false);
+            } catch (err) {
+                console.error('TVDE render error:', err);
+                const app = document.getElementById('app');
+                if (app) {
+                    app.innerHTML = `<div class="max-w-xl mx-auto mt-10 bg-red-950/70 border border-red-500 rounded-xl p-5 text-sm text-red-100 space-y-2">
+                        <p class="font-bold">Render error</p>
+                        <p class="font-mono text-xs break-all">${escapeHtml(err && err.message ? err.message : String(err))}</p>
+                        <button id="reset-local-state" class="mt-2 px-3 py-1.5 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Reset Saved Data &amp; Reload</button>
+                    </div>`;
+                    document.getElementById('reset-local-state')?.addEventListener('click', () => {
+                        localStorage.removeItem(STORAGE_KEY);
+                        location.reload();
+                    });
+                }
+            }
         });
     </script>
 </body>
