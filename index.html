@@ -146,9 +146,10 @@
             margin-top: 10px;
             min-height: 205px;
         }
+        /* UPDATED: Question font 1 size bigger and bold */
         .imt-question-text {
-            font-size: 1.45rem;
-            font-weight: 600;
+            font-size: 1.65rem;
+            font-weight: 700;
             color: #111827;
             line-height: 1.32;
         }
@@ -202,6 +203,7 @@
         .imt-option-row.selected .imt-opt-letter {
             color: #1220b8;
         }
+        /* UPDATED: Options font 1 size bigger and bold */
         .imt-opt-text-box {
             flex: 1;
             background: #f6f6e6;
@@ -209,8 +211,8 @@
             border-radius: 4px;
             padding: 10px 14px;
             margin: 0 12px 0 4px;
-            font-size: 1.15rem;
-            font-weight: 400;
+            font-size: 1.3rem;
+            font-weight: 700;
             color: #111827;
             line-height: 1.3;
         }
@@ -283,23 +285,25 @@
             letter-spacing: 0.02em;
         }
 
+        /* UPDATED: Stretched cleanly between the left and right arrows */
         .imt-strip-scroll {
             display: flex;
             flex-wrap: nowrap;
             align-items: flex-start;
-            justify-content: center;
-            gap: 2px;
+            justify-content: space-between;
+            gap: 0;
             overflow: hidden;
             flex: 1;
             min-width: 0;
-            padding: 2px 6px 34px 6px;
+            padding: 2px 10px 34px 10px;
         }
 
         .imt-nav-num {
-            min-width: 21px;
+            flex: 1 1 0;
+            min-width: 0;
             height: 24px;
-            font-size: 0.82rem;
-            font-weight: 400;
+            font-size: 0.9rem;
+            font-weight: 500;
             border-radius: 3px;
             display: inline-flex;
             align-items: center;
@@ -308,11 +312,11 @@
             position: relative;
             background: transparent;
             border: none;
-            flex-shrink: 0;
+            padding: 0;
         }
         .imt-nav-num.unanswered { color: #dc2626; }
         .imt-nav-num.answered { color: #111827; }
-        .imt-nav-num.current { color: #1220b8; font-weight: 600; }
+        .imt-nav-num.current { color: #1220b8; font-weight: 700; }
         .imt-nav-num.current::after {
             content: "";
             position: absolute;
@@ -380,6 +384,7 @@
             .imt-left-photo, .imt-left-logo-panel { min-height: 220px; max-height: 260px; }
             .imt-serial-num { margin-left: 0; margin-right: auto; padding-left: 0; font-size: 3rem; }
             .imt-timer-badge { width: 84px; height: 70px; font-size: 2.3rem; }
+            .imt-nav-num { font-size: 0.72rem; }
         }
     </style>
 </head>
