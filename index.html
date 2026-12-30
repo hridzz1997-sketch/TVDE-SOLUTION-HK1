@@ -28,7 +28,7 @@
         .imt-top-half {
             position: relative;
             background: #f7f4e4;
-            min-height: 365px;
+            height: 365px;
             overflow: hidden;
         }
         .imt-blue-bg {
@@ -46,23 +46,24 @@
             display: flex;
             flex-direction: row;
             align-items: stretch;
-            min-height: 365px;
+            height: 365px;
             padding: 10px 20px 16px 14px;
             gap: 20px;
+            box-sizing: border-box;
         }
         .imt-left-pane {
             width: 53%;
+            height: 100%;
             display: flex;
             align-items: stretch;
             justify-content: stretch;
-            min-height: 335px;
-            overflow: visible;
+            overflow: hidden;
+            flex-shrink: 0;
         }
         .imt-left-photo {
             width: 100%;
             height: 100%;
-            min-height: 325px;
-            max-height: 341px;
+            max-height: 339px;
             object-fit: cover;
             border: none;
             border-radius: 4px;
@@ -73,27 +74,32 @@
         .imt-left-logo-panel {
             width: 100%;
             height: 100%;
-            min-height: 325px;
+            max-height: 339px;
             background: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 4px 8px 10px 4px;
             position: relative;
+            box-sizing: border-box;
         }
         .imt-right-pane {
             width: 47%;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             padding-top: 8px;
+            overflow: hidden;
+            box-sizing: border-box;
         }
         .imt-right-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            min-height: 96px;
+            height: 96px;
             padding-right: 4px;
+            flex-shrink: 0;
         }
         .imt-serial-num {
             color: #00d8ff;
@@ -138,15 +144,16 @@
             background: rgba(247, 244, 228, 0.88);
             border: 1px solid rgba(210, 198, 126, 0.45);
             border-radius: 4px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             margin-top: 10px;
-            min-height: 205px;
+            overflow-y: auto;
+            box-sizing: border-box;
         }
-        /* UPDATED: Question font 1 size bigger and bold */
         .imt-question-text {
             font-size: 1.65rem;
             font-weight: 700;
@@ -154,15 +161,17 @@
             line-height: 1.32;
         }
 
-        /* Seamless A-D options rows locked to a 4-row vertical footprint */
+        /* Seamless A-D options rows locked to a uniform 4-row vertical frame */
         .imt-options-wrap {
             background: #f7f4e4;
             padding: 6px 16px 6px 16px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            min-height: 252px;
+            height: 280px;
+            overflow: hidden;
             gap: 0;
+            box-sizing: border-box;
         }
         .imt-option-row {
             display: flex;
@@ -171,25 +180,28 @@
             background: transparent;
             border: none;
             border-bottom: 1px solid #dcdcb8;
-            padding: 7px 6px;
+            padding: 5px 6px;
             cursor: pointer;
             transition: background 0.12s;
             width: 100%;
             text-align: left;
-            min-height: 60px;
+            height: 67px;
+            flex-shrink: 0;
+            box-sizing: border-box;
         }
         .imt-option-spacer {
-            min-height: 60px;
+            height: 67px;
+            flex-shrink: 0;
             border-bottom: 1px solid #dcdcb8;
             background: transparent;
             pointer-events: none;
+            box-sizing: border-box;
         }
         .imt-options-wrap > :last-child { border-bottom: none; }
         .imt-option-row:hover { background: rgba(18, 32, 184, 0.04); }
         .imt-option-row.selected { background: rgba(18, 32, 184, 0.06); }
-        .imt-option-row.correct-highlight { background: rgba(22, 163, 74, 0.08); }
 
-        /* Non-bold letters: black when unselected, blue when selected */
+        /* Non-bold letters: black when unselected, blue when selected, green when revealed as correct */
         .imt-opt-letter {
             font-size: 2.25rem;
             font-weight: 500;
@@ -203,22 +215,30 @@
         .imt-option-row.selected .imt-opt-letter {
             color: #1220b8;
         }
-        /* UPDATED: Options font 1 size bigger and bold */
+        .imt-option-row.correct-answer .imt-opt-letter {
+            color: #15803d;
+        }
         .imt-opt-text-box {
             flex: 1;
             background: #f6f6e6;
             border: 1px solid #dedec6;
             border-radius: 4px;
-            padding: 10px 14px;
+            padding: 8px 14px;
             margin: 0 12px 0 4px;
             font-size: 1.3rem;
             font-weight: 700;
             color: #111827;
-            line-height: 1.3;
+            line-height: 1.25;
+            max-height: 55px;
+            overflow-y: auto;
+            box-sizing: border-box;
         }
         .imt-option-row.selected .imt-opt-text-box {
             border-color: #1220b8;
             background: #eff2ff;
+        }
+        .imt-option-row.correct-answer .imt-opt-text-box {
+            color: #15803d;
         }
         .imt-checkbox {
             width: 48px;
@@ -240,8 +260,9 @@
             padding: 14px 14px 12px 14px;
             background: #f7f4e4;
             gap: 8px;
-            min-height: 98px;
+            height: 98px;
             overflow: hidden;
+            box-sizing: border-box;
         }
         .imt-arrow-btn {
             position: relative;
@@ -285,7 +306,7 @@
             letter-spacing: 0.02em;
         }
 
-        /* UPDATED: Stretched cleanly between the left and right arrows */
+        /* Stretched cleanly between the left and right arrows */
         .imt-strip-scroll {
             display: flex;
             flex-wrap: nowrap;
@@ -379,11 +400,14 @@
         .res-opt.wrong-opt .res-letter { background: #b91c1c; color: #ffffff; }
 
         @media (max-width: 860px) {
+            .imt-top-half,
+            .imt-top-content { height: auto; min-height: 365px; }
             .imt-top-content { flex-direction: column; padding: 10px 14px 18px 14px; }
-            .imt-left-pane, .imt-right-pane { width: 100%; min-height: auto; }
-            .imt-left-photo, .imt-left-logo-panel { min-height: 220px; max-height: 260px; }
+            .imt-left-pane, .imt-right-pane { width: 100%; height: auto; min-height: auto; }
+            .imt-left-photo, .imt-left-logo-panel { height: 220px; max-height: 220px; }
             .imt-serial-num { margin-left: 0; margin-right: auto; padding-left: 0; font-size: 3rem; }
             .imt-timer-badge { width: 84px; height: 70px; font-size: 2.3rem; }
+            .imt-options-wrap { height: 280px; }
             .imt-nav-num { font-size: 0.72rem; }
         }
     </style>
@@ -1946,7 +1970,7 @@
                                     </div>
                                     <div class="imt-question-card">
                                         <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
-                                        ${state.showAllAnswers && cur.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-500 rounded p-2 mt-4"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
+                                        ${state.showAllAnswers && cur.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-500 rounded p-2 mt-3"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -1956,7 +1980,7 @@
                             ${(cur.options || []).map((opt, oi) => {
                                 const isPicked = pickedOpt === oi;
                                 const isCorrect = state.showAllAnswers && oi === cur.correct;
-                                const rowCls = `${isCorrect ? 'correct-highlight' : ''} ${isPicked ? 'selected' : ''}`.trim();
+                                const rowCls = `${isPicked ? 'selected' : ''} ${isCorrect ? 'correct-answer' : ''}`.trim();
                                 const mark = isPicked ? imtCheckboxX() : (isCorrect ? '<span class="text-green-700 font-bold text-lg">✓</span>' : '');
                                 return `
                                     <button type="button" data-class-opt-q="${cur.id}" data-class-opt-i="${oi}" class="imt-option-row ${rowCls}">
