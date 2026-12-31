@@ -500,11 +500,45 @@
             }
             return data;
         }
+
+        async function autoSyncQuestionsToKV(reason = 'updated') {
+            if (!state.questions.length) return;
+            const adminKey = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+            if (!adminKey || !navigator.onLine) {
+                showToast(`Saved locally (${reason}). Click Save KV to sync cloud.`, 'info');
+                return;
+            }
+            try {
+                await saveQuestionsToKV(state.questions, adminKey);
+                showToast(`Auto-saved ${state.questions.length} questions to KV.`, 'success');
+            } catch (err) {
+                showToast(`Local saved, KV auto-sync failed: ${err.message || err}`, 'error');
+            }
+        }
         const SYNC_QUEUE_KEY = 'tvde_sync_queue_v1';
         const CLASS_KEY_STORAGE_KEY = 'tvde_class_key_v1';
         const ADMIN_KEY_SESSION_KEY = 'tvde_admin_key_v1';
         const AUTO_SYNC_INTERVAL_MS = 20000;
         const AUTO_SYNC_ENABLED_KEY = 'tvde_auto_sync_enabled_v1';
+        const SIXTY_MUST_STORAGE_KEY = 'tvde_sixty_must_ids_v1';
+        const SIXTY_MUST_MAX = 60;
+
+        function loadSixtyMustIds() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SIXTY_MUST_STORAGE_KEY) || '[]');
+                if (!Array.isArray(raw)) return [];
+                const validIds = new Set(state.questions.map(q => q.id));
+                return Array.from(new Set(raw.map(Number).filter(id => validIds.has(id)))).slice(0, SIXTY_MUST_MAX);
+            } catch {
+                return [];
+            }
+        }
+        function saveSixtyMustIds(ids) {
+            const validIds = new Set(state.questions.map(q => q.id));
+            const clean = Array.from(new Set((ids || []).map(Number).filter(id => validIds.has(id)))).slice(0, SIXTY_MUST_MAX);
+            try { localStorage.setItem(SIXTY_MUST_STORAGE_KEY, JSON.stringify(clean)); } catch {}
+            return clean;
+        }
 
         let autoSyncTimer = null;
         let isAutoSyncing = false;
@@ -942,7 +976,19 @@
             classAccessCode: initialCode,
             classAnswers: {},
             showAllAnswers: false,
-            classTest: { questions: [], answers: {}, submitted: false }
+            classTest: {
+                questions: [],
+                answers: {},
+                submitted: false,
+                studentId: '',
+                studentName: '',
+                setCode: '',
+                attemptNumber: 1,
+                mode: 'standard'
+            },
+            sixtyMustIds: [],
+            sixtyMustSearch: '',
+            sixtyMustSetIndex: 0
         };
 
         function normalizeQuestion(q, fallbackId) {
@@ -1156,8 +1202,15 @@
                 }
             }
 
-            const usedSet = new Set(student.usedQuestionIds || []);
-            const unseenPool = shuffle(state.questions.filter(q => !usedSet.has(q.id)));
+            // Collect all IDs already used in previous sets for this student so sets do NOT repeat
+            const previouslyUsedIds = new Set(student.usedQuestionIds || []);
+            Object.entries(student.setManifests).forEach(([code, entries]) => {
+                if (code !== setCode && Array.isArray(entries)) {
+                    entries.forEach(e => previouslyUsedIds.add(Number(e.id)));
+                }
+            });
+
+            const unseenPool = shuffle(state.questions.filter(q => !previouslyUsedIds.has(q.id)));
 
             const chosenEntries = [];
             const chosenIds = new Set();
@@ -1168,6 +1221,7 @@
                 chosenIds.add(q.id);
             }
 
+            // Last-set / short-pool backfill: prioritize most-missed questions from earlier sets
             if (chosenEntries.length < targetCount) {
                 const missedEntries = Object.entries(student.missedCounts || {})
                     .map(([id, count]) => ({ id: Number(id), count: Number(count) || 0 }))
@@ -1197,10 +1251,82 @@
             const finalEntries = shuffle(chosenEntries).slice(0, targetCount);
             student.setManifests[setCode] = finalEntries;
             student.currentSetIds = finalEntries.map(e => e.id);
-            student.usedQuestionIds = Array.from(new Set([...(student.usedQuestionIds || []), ...student.currentSetIds]));
+            student.usedQuestionIds = Array.from(new Set([...previouslyUsedIds, ...student.currentSetIds]));
 
             const questions = finalEntries.map(e => bankMap.get(e.id)).filter(Boolean);
             return { questions, setCode, stats: summarizeSetManifest(finalEntries) };
+        }
+
+        function buildFreshSetForExam(student) {
+            const setCode = formatSetCode(student.setNumber || 1);
+            const targetCount = Math.min(EXAM_QUESTION_COUNT, state.questions.length);
+            const bankMap = new Map(state.questions.map(q => [q.id, q]));
+
+            student.setManifests = student.setManifests || {};
+            const previouslyUsedIds = new Set(student.usedQuestionIds || []);
+            Object.values(student.setManifests).forEach(entries => {
+                if (Array.isArray(entries)) {
+                    entries.forEach(e => previouslyUsedIds.add(Number(e.id)));
+                }
+            });
+
+            const unseenPool = shuffle(state.questions.filter(q => !previouslyUsedIds.has(q.id)));
+            const chosenEntries = [];
+            const chosenIds = new Set();
+
+            for (const q of unseenPool) {
+                if (chosenEntries.length >= targetCount) break;
+                chosenEntries.push({ id: q.id, source: 'unseen' });
+                chosenIds.add(q.id);
+            }
+
+            // Last-set / short-pool backfill: prioritize most-missed questions from earlier sets
+            if (chosenEntries.length < targetCount) {
+                const missedEntries = Object.entries(student.missedCounts || {})
+                    .map(([id, count]) => ({ id: Number(id), count: Number(count) || 0 }))
+                    .filter(x => x.count > 0 && bankMap.has(x.id) && !chosenIds.has(x.id))
+                    .sort((a, b) => b.count - a.count);
+
+                for (const m of missedEntries) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: m.id, source: 'mistake-fill' });
+                    chosenIds.add(m.id);
+                }
+            }
+
+            if (chosenEntries.length < targetCount) {
+                const shownMap = student.shownCounts || {};
+                const fallbackPool = [...state.questions]
+                    .filter(q => !chosenIds.has(q.id))
+                    .sort((a, b) => (shownMap[a.id] || 0) - (shownMap[b.id] || 0));
+
+                for (const q of fallbackPool) {
+                    if (chosenEntries.length >= targetCount) break;
+                    chosenEntries.push({ id: q.id, source: 'recycled' });
+                    chosenIds.add(q.id);
+                }
+            }
+
+            const finalEntries = shuffle(chosenEntries).slice(0, targetCount);
+            student.setManifests[setCode] = finalEntries;
+            student.currentSetIds = finalEntries.map(e => e.id);
+            student.usedQuestionIds = Array.from(new Set([...previouslyUsedIds, ...student.currentSetIds]));
+
+            const questions = finalEntries.map(e => bankMap.get(e.id)).filter(Boolean);
+            return { questions, setCode, stats: summarizeSetManifest(finalEntries) };
+        }
+
+        function buildSixtyMustSet(setIndex = 0) {
+            const bankMap = new Map(state.questions.map(q => [q.id, q]));
+            const pool = (state.sixtyMustIds || [])
+                .map(id => bankMap.get(Number(id)))
+                .filter(Boolean);
+            if (!pool.length) return [];
+            const idx = ((Number(setIndex) % 2) + 2) % 2;
+            const half = Math.ceil(pool.length / 2);
+            const slice = idx === 0 ? pool.slice(0, half) : pool.slice(half);
+            const base = slice.length ? slice : pool;
+            return shuffle(base).slice(0, Math.min(EXAM_QUESTION_COUNT, base.length));
         }
 
         function setView(viewName) {
@@ -1214,6 +1340,7 @@
             { id: 'dashboard', label: 'Dashboard' },
             { id: 'questions', label: 'Questions' },
             { id: 'add-question', label: 'Add Question' },
+            { id: 'sixty-must', label: 'Sixty Must' },
             { id: 'student-ids', label: 'Student IDs' },
             { id: 'students', label: 'Students' },
             { id: 'distribution', label: 'Pool Status' },
@@ -1562,7 +1689,10 @@
                     const id = Number(btn.dataset.delQ);
                     openConfirmModal('Delete Question?', `Remove ${formatQuestionCode(id)} permanently?`, () => {
                         state.questions = state.questions.filter(q => q.id !== id);
+                        state.sixtyMustIds = (state.sixtyMustIds || []).filter(qid => qid !== id);
+                        saveSixtyMustIds(state.sixtyMustIds);
                         saveState();
+                        autoSyncQuestionsToKV('deleted');
                         showToast(`Deleted ${formatQuestionCode(id)}`, 'info');
                         render();
                     });
@@ -1711,6 +1841,7 @@
                     showToast(`Added Question ${formatQuestionCode(newQ.id)}`);
                 }
                 saveState();
+                autoSyncQuestionsToKV(state.editingQuestionId ? 'edited' : 'added');
                 setView('questions');
             });
         }
@@ -2094,21 +2225,154 @@
             });
         }
 
+        function renderSixtyMust() {
+            const selected = new Set(state.sixtyMustIds || []);
+            const filtered = state.questions.filter(q =>
+                !state.sixtyMustSearch ||
+                q.text.toLowerCase().includes(state.sixtyMustSearch.toLowerCase()) ||
+                formatQuestionCode(q.id).toLowerCase().includes(state.sixtyMustSearch.toLowerCase())
+            );
+            const activeSetIdx = ((state.sixtyMustSetIndex % 2) + 2) % 2;
+
+            return `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h1 class="text-xl font-bold text-white">Sixty Must (${selected.size}/${SIXTY_MUST_MAX})</h1>
+                            <p class="text-xs text-gray-400">Pick up to 60 high-probability questions. Split into 2 shuffled sets (Set A &amp; Set B) with no fixed pattern.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="sixty-search" type="text" value="${escapeHtml(state.sixtyMustSearch)}" placeholder="Search code or text..." class="px-3 py-2 rounded-lg bg-[#252f3e] border border-gray-700 text-white text-xs w-48">
+                            <button id="sixty-auto-top" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Auto-Pick First 60</button>
+                            <button id="sixty-clear" class="px-3 py-2 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-semibold">Clear</button>
+                            <button id="sixty-launch-test" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Practice Set ${activeSetIdx === 0 ? '1' : '2'} ↗</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Set 1 (Shuffled Half)</p>
+                            <p class="text-2xl font-extrabold text-cyan-400 mt-1">${Math.ceil(selected.size / 2)} Qs</p>
+                        </div>
+                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4">
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Set 2 (Shuffled Half)</p>
+                            <p class="text-2xl font-extrabold text-emerald-400 mt-1">${Math.floor(selected.size / 2)} Qs</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow overflow-hidden text-gray-900">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-100 text-gray-600 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3 w-20">Include</th>
+                                        <th class="px-4 py-3 w-20">Code</th>
+                                        <th class="px-4 py-3">Question</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filtered.map(q => {
+                                        const checked = selected.has(q.id);
+                                        return `
+                                            <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
+                                                <td class="px-4 py-3">
+                                                    <input type="checkbox" data-sixty-q="${q.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                                                </td>
+                                                <td class="px-4 py-3 font-mono text-xs font-bold text-gray-700">${formatQuestionCode(q.id)}</td>
+                                                <td class="px-4 py-3 text-gray-900">${escapeHtml(q.text)}</td>
+                                            </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function bindSixtyMust() {
+            document.getElementById('sixty-search')?.addEventListener('input', (e) => {
+                state.sixtyMustSearch = e.target.value;
+                render();
+            });
+            document.querySelectorAll('[data-sixty-q]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const qid = Number(cb.dataset.sixtyQ);
+                    const next = new Set(state.sixtyMustIds || []);
+                    if (cb.checked) {
+                        if (next.size >= SIXTY_MUST_MAX) {
+                            cb.checked = false;
+                            return showToast(`Maximum ${SIXTY_MUST_MAX} questions allowed in Sixty Must.`, 'info');
+                        }
+                        next.add(qid);
+                    } else {
+                        next.delete(qid);
+                    }
+                    state.sixtyMustIds = saveSixtyMustIds(Array.from(next));
+                    render();
+                });
+            });
+            document.getElementById('sixty-auto-top')?.addEventListener('click', () => {
+                state.sixtyMustIds = saveSixtyMustIds(state.questions.slice(0, SIXTY_MUST_MAX).map(q => q.id));
+                showToast(`Selected ${state.sixtyMustIds.length} questions for Sixty Must.`);
+                render();
+            });
+            document.getElementById('sixty-clear')?.addEventListener('click', () => {
+                state.sixtyMustIds = saveSixtyMustIds([]);
+                showToast('Cleared Sixty Must list.', 'info');
+                render();
+            });
+            document.getElementById('sixty-launch-test')?.addEventListener('click', () => {
+                const qs = buildSixtyMustSet(state.sixtyMustSetIndex);
+                if (!qs.length) return showToast('Select at least 1 question in Sixty Must first.', 'error');
+                state.classTest = {
+                    questions: qs,
+                    answers: {},
+                    submitted: false,
+                    studentId: 'SIXTY-MUST',
+                    studentName: 'Sixty Must Pack',
+                    setCode: `60M-${(state.sixtyMustSetIndex % 2) + 1}`,
+                    attemptNumber: 1,
+                    mode: 'sixty-must'
+                };
+                state.sixtyMustSetIndex = (state.sixtyMustSetIndex + 1) % 2;
+                setView('class-test');
+            });
+        }
+
         function renderClassTest() {
-            if (!state.classTest.questions.length) {
+            const ct = state.classTest;
+            if (!ct.questions.length) {
+                const sixtyCount = (state.sixtyMustIds || []).length;
                 return `
-                    <div class="max-w-xl mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-8 text-center space-y-4">
-                        <h1 class="text-2xl font-bold text-white">Class Practice Test</h1>
-                        <p class="text-sm text-gray-300">Generate a quick 10-question practice quiz for classroom review.</p>
-                        <button id="start-class-test" class="px-6 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white font-semibold text-sm">Start 10-Question Practice</button>
+                    <div class="max-w-xl mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-8 space-y-5">
+                        <div class="text-center space-y-1">
+                            <h1 class="text-2xl font-bold text-white">Class Test (Exam Set Engine)</h1>
+                            <p class="text-sm text-gray-300">Uses the Exam Start set algorithm: non-repeating sets + mistake backfill on short last set.</p>
+                        </div>
+                        <form id="ct-start-form" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
+                                <input id="ct-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm transition">Start Next Non-Repeating Set</button>
+                        </form>
+                        <div class="pt-3 border-t border-gray-700 flex items-center justify-between gap-3">
+                            <span class="text-xs text-gray-300">Sixty Must Pack: <strong class="text-cyan-400">${sixtyCount}/${SIXTY_MUST_MAX}</strong> (2 shuffled sets)</span>
+                            <button type="button" id="ct-start-sixty" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Start Sixty Must</button>
+                        </div>
                     </div>`;
             }
-            const ct = state.classTest;
             return `
                 <div class="space-y-4 max-w-3xl mx-auto">
-                    <div class="flex justify-between items-center">
-                        <h1 class="text-xl font-bold text-white">Class Practice Test</h1>
-                        <button id="reset-class-test" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-xs text-white">New Set</button>
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h1 class="text-xl font-bold text-white">Class Test • Set ${escapeHtml(ct.setCode || '01')}</h1>
+                            <p class="text-xs text-gray-400">${escapeHtml(ct.studentName || 'Student')} (${escapeHtml(ct.studentId || '')}) • ${ct.questions.length} Qs</p>
+                        </div>
+                        <div class="flex gap-2">
+                            ${ct.mode === 'sixty-must' ? `<button id="next-sixty-set" class="px-3 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-xs text-white font-semibold">Next Shuffled Set</button>` : `<button id="reset-class-test" class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs text-white font-semibold">Next Set (No Repeat)</button>`}
+                            <button id="exit-class-test" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-xs text-white">Change</button>
+                        </div>
                     </div>
                     ${ct.questions.map((q, idx) => `
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-3">
@@ -2132,12 +2396,107 @@
         }
 
         function bindClassTest() {
-            document.getElementById('start-class-test')?.addEventListener('click', () => { state.classTest = { questions: shuffle(state.questions).slice(0, 10), answers: {}, submitted: false }; render(); });
-            document.getElementById('reset-class-test')?.addEventListener('click', () => { state.classTest = { questions: shuffle(state.questions).slice(0, 10), answers: {}, submitted: false }; render(); });
+            document.getElementById('ct-start-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = (document.getElementById('ct-student-id')?.value || '').trim().toUpperCase();
+                const student = findStudentByCode(code);
+                if (!student) return showToast('Invalid or inactive Student ID.', 'error');
+                if (!state.questions.length) return showToast('Question bank is empty.', 'error');
+                const built = buildSetForStudent(student, false);
+                const attemptNum = Math.min(MAX_ATTEMPTS_PER_SET, (student.attemptsOnCurrentSet || 0) + 1);
+                saveState();
+                state.classTest = {
+                    questions: built.questions,
+                    answers: {},
+                    submitted: false,
+                    studentId: student.id,
+                    studentName: student.name,
+                    setCode: built.setCode,
+                    attemptNumber: attemptNum,
+                    mode: 'standard'
+                };
+                render();
+            });
+            document.getElementById('ct-start-sixty')?.addEventListener('click', () => {
+                const qs = buildSixtyMustSet(state.sixtyMustSetIndex);
+                if (!qs.length) return showToast('Add questions in Sixty Must tab first.', 'error');
+                state.classTest = {
+                    questions: qs,
+                    answers: {},
+                    submitted: false,
+                    studentId: 'SIXTY-MUST',
+                    studentName: 'Sixty Must Pack',
+                    setCode: `60M-${(state.sixtyMustSetIndex % 2) + 1}`,
+                    attemptNumber: 1,
+                    mode: 'sixty-must'
+                };
+                state.sixtyMustSetIndex = (state.sixtyMustSetIndex + 1) % 2;
+                render();
+            });
+            document.getElementById('next-sixty-set')?.addEventListener('click', () => {
+                const qs = buildSixtyMustSet(state.sixtyMustSetIndex);
+                if (!qs.length) return;
+                state.classTest = {
+                    questions: qs,
+                    answers: {},
+                    submitted: false,
+                    studentId: 'SIXTY-MUST',
+                    studentName: 'Sixty Must Pack',
+                    setCode: `60M-${(state.sixtyMustSetIndex % 2) + 1}`,
+                    attemptNumber: 1,
+                    mode: 'sixty-must'
+                };
+                state.sixtyMustSetIndex = (state.sixtyMustSetIndex + 1) % 2;
+                render();
+            });
+            document.getElementById('reset-class-test')?.addEventListener('click', () => {
+                const student = findStudentByCode(state.classTest.studentId);
+                if (!student) { state.classTest.questions = []; return render(); }
+                const nextAttempt = (student.attemptsOnCurrentSet || 0) + 1;
+                if (nextAttempt >= MAX_ATTEMPTS_PER_SET) {
+                    student.setNumber = (student.setNumber || 1) + 1;
+                    student.attemptsOnCurrentSet = 0;
+                    student.currentSetIds = [];
+                } else {
+                    student.attemptsOnCurrentSet = nextAttempt;
+                }
+                const built = buildSetForStudent(student, false);
+                saveState();
+                state.classTest = {
+                    questions: built.questions,
+                    answers: {},
+                    submitted: false,
+                    studentId: student.id,
+                    studentName: student.name,
+                    setCode: built.setCode,
+                    attemptNumber: (student.attemptsOnCurrentSet || 0) + 1,
+                    mode: 'standard'
+                };
+                render();
+            });
+            document.getElementById('exit-class-test')?.addEventListener('click', () => {
+                state.classTest.questions = [];
+                render();
+            });
             document.querySelectorAll('[data-ct-q]').forEach(btn => {
                 btn.addEventListener('click', () => { state.classTest.answers[Number(btn.dataset.ctQ)] = Number(btn.dataset.ctO); render(); });
             });
-            document.getElementById('submit-class-test')?.addEventListener('click', () => { state.classTest.submitted = true; render(); });
+            document.getElementById('submit-class-test')?.addEventListener('click', () => {
+                state.classTest.submitted = true;
+                if (state.classTest.mode === 'standard' && state.classTest.studentId) {
+                    const student = findStudentByCode(state.classTest.studentId);
+                    if (student) {
+                        student.attemptsOnCurrentSet = (student.attemptsOnCurrentSet || 0) + 1;
+                        if (student.attemptsOnCurrentSet >= MAX_ATTEMPTS_PER_SET) {
+                            student.setNumber = (student.setNumber || 1) + 1;
+                            student.attemptsOnCurrentSet = 0;
+                            student.currentSetIds = [];
+                        }
+                        saveState();
+                    }
+                }
+                render();
+            });
         }
 
         function renderExam() {
@@ -2340,11 +2699,18 @@
                 missedQuestionIds.forEach(qid => {
                     student.missedCounts[qid] = (student.missedCounts[qid] || 0) + 1;
                 });
-                student.attemptsOnCurrentSet = (student.attemptsOnCurrentSet || 0) + 1;
-                if (student.attemptsOnCurrentSet >= MAX_ATTEMPTS_PER_SET) {
+                if (ex.mode === 'exam') {
+                    // Exam Start: single-use set -> immediately auto-rotate to next fresh set
                     student.setNumber = (student.setNumber || 1) + 1;
                     student.attemptsOnCurrentSet = 0;
                     student.currentSetIds = [];
+                } else {
+                    student.attemptsOnCurrentSet = (student.attemptsOnCurrentSet || 0) + 1;
+                    if (student.attemptsOnCurrentSet >= MAX_ATTEMPTS_PER_SET) {
+                        student.setNumber = (student.setNumber || 1) + 1;
+                        student.attemptsOnCurrentSet = 0;
+                        student.currentSetIds = [];
+                    }
                 }
             }
 
@@ -2390,8 +2756,9 @@
                     return showToast('Question bank is empty.', 'error');
                 }
 
-                const built = buildSetForStudent(student, false);
+                const built = buildFreshSetForExam(student);
                 state.activeExam = {
+                    mode: 'exam',
                     attemptId: `${student.id}:${built.setCode}:${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                     studentId: student.id,
                     studentName: student.name,
@@ -2399,7 +2766,7 @@
                     setCode: built.setCode,
                     setStats: built.stats,
                     questions: built.questions,
-                    attemptNumber: (student.attemptsOnCurrentSet || 0) + 1,
+                    attemptNumber: 1,
                     answers: {},
                     currentIndex: 0,
                     remaining: EXAM_DURATION_SECONDS,
@@ -2457,6 +2824,7 @@
                 case 'dashboard': app.innerHTML = renderDashboard(); bindDashboard(); break;
                 case 'questions': app.innerHTML = renderQuestions(); bindQuestions(); break;
                 case 'add-question': app.innerHTML = renderAddQuestion(); bindAddQuestion(); break;
+                case 'sixty-must': app.innerHTML = renderSixtyMust(); bindSixtyMust(); break;
                 case 'student-ids': app.innerHTML = renderStudentIds(); bindStudentIds(); break;
                 case 'students': app.innerHTML = renderStudents(); break;
                 case 'distribution': app.innerHTML = renderDistribution(); break;
@@ -2485,6 +2853,7 @@
         window.addEventListener('DOMContentLoaded', async () => {
             try {
                 loadState();
+                state.sixtyMustIds = loadSixtyMustIds();
                 const unlocked = await enforceAccessGate();
                 if (unlocked) {
                     render();
