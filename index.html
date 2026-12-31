@@ -849,11 +849,8 @@
                 return `
                     <svg viewBox="0 0 240 132" width="210" height="116" class="max-w-full h-auto" aria-label="IMT Logo">
                         <defs>
-                            <filter id="imtCardShadowSm" x="-16%" y="-16%" width="132%" height="136%">
-                                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.26"/>
-                            </filter>
                         </defs>
-                        <g filter="url(#imtCardShadowSm)">
+                        <g>
                             <rect x="10" y="8" width="220" height="114" rx="12" fill="#1422c4"/>
                             <path d="M28,32 C28,22 37,16 48,16 L66,16 C77,16 85,23 85,32 C85,41 77,48 66,48 L48,48 C37,48 28,42 28,32 Z" fill="#e6192b"/>
                             <path d="M22,62 C22,50 33,42 45,42 C56,42 66,49 74,56 C82,63 91,64 98,57" fill="none" stroke="#00c462" stroke-width="18" stroke-linecap="round"/>
@@ -867,11 +864,8 @@
             return `
                 <svg viewBox="0 0 540 300" width="540" height="300" class="w-full h-full max-w-none" aria-label="IMT Logo">
                     <defs>
-                        <filter id="imtCardShadow" x="-14%" y="-14%" width="128%" height="132%">
-                            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.28"/>
-                        </filter>
                     </defs>
-                    <g filter="url(#imtCardShadow)">
+                    <g>
                         <path d="M12,10 L528,10 L528,226 C405,278 135,278 12,226 Z" fill="#1422c4"/>
                         <path d="M56,64 C56,42 76,28 102,28 L142,28 C168,28 186,44 186,64 C186,85 168,101 142,101 L102,101 C76,101 56,87 56,64 Z" fill="#e6192b"/>
                         <path d="M40,132 C40,106 64,90 92,90 C117,90 139,106 158,121 C177,136 196,139 212,124" fill="none" stroke="#00c462" stroke-width="38" stroke-linecap="round"/>
@@ -2345,21 +2339,27 @@
             if (!ct.questions.length) {
                 const sixtyCount = (state.sixtyMustIds || []).length;
                 return `
-                    <div class="max-w-xl mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-8 space-y-5">
-                        <div class="text-center space-y-1">
-                            <h1 class="text-2xl font-bold text-white">Class Test (Exam Set Engine)</h1>
-                            <p class="text-sm text-gray-300">Uses the Exam Start set algorithm: non-repeating sets + mistake backfill on short last set.</p>
+                    <div class="max-w-md mx-auto bg-[#f7f4e4] text-gray-900 border-2 border-gray-400 rounded-xl overflow-hidden shadow-2xl">
+                        <div class="bg-[#1220b8] px-5 py-3 flex items-center justify-between text-white text-xs">
+                            <span class="font-bold tracking-wide uppercase">IMT • Class Test</span>
+                            <span class="text-cyan-200">30 Qs</span>
                         </div>
-                        <form id="ct-start-form" class="space-y-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
-                                <input id="ct-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                        <div class="p-6 space-y-4">
+                            <div class="text-center space-y-1">
+                                <h1 class="text-xl font-extrabold text-gray-900">Class Test</h1>
+                                <p class="text-xs text-gray-600">Non-repeating sets + mistake backfill</p>
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm transition">Start Next Non-Repeating Set</button>
-                        </form>
-                        <div class="pt-3 border-t border-gray-700 flex items-center justify-between gap-3">
-                            <span class="text-xs text-gray-300">Sixty Must Pack: <strong class="text-cyan-400">${sixtyCount}/${SIXTY_MUST_MAX}</strong> (2 shuffled sets)</span>
-                            <button type="button" id="ct-start-sixty" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Start Sixty Must</button>
+                            <form id="ct-start-form" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Student ID Code</label>
+                                    <input id="ct-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-gray-300 text-gray-900 text-sm font-mono uppercase focus:outline-none focus:border-[#1220b8]">
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-lg bg-[#1220b8] hover:bg-[#0e1994] text-white font-bold text-sm shadow transition">Start Set</button>
+                            </form>
+                            <div class="pt-3 border-t border-gray-300 flex items-center justify-between gap-3">
+                                <span class="text-xs text-gray-700 font-semibold">Sixty Must: ${sixtyCount}/${SIXTY_MUST_MAX}</span>
+                                <button type="button" id="ct-start-sixty" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">Start Pack</button>
+                            </div>
                         </div>
                     </div>`;
             }
@@ -2375,18 +2375,18 @@
 
             return `
                 <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="font-bold text-white truncate">Class Test • Set ${escapeHtml(ct.setCode || '01')}</span>
-                            <span class="text-gray-400 truncate">${escapeHtml(ct.studentName || 'Student')} (${escapeHtml(ct.studentId || '')}) • Try ${ct.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET}</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1 overflow-x-auto whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-white">${escapeHtml(ct.studentName || 'Student')}</span>
+                            <span>(${escapeHtml(ct.studentId || '')}) • Set ${escapeHtml(ct.setCode || '01')} • ${ct.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET}</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <span class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-gray-200 font-semibold">Answered: ${answeredCount}/${ct.questions.length}</span>
-                            ${ct.submitted ? `<span class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Score: ${score}/${ct.questions.length}</span>` : ''}
+                        <div class="flex items-center gap-2">
+                            <span>Answered: ${answeredCount}/${ct.questions.length}</span>
+                            ${ct.submitted ? `<span class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold">Score: ${score}/${ct.questions.length}</span>` : ''}
                             ${ct.mode === 'sixty-must'
-                                ? `<button id="next-sixty-set" class="px-3 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold">Next Shuffled Set</button>`
-                                : `<button id="reset-class-test" class="px-3 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold">Next Try / Set</button>`}
-                            <button id="exit-class-test" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-white font-semibold">Change</button>
+                                ? `<button id="next-sixty-set" class="px-2.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold">Next Set</button>`
+                                : `<button id="reset-class-test" class="px-2.5 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold">Next Try / Set</button>`}
+                            <button id="exit-class-test" class="px-2.5 py-0.5 rounded bg-gray-700 hover:bg-gray-600 text-white font-semibold">Change</button>
                         </div>
                     </div>
 
@@ -2402,7 +2402,7 @@
                                 <div class="imt-right-pane">
                                     <div class="imt-right-top">
                                         <div class="imt-serial-num">${ct.currentIndex + 1}</div>
-                                        <div class="imt-class-badge">Class Test</div>
+                                        <div class="imt-class-badge" style="display:none;">Class Test</div>
                                     </div>
                                     <div class="imt-question-card">
                                         <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
@@ -2566,22 +2566,24 @@
         function renderExam() {
             if (!state.activeExam) {
                 return `
-                    <div class="max-w-lg mx-auto bg-[#252f3e] border border-gray-700 rounded-xl p-6 sm:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <a href="${getAdminUrl()}" class="text-xs text-blue-400 hover:text-blue-300 font-semibold">← Back to Admin</a>
-                            <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                    <div class="max-w-md mx-auto bg-[#f7f4e4] text-gray-900 border-2 border-gray-400 rounded-xl overflow-hidden shadow-2xl">
+                        <div class="bg-[#1220b8] px-5 py-3 flex items-center justify-between text-white text-xs">
+                            <a href="${getAdminUrl()}" class="text-cyan-200 hover:text-white font-semibold">← Admin</a>
+                            <span class="font-bold tracking-wide uppercase">IMT • TVDE</span>
                         </div>
-                        <div class="text-center space-y-1">
-                            <h1 class="text-2xl font-extrabold text-white">TVDE Official Exam</h1>
-                            <p class="text-sm text-gray-300">30 Questions • <strong class="text-amber-400">60 Minutes</strong> • Auto-rotates after ${MAX_ATTEMPTS_PER_SET} tries</p>
-                        </div>
-                        <form id="start-exam-form" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-300 uppercase mb-1">Student ID Code</label>
-                                <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(initialCode || state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-[#1b222c] border border-gray-600 text-white text-sm font-mono uppercase">
+                        <div class="p-6 space-y-4">
+                            <div class="text-center space-y-1">
+                                <h1 class="text-xl font-extrabold text-gray-900">TVDE Official Exam</h1>
+                                <p class="text-xs text-gray-600">30 Questions • 60 Minutes</p>
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition">Verify ID &amp; Begin Exam</button>
-                        </form>
+                            <form id="start-exam-form" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Student ID Code</label>
+                                    <input id="exam-student-id" type="text" required placeholder="e.g. TVDE-1001" value="${escapeHtml(initialCode || state.studentIds.find(s => s.active !== false)?.id || '')}" class="w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-gray-300 text-gray-900 text-sm font-mono uppercase focus:outline-none focus:border-[#1220b8]">
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-lg bg-[#1220b8] hover:bg-[#0e1994] text-white font-bold text-sm shadow transition">Start Exam</button>
+                            </form>
+                        </div>
                     </div>`;
             }
 
@@ -2597,7 +2599,7 @@
                             <div>
                                 <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${ex.score === ex.questions.length ? '30/30 MASTERED' : (pass ? 'EXAM PASSED' : 'EXAM FAILED')}</span>
                                 <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
-                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} (Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}) • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
+                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Auto-Rotated • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
@@ -2664,7 +2666,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300 px-1 overflow-x-auto whitespace-nowrap">
                         <div class="flex items-center gap-3">
                             <a href="${getAdminUrl()}" class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold">← Admin</a>
-                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Attempt ${ex.attemptNumber}/${MAX_ATTEMPTS_PER_SET}</span>
+                            <span><strong>${escapeHtml(ex.studentName)}</strong> (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Fresh Set</span>
                         </div>
                         <span>Answered: ${answeredCount}/${ex.questions.length}</span>
                     </div>
