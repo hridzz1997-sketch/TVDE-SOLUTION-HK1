@@ -977,6 +977,7 @@
             classAnswers: {},
             showAllAnswers: false,
             classTest: {
+                currentIndex: 0,
                 questions: [],
                 answers: {},
                 submitted: false,
@@ -2362,36 +2363,87 @@
                         </div>
                     </div>`;
             }
+            ct.currentIndex = Math.max(0, Math.min(ct.questions.length - 1, Number(ct.currentIndex) || 0));
+            const cur = ct.questions[ct.currentIndex];
+            const pickedOpt = ct.answers[cur.id];
+            const answeredCount = Object.keys(ct.answers).length;
+            const allAnswered = answeredCount === ct.questions.length;
+            const isLast = ct.currentIndex >= ct.questions.length - 1;
+            const prevNum = ct.currentIndex > 0 ? ct.currentIndex : '';
+            const nextNum = !isLast ? ct.currentIndex + 2 : '';
+            const score = ct.questions.filter(q => ct.answers[q.id] === q.correct).length;
+
             return `
-                <div class="space-y-4 max-w-3xl mx-auto">
-                    <div class="flex flex-wrap justify-between items-center gap-2">
-                        <div>
-                            <h1 class="text-xl font-bold text-white">Class Test • Set ${escapeHtml(ct.setCode || '01')}</h1>
-                            <p class="text-xs text-gray-400">${escapeHtml(ct.studentName || 'Student')} (${escapeHtml(ct.studentId || '')}) • ${ct.questions.length} Qs</p>
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-300">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="font-bold text-white truncate">Class Test • Set ${escapeHtml(ct.setCode || '01')}</span>
+                            <span class="text-gray-400 truncate">${escapeHtml(ct.studentName || 'Student')} (${escapeHtml(ct.studentId || '')}) • Try ${ct.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET}</span>
                         </div>
-                        <div class="flex gap-2">
-                            ${ct.mode === 'sixty-must' ? `<button id="next-sixty-set" class="px-3 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-xs text-white font-semibold">Next Shuffled Set</button>` : `<button id="reset-class-test" class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs text-white font-semibold">Next Set (No Repeat)</button>`}
-                            <button id="exit-class-test" class="px-3 py-1.5 rounded bg-gray-700 hover:bg-gray-600 text-xs text-white">Change</button>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <span class="px-2.5 py-1 rounded bg-[#252f3e] border border-gray-700 text-gray-200 font-semibold">Answered: ${answeredCount}/${ct.questions.length}</span>
+                            ${ct.submitted ? `<span class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Score: ${score}/${ct.questions.length}</span>` : ''}
+                            ${ct.mode === 'sixty-must'
+                                ? `<button id="next-sixty-set" class="px-3 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold">Next Shuffled Set</button>`
+                                : `<button id="reset-class-test" class="px-3 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold">Next Try / Set</button>`}
+                            <button id="exit-class-test" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-white font-semibold">Change</button>
                         </div>
                     </div>
-                    ${ct.questions.map((q, idx) => `
-                        <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-4 space-y-3">
-                            <p class="text-sm font-semibold text-white">${idx + 1}. ${escapeHtml(q.text)}</p>
-                            <div class="space-y-1.5">
-                                ${q.options.map((opt, oi) => {
-                                    const picked = ct.answers[q.id] === oi;
-                                    let cls = 'bg-[#1b222c] border-gray-700 text-gray-200 hover:border-gray-500';
-                                    if (ct.submitted) {
-                                        if (oi === q.correct) cls = 'bg-green-900/50 border-green-500 text-green-200 font-semibold';
-                                        else if (picked) cls = 'bg-red-900/50 border-red-500 text-red-200';
-                                    } else if (picked) {
-                                        cls = 'bg-blue-900/50 border-blue-400 text-white font-semibold';
-                                    }
-                                    return `<button data-ct-q="${q.id}" data-ct-o="${oi}" ${ct.submitted ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">${OPTION_LETTERS[oi]}. ${escapeHtml(opt)}</button>`;
+
+                    <div class="imt-shell w-full">
+                        <div class="imt-top-half">
+                            ${imtTopBgSvg(false)}
+                            <div class="imt-top-content">
+                                <div class="imt-left-pane">
+                                    ${cur.image
+                                        ? `<img src="${escapeHtml(cur.image)}" alt="Question ${ct.currentIndex + 1}" class="imt-left-photo" onerror="this.outerHTML='<div class=\'imt-left-logo-panel\'>' + imtLogoSvg('large') + '</div>'">`
+                                        : `<div class="imt-left-logo-panel">${imtLogoSvg('large')}</div>`}
+                                </div>
+                                <div class="imt-right-pane">
+                                    <div class="imt-right-top">
+                                        <div class="imt-serial-num">${ct.currentIndex + 1}</div>
+                                        <div class="imt-class-badge">Class Test</div>
+                                    </div>
+                                    <div class="imt-question-card">
+                                        <h2 class="imt-question-text">${escapeHtml(cur.text)}</h2>
+                                        ${ct.submitted && cur.explanation ? `<p class="text-xs text-green-950 bg-green-100 border border-green-500 rounded p-2 mt-3"><strong>Explanation:</strong> ${escapeHtml(cur.explanation)}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="imt-options-wrap">
+                            ${(cur.options || []).map((opt, oi) => {
+                                const isPicked = pickedOpt === oi;
+                                const isCorrect = ct.submitted && oi === cur.correct;
+                                const rowCls = `${isPicked ? 'selected' : ''} ${isCorrect ? 'correct-answer' : ''}`.trim();
+                                const mark = isPicked ? imtCheckboxX() : (isCorrect ? '<span class="text-green-700 font-bold text-lg">✓</span>' : '');
+                                return `
+                                    <button type="button" data-ct-q="${cur.id}" data-ct-o="${oi}" ${ct.submitted ? 'disabled' : ''} class="imt-option-row ${rowCls}">
+                                        <span class="imt-opt-letter">${OPTION_LETTERS[oi]}</span>
+                                        <div class="imt-opt-text-box">${escapeHtml(opt)}</div>
+                                        <div class="imt-checkbox">${mark}</div>
+                                    </button>`;
+                            }).join('')}
+                            ${renderOptionSpacers((cur.options || []).length)}
+                        </div>
+
+                        <div class="imt-bottom-bar">
+                            <button type="button" id="ct-prev" ${ct.currentIndex === 0 ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-left" aria-label="Previous">${imtArrowSvg('left')}<span class="imt-arrow-num">${prevNum}</span></button>
+                            <div class="imt-strip-scroll">
+                                ${ct.questions.map((q, i) => {
+                                    const isAns = ct.answers[q.id] !== undefined;
+                                    const cls = (isAns ? 'answered' : 'unanswered') + (i === ct.currentIndex ? ' current' : '');
+                                    return `<button type="button" data-ct-jump="${i}" class="imt-nav-num ${cls}">${i + 1}</button>`;
                                 }).join('')}
                             </div>
-                        </div>`).join('')}
-                    ${!ct.submitted ? `<button id="submit-class-test" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold">Check Answers</button>` : `<p class="text-center text-green-400 font-bold text-lg">Score: ${ct.questions.filter(q => ct.answers[q.id] === q.correct).length} / ${ct.questions.length}</p>`}
+                            <div class="imt-right-stack">
+                                ${!ct.submitted && allAnswered
+                                    ? `<button type="button" id="submit-class-test" class="imt-arrow-btn imt-arrow-right imt-fim-arrow" aria-label="Fim">${imtArrowSvg('right', 'green')}<span class="imt-arrow-num">Fim</span></button>`
+                                    : `<button type="button" id="ct-next" ${isLast ? 'disabled' : ''} class="imt-arrow-btn imt-arrow-right ${isLast ? 'last-question' : ''}" aria-label="Next">${imtArrowSvg('right', 'blue')}<span class="imt-arrow-num">${nextNum}</span></button>`}
+                            </div>
+                        </div>
+                    </div>
                 </div>`;
         }
 
@@ -2406,6 +2458,7 @@
                 const attemptNum = Math.min(MAX_ATTEMPTS_PER_SET, (student.attemptsOnCurrentSet || 0) + 1);
                 saveState();
                 state.classTest = {
+                    currentIndex: 0,
                     questions: built.questions,
                     answers: {},
                     submitted: false,
@@ -2463,6 +2516,7 @@
                 const built = buildSetForStudent(student, false);
                 saveState();
                 state.classTest = {
+                    currentIndex: 0,
                     questions: built.questions,
                     answers: {},
                     submitted: false,
@@ -2474,8 +2528,18 @@
                 };
                 render();
             });
+            document.getElementById('ct-prev')?.addEventListener('click', () => {
+                if (state.classTest.currentIndex > 0) { state.classTest.currentIndex--; render(); }
+            });
+            document.getElementById('ct-next')?.addEventListener('click', () => {
+                if (state.classTest.currentIndex < state.classTest.questions.length - 1) { state.classTest.currentIndex++; render(); }
+            });
+            document.querySelectorAll('[data-ct-jump]').forEach(btn => {
+                btn.addEventListener('click', () => { state.classTest.currentIndex = Number(btn.dataset.ctJump); render(); });
+            });
             document.getElementById('exit-class-test')?.addEventListener('click', () => {
                 state.classTest.questions = [];
+                state.classTest.currentIndex = 0;
                 render();
             });
             document.querySelectorAll('[data-ct-q]').forEach(btn => {
