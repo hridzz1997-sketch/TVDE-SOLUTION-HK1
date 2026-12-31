@@ -470,6 +470,36 @@
 
         // Cloudflare Worker sync & auth config
         const COLLECTOR_URL = 'https://tvde-collector-hk.hanifa1999hridoy.workers.dev';
+        const WORKER_URL = COLLECTOR_URL;
+
+        async function loadQuestionsFromKV({ adminKey = "", classKey = "" } = {}) {
+            const headers = {};
+            if (adminKey) headers["X-Admin-Key"] = adminKey;
+            if (classKey) headers["X-Class-Key"] = classKey;
+
+            const res = await fetch(`${WORKER_URL}/questions`, { headers });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || "Failed to load questions from KV");
+            }
+            return Array.isArray(data.questions) ? data.questions : [];
+        }
+
+        async function saveQuestionsToKV(questions, adminKey) {
+            const res = await fetch(`${WORKER_URL}/questions`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Admin-Key": adminKey
+                },
+                body: JSON.stringify({ questions })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || "Failed to save questions to KV");
+            }
+            return data;
+        }
         const SYNC_QUEUE_KEY = 'tvde_sync_queue_v1';
         const CLASS_KEY_STORAGE_KEY = 'tvde_class_key_v1';
         const ADMIN_KEY_SESSION_KEY = 'tvde_admin_key_v1';
@@ -1438,6 +1468,8 @@
                         <h1 class="text-xl font-bold text-white">Questions Bank (${state.questions.length})</h1>
                         <div class="flex flex-wrap gap-2">
                             <button id="fill-300-btn" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Fill to 300 Demo Qs</button>
+                            <button id="load-kv-btn" class="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-semibold">Load KV</button>
+                            <button id="save-kv-btn" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold">Save KV</button>
                             <button id="export-json-btn" class="px-3 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">Export JSON</button>
                             <button id="goto-add-q" class="px-3.5 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-semibold">+ Add Question</button>
                         </div>
@@ -1487,6 +1519,37 @@
                 a.download = 'tvde-questions.json';
                 a.click();
                 showToast('Exported tvde-questions.json');
+            });
+            document.getElementById('load-kv-btn')?.addEventListener('click', async () => {
+                try {
+                    const adminKey = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+                    const classKey = (localStorage.getItem(CLASS_KEY_STORAGE_KEY) || '').trim();
+                    const qs = await loadQuestionsFromKV({ adminKey, classKey });
+                    if (qs.length) {
+                        state.questions = qs.map((q, i) => normalizeQuestion(q, i + 1));
+                        saveState();
+                        showToast(`Loaded ${qs.length} questions from KV.`);
+                        render();
+                    } else {
+                        showToast('KV has 0 questions.', 'info');
+                    }
+                } catch (err) {
+                    showToast(err.message || 'Load from KV failed.', 'error');
+                }
+            });
+            document.getElementById('save-kv-btn')?.addEventListener('click', async () => {
+                try {
+                    let adminKey = (sessionStorage.getItem(ADMIN_KEY_SESSION_KEY) || '').trim();
+                    if (!adminKey) {
+                        adminKey = (window.prompt('Enter ADMIN_KEY to save questions to KV:') || '').trim();
+                        if (!adminKey) return;
+                        sessionStorage.setItem(ADMIN_KEY_SESSION_KEY, adminKey);
+                    }
+                    await saveQuestionsToKV(state.questions, adminKey);
+                    showToast(`Saved ${state.questions.length} questions to KV.`);
+                } catch (err) {
+                    showToast(err.message || 'Save to KV failed.', 'error');
+                }
             });
             document.querySelectorAll('[data-edit-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
