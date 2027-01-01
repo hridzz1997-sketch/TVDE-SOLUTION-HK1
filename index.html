@@ -490,6 +490,56 @@
             return data;
         }
 
+        function dedupeNormalizedQuestions(list) {
+            const seenIds = new Set();
+            return (Array.isArray(list) ? list : [])
+                .map((q, idx) => normalizeQuestion(q, idx + 1))
+                .filter(q => {
+                    if (!q.text || seenIds.has(q.id)) return false;
+                    seenIds.add(q.id);
+                    return true;
+                });
+        }
+
+        let isHydratingKV = false;
+        async function hydrateQuestionsFromKV({ silent = true, force = false } = {}) {
+            if (isHydratingKV || !navigator.onLine) return false;
+            const adminKey = getSavedAdminKey();
+            const classKey = getSavedClassKey(false);
+            if (!adminKey && !classKey && !force) return false;
+
+            isHydratingKV = true;
+            try {
+                const rawQs = await loadQuestionsFromKV({ adminKey, classKey });
+                const normalized = dedupeNormalizedQuestions(rawQs);
+
+                if (normalized.length === 0 && state.questions.length > 0 && !state.questionsCleared) {
+                    if (!silent) showToast('KV returned 0 questions; kept local bank safe.', 'info');
+                    return false;
+                }
+
+                const changed =
+                    normalized.length !== state.questions.length ||
+                    normalized.some((q, i) => q.id !== state.questions[i]?.id || q.text !== state.questions[i]?.text);
+
+                state.questions = normalized;
+                state.questionsCleared = normalized.length === 0;
+                state.sixtyMustIds = loadSixtyMustIds();
+                saveState();
+
+                if (!silent) {
+                    showToast(`Synced ${normalized.length} question(s) from KV.`, 'success');
+                }
+                if (changed) render();
+                return true;
+            } catch (err) {
+                if (!silent) showToast(err.message || 'KV hydration failed.', 'error');
+                return false;
+            } finally {
+                isHydratingKV = false;
+            }
+        }
+
         async function autoSyncQuestionsToKV(reason = 'updated') {
             const adminKey = getSavedAdminKey();
             if (!adminKey || !navigator.onLine) {
@@ -633,7 +683,7 @@
         function setSavedClassKey(key) {
             const clean = String(key || '').trim();
             if (!clean) {
-                try { setSavedClassKey(''); } catch {}
+                try { localStorage.removeItem(CLASS_KEY_STORAGE_KEY); } catch {}
                 return;
             }
             try {
@@ -764,6 +814,7 @@
 
             isAutoSyncing = true;
             try {
+                await hydrateQuestionsFromKV({ silent: true, force: false });
                 const subs = await fetchCloudSubmissions(adminKey);
                 const added = mergeCloudSubmissionsIntoState(subs);
                 if (added > 0) {
@@ -826,6 +877,7 @@
                     const ok = await onSubmit(val);
                     if (ok) {
                         overlay.classList.add('hidden');
+                        await hydrateQuestionsFromKV({ silent: true, force: true });
                         render();
                         flushSyncQueue(false);
                         syncFromCloudSilently();
@@ -1793,18 +1845,7 @@
                 showToast('Exported tvde-questions.json');
             });
             document.getElementById('load-kv-btn')?.addEventListener('click', async () => {
-                try {
-                    const adminKey = getSavedAdminKey();
-                    const classKey = getSavedClassKey(false);
-                    const qs = await loadQuestionsFromKV({ adminKey, classKey });
-                    state.questions = qs.map((q, i) => normalizeQuestion(q, i + 1));
-                    state.questionsCleared = state.questions.length === 0;
-                    saveState();
-                    showToast(`Loaded ${state.questions.length} question(s) from KV.`);
-                    render();
-                } catch (err) {
-                    showToast(err.message || 'Load from KV failed.', 'error');
-                }
+                await hydrateQuestionsFromKV({ silent: false, force: true });
             });
             document.getElementById('save-kv-btn')?.addEventListener('click', async () => {
                 try {
@@ -1814,8 +1855,15 @@
                         if (!adminKey) return;
                         setSavedAdminKey(adminKey);
                     }
-                    await saveQuestionsToKV(state.questions, adminKey);
-                    showToast(`Saved ${state.questions.length} question(s) to KV.`);
+                    const doSave = async () => {
+                        await saveQuestionsToKV(state.questions, adminKey);
+                        showToast(`Saved ${state.questions.length} question(s) to KV.`);
+                    };
+                    if (state.questions.length === 0) {
+                        openConfirmModal('Overwrite KV with 0 questions?', 'Your local bank is empty. Overwrite KV anyway?', doSave);
+                    } else {
+                        await doSave();
+                    }
                 } catch (err) {
                     showToast(err.message || 'Save to KV failed.', 'error');
                 }
@@ -3115,6 +3163,7 @@
                 state.sixtyMustIds = loadSixtyMustIds();
                 const unlocked = await enforceAccessGate();
                 if (unlocked) {
+                    await hydrateQuestionsFromKV({ silent: true, force: true });
                     render();
                     flushSyncQueue(false);
                     syncFromCloudSilently();
