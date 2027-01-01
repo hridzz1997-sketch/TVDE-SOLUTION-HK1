@@ -451,6 +451,13 @@
     <script>
         const EXAM_DURATION_SECONDS = 60 * 60;
         const EXAM_QUESTION_COUNT = 30;
+        const PASS_SCORE_REQUIRED = 27;
+        function isPassingScore(score, total) {
+            const t = Math.max(1, Number(total) || EXAM_QUESTION_COUNT);
+            const s = Number(score) || 0;
+            if (t === 30) return s >= PASS_SCORE_REQUIRED;
+            return (s / t) >= (PASS_SCORE_REQUIRED / 30);
+        }
         const MAX_ATTEMPTS_PER_SET = 10;
         const MASTERY_SETS_REQUIRED = 7;
         const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -511,24 +518,34 @@
             isHydratingKV = true;
             try {
                 const rawQs = await loadQuestionsFromKV({ adminKey, classKey });
-                const normalized = dedupeNormalizedQuestions(rawQs);
+                const kvList = dedupeNormalizedQuestions(rawQs);
 
-                if (normalized.length === 0 && state.questions.length > 0 && !state.questionsCleared) {
+                if (kvList.length === 0 && state.questions.length > 0 && !state.questionsCleared) {
                     if (!silent) showToast('KV returned 0 questions; kept local bank safe.', 'info');
                     return false;
                 }
 
-                const changed =
-                    normalized.length !== state.questions.length ||
-                    normalized.some((q, i) => q.id !== state.questions[i]?.id || q.text !== state.questions[i]?.text);
+                // SAFE MERGE: never delete local questions that haven't been pushed to KV yet
+                const mergedMap = new Map();
+                for (const q of state.questions) mergedMap.set(q.id, q);
+                for (const q of kvList) {
+                    if (!mergedMap.has(q.id) || force) {
+                        mergedMap.set(q.id, q);
+                    }
+                }
+                const merged = Array.from(mergedMap.values()).sort((a, b) => a.id - b.id);
 
-                state.questions = normalized;
-                state.questionsCleared = normalized.length === 0;
+                const changed =
+                    merged.length !== state.questions.length ||
+                    merged.some((q, i) => q.id !== state.questions[i]?.id || q.text !== state.questions[i]?.text);
+
+                state.questions = merged;
+                state.questionsCleared = merged.length === 0;
                 state.sixtyMustIds = loadSixtyMustIds();
                 saveState();
 
                 if (!silent) {
-                    showToast(`Synced ${normalized.length} question(s) from KV.`, 'success');
+                    showToast(`Synced ${merged.length} question(s) (safe merge with KV).`, 'success');
                 }
                 if (changed) render();
                 return true;
@@ -1182,21 +1199,22 @@
             };
             saveStateToIndexedDB(stateSnapshot);
 
-            const buildPayload = (sessionsList) => JSON.stringify({
-                questions: state.questions,
+            const buildPayload = (sessionsList, stripLargeImages = false) => JSON.stringify({
+                questions: stripLargeImages
+                    ? state.questions.map(q => (q.image && q.image.startsWith('data:') && q.image.length > 50000) ? { ...q, image: '' } : q)
+                    : state.questions,
                 questionsCleared: state.questions.length === 0,
                 studentIds: state.studentIds,
                 sessions: sessionsList
             });
             try {
-                localStorage.setItem(STORAGE_KEY, buildPayload(state.sessions));
+                localStorage.setItem(STORAGE_KEY, buildPayload(state.sessions, false));
                 return true;
             } catch (err) {
-                console.warn('localStorage save error:', err);
+                console.warn('localStorage quota hit, keeping full images in IndexedDB:', err);
                 try {
                     const trimmed = state.sessions.slice(-50);
-                    localStorage.setItem(STORAGE_KEY, buildPayload(trimmed));
-                    notifyStorageExportReminder();
+                    localStorage.setItem(STORAGE_KEY, buildPayload(trimmed, true));
                     return true;
                 } catch {
                     notifyStorageExportReminder();
@@ -1561,7 +1579,7 @@
             const totalQ = state.questions.length;
             const totalStudents = state.studentIds.filter(s => s.active !== false).length;
             const totalSessions = state.sessions.length;
-            const passed = state.sessions.filter(s => s.score / s.total >= 0.7).length;
+            const passed = state.sessions.filter(s => isPassingScore(s.score, s.total)).length;
 
             const rows = state.sessions.length === 0
                 ? `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500 text-sm">No exam sessions yet. Click <strong>Sync Now (KV)</strong> or launch <strong>Exam Start ↗</strong>.</td></tr>`
@@ -1569,7 +1587,7 @@
                     const realIdx = state.sessions.length - 1 - revIdx;
                     const pct = Math.round((s.score / s.total) * 100);
                     const mastered = s.score === s.total;
-                    const ok = pct >= 70;
+                    const ok = isPassingScore(s.score, s.total);
                     const missedCount = Array.isArray(s.missedQuestionIds) ? s.missedQuestionIds.length : 0;
                     return `
                         <tr class="border-b border-gray-200 hover:bg-gray-50 text-sm">
@@ -1607,7 +1625,7 @@
                             <p class="text-xs text-gray-400 mt-1">30 Qs / 60 min each</p>
                         </div>
                         <div class="bg-[#252f3e] border border-gray-700 rounded-xl p-5">
-                            <p class="text-xs font-semibold text-gray-400 uppercase">Passed (≥70%)</p>
+                            <p class="text-xs font-semibold text-gray-400 uppercase">Passed (≥27/30)</p>
                             <p class="text-3xl font-extrabold text-green-400 mt-1">${passed}</p>
                             <p class="text-xs text-gray-400 mt-1">${totalSessions ? Math.round((passed / totalSessions) * 100) : 0}% pass rate</p>
                         </div>
@@ -2190,7 +2208,7 @@
                         <td class="px-4 py-3 text-gray-700 text-xs">Set ${formatSetCode(s.setNumber || 1)} (${s.attemptsOnCurrentSet || 0}/${MAX_ATTEMPTS_PER_SET})</td>
                         <td class="px-4 py-3 text-xs font-bold ${masteredSets.size >= MASTERY_SETS_REQUIRED ? 'text-emerald-700' : 'text-gray-800'}">${masteredSets.size}/${MASTERY_SETS_REQUIRED}</td>
                         <td class="px-4 py-3 text-gray-700">${attempts.length}</td>
-                        <td class="px-4 py-3 font-semibold ${avg !== null && avg >= 70 ? 'text-green-700' : 'text-gray-600'}">${avg !== null ? `${avg}%` : '—'}</td>
+                        <td class="px-4 py-3 font-semibold ${avg !== null && avg >= 90 ? 'text-green-700' : 'text-gray-600'}">${avg !== null ? `${avg}%` : '—'}</td>
                         <td class="px-4 py-3 font-semibold text-gray-800">${best !== null ? `${best}%` : '—'}</td>
                         <td class="px-4 py-3 text-xs font-mono text-red-700">${topMissed}</td>
                     </tr>`;
@@ -2818,20 +2836,25 @@
 
             if (ex.submitted) {
                 const pct = Math.round((ex.score / ex.questions.length) * 100);
-                const pass = pct >= 70;
+                const pass = isPassingScore(ex.score, ex.questions.length);
 
                 return `
                     <div class="max-w-4xl mx-auto space-y-5">
-                        <div class="bg-[#252f3e] border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-                            <div>
-                                <span class="text-xs uppercase font-bold tracking-wider ${pass ? 'text-green-400' : 'text-red-400'}">${ex.score === ex.questions.length ? '30/30 MASTERED' : (pass ? 'EXAM PASSED' : 'EXAM FAILED')}</span>
-                                <h2 class="text-2xl font-extrabold text-white">${ex.score} / ${ex.questions.length} (${pct}%)</h2>
-                                <p class="text-xs text-gray-300">${escapeHtml(ex.studentName)} (${escapeHtml(ex.studentId)}) • Set ${escapeHtml(ex.setCode)} • Auto-Rotated • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)}</p>
+                        <div class="bg-white text-gray-900 border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-6 py-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                            <div class="space-y-1.5">
+                                <h2 class="text-2xl font-extrabold text-gray-900">CBT Exam Result</h2>
+                                <p class="text-sm text-gray-700">Student: <strong>${escapeHtml(ex.studentName)}</strong> &nbsp;|&nbsp; ID: <strong class="font-mono">${escapeHtml(ex.studentId)}</strong></p>
+                                <p class="text-xs text-gray-500">Set ${escapeHtml(ex.setCode)} • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)} • Pass mark: ${PASS_SCORE_REQUIRED}/30</p>
+                                <div class="flex flex-wrap items-center gap-2 pt-2">
+                                    <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                                    <a href="${getAdminUrl()}" class="px-3.5 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">← Admin</a>
+                                    <button type="button" id="exam-retake" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Next Attempt</button>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
-                                <a href="${getAdminUrl()}" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold">← Admin</a>
-                                <button type="button" id="exam-retake" class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-sm font-semibold">Next Attempt</button>
+                            <div class="${pass ? 'bg-green-600' : 'bg-red-600'} text-white rounded-xl px-6 py-4 min-w-[140px] text-center shadow-lg">
+                                <div class="text-4xl font-extrabold leading-none">${ex.score}/${ex.questions.length}</div>
+                                <div class="text-lg font-bold mt-1">${pct}%</div>
+                                <div class="text-xs font-extrabold uppercase tracking-wider mt-1.5">${pass ? '✓ PASSED' : '✕ FAILED'}</div>
                             </div>
                         </div>
 
