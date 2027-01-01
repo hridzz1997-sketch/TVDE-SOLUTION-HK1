@@ -510,7 +510,37 @@
         }
 
         let isHydratingKV = false;
-        async function hydrateQuestionsFromKV({ silent = true, force = false } = {}) {
+        let pendingRemoteQuestions = null;
+
+        function computeQuestionsSignature(list) {
+            const arr = Array.isArray(list) ? list : [];
+            return arr.map(q => `${q.id}:${String(q.text || '').length}:${q.image ? q.image.length : 0}:${(q.options || []).join('|')}:${q.correct}`).join('~');
+        }
+
+        function isExamInProgress() {
+            return Boolean(state.activeExam && !state.activeExam.submitted);
+        }
+
+        function applyRemoteQuestions(kvList, { silent = true } = {}) {
+            const merged = Array.from(kvList).sort((a, b) => a.id - b.id);
+            const changed =
+                merged.length !== state.questions.length ||
+                computeQuestionsSignature(merged) !== computeQuestionsSignature(state.questions);
+
+            state.questions = merged;
+            state.questionsCleared = merged.length === 0;
+            state.sixtyMustIds = loadSixtyMustIds();
+            pendingRemoteQuestions = null;
+            saveState();
+
+            if (!silent) {
+                showToast(`Synced ${merged.length} question(s) from KV.`, 'success');
+            }
+            if (changed) render();
+            return changed;
+        }
+
+        async function hydrateQuestionsFromKV({ silent = true, force = false, deferDuringExam = false } = {}) {
             if (isHydratingKV || !navigator.onLine) return false;
             const adminKey = getSavedAdminKey();
             const classKey = getSavedClassKey(false);
@@ -526,29 +556,24 @@
                     return false;
                 }
 
-                // SAFE MERGE: never delete local questions that haven't been pushed to KV yet
+                // SAFE MERGE for questions not yet pushed from this device, while allowing KV updates to win on force/poll
                 const mergedMap = new Map();
                 for (const q of state.questions) mergedMap.set(q.id, q);
                 for (const q of kvList) {
-                    if (!mergedMap.has(q.id) || force) {
-                        mergedMap.set(q.id, q);
-                    }
+                    mergedMap.set(q.id, q);
                 }
                 const merged = Array.from(mergedMap.values()).sort((a, b) => a.id - b.id);
-
-                const changed =
+                const hasDiff =
                     merged.length !== state.questions.length ||
-                    merged.some((q, i) => q.id !== state.questions[i]?.id || q.text !== state.questions[i]?.text);
+                    computeQuestionsSignature(merged) !== computeQuestionsSignature(state.questions);
 
-                state.questions = merged;
-                state.questionsCleared = merged.length === 0;
-                state.sixtyMustIds = loadSixtyMustIds();
-                saveState();
-
-                if (!silent) {
-                    showToast(`Synced ${merged.length} question(s) (safe merge with KV).`, 'success');
+                if (deferDuringExam && isExamInProgress() && hasDiff) {
+                    pendingRemoteQuestions = merged;
+                    renderQuestionUpdateBanner();
+                    return true;
                 }
-                if (changed) render();
+
+                applyRemoteQuestions(merged, { silent });
                 return true;
             } catch (err) {
                 if (!silent) showToast(err.message || 'KV hydration failed.', 'error');
@@ -558,17 +583,54 @@
             }
         }
 
+        function renderQuestionUpdateBanner() {
+            let banner = document.getElementById('kv-q-update-banner');
+            if (!pendingRemoteQuestions || !pendingRemoteQuestions.length) {
+                if (banner) banner.remove();
+                return;
+            }
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'kv-q-update-banner';
+                banner.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-amber-500 text-gray-950 px-4 py-2 rounded-xl shadow-2xl border border-amber-300 flex items-center gap-3 text-xs sm:text-sm font-bold';
+                document.body.appendChild(banner);
+            }
+            banner.innerHTML = `
+                <span>New questions available (${pendingRemoteQuestions.length} in bank).</span>
+                <button id="apply-kv-q-update-btn" class="px-3 py-1 rounded-lg bg-gray-950 text-white hover:bg-gray-800 text-xs font-extrabold">Apply Now</button>
+            `;
+            document.getElementById('apply-kv-q-update-btn')?.addEventListener('click', () => {
+                if (!pendingRemoteQuestions) return;
+                applyRemoteQuestions(pendingRemoteQuestions, { silent: false });
+                renderQuestionUpdateBanner();
+            });
+        }
+
+        function estimateKvPayloadBytes(questions) {
+            try {
+                return new Blob([JSON.stringify({ questions })]).size;
+            } catch {
+                return JSON.stringify({ questions }).length;
+            }
+        }
+
         async function autoSyncQuestionsToKV(reason = 'updated') {
             const adminKey = getSavedAdminKey();
             if (!adminKey || !navigator.onLine) {
                 showToast(`Saved locally (${reason}). Click Save KV to sync cloud.`, 'info');
                 return;
             }
+            const payloadBytes = estimateKvPayloadBytes(state.questions);
+            const approxMb = (payloadBytes / (1024 * 1024)).toFixed(2);
+            if (payloadBytes > 20 * 1024 * 1024) {
+                showToast(`Saved locally (${reason}). Bank payload is ~${approxMb} MB — too large for single KV PUT; use Export JSON.`, 'error');
+                return;
+            }
             try {
                 await saveQuestionsToKV(state.questions, adminKey);
-                showToast(`Auto-saved ${state.questions.length} question(s) to KV.`, 'success');
+                showToast(`Auto-saved ${state.questions.length} question(s) to KV (~${approxMb} MB).`, 'success');
             } catch (err) {
-                showToast(`Local saved, KV auto-sync failed: ${err.message || err}`, 'error');
+                showToast(`Local saved, KV auto-sync failed (~${approxMb} MB): ${err.message || err}`, 'error');
             }
         }
 
@@ -824,20 +886,22 @@
         }
         async function syncFromCloudSilently() {
             if (isAutoSyncing) return;
-            if (state.tabMode !== 'admin' || state.view !== 'dashboard') return;
             if (!isAutoSyncEnabled() || document.hidden || !navigator.onLine) return;
 
             const adminKey = getSavedAdminKey();
-            if (!adminKey) return;
+            const classKey = getSavedClassKey(false);
+            if (!adminKey && !classKey) return;
 
             isAutoSyncing = true;
             try {
-                await hydrateQuestionsFromKV({ silent: true, force: false });
-                const subs = await fetchCloudSubmissions(adminKey);
-                const added = mergeCloudSubmissionsIntoState(subs);
-                if (added > 0) {
-                    showToast(`Auto-synced ${added} new KV submission(s).`, 'info');
-                    render();
+                await hydrateQuestionsFromKV({ silent: true, force: true, deferDuringExam: true });
+                if (state.tabMode === 'admin' && state.view === 'dashboard' && adminKey) {
+                    const subs = await fetchCloudSubmissions(adminKey);
+                    const added = mergeCloudSubmissionsIntoState(subs);
+                    if (added > 0) {
+                        showToast(`Auto-synced ${added} new KV submission(s).`, 'info');
+                        render();
+                    }
                 }
             } catch {
                 // Silent background retry on next tick
@@ -847,7 +911,7 @@
         }
         function startAutoSync() {
             stopAutoSync();
-            if (state.tabMode !== 'admin' || state.view !== 'dashboard' || !isAutoSyncEnabled()) return;
+            if (!isAutoSyncEnabled()) return;
             autoSyncTimer = setInterval(syncFromCloudSilently, AUTO_SYNC_INTERVAL_MS);
         }
         function stopAutoSync() {
@@ -1081,7 +1145,8 @@
             url.searchParams.delete('code');
             return url.toString();
         }
-   const initialMode = getTabMode();
+
+        const initialMode = getTabMode();
         const initialCode = (new URLSearchParams(window.location.search).get('code') || '').trim().toUpperCase();
 
         const state = {
@@ -2002,7 +2067,7 @@
                 const file = e.target.files?.[0];
                 if (!file) return;
                 try {
-                    const compressed = await compressImageFile(file, 900, 0.7);
+                    const compressed = await compressImageFile(file, 760, 0.62);
                     setImagePreview(compressed);
                     showToast('Photo added & optimized!', 'success');
                 } catch (err) {
@@ -2164,7 +2229,8 @@
                     let newId = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
                     while (state.studentIds.some(s => s.id === newId)) newId = `TVDE-${Math.floor(1000 + Math.random() * 9000)}`;
                     const freshStudent = createDefaultStudent(newId, oldStudent.name);
-                    freshStudent.setNumber = (oldStudent.setNumber || 1) + 1;      freshStudent.usedQuestionIds = [...(oldStudent.usedQuestionIds || [])];
+                    freshStudent.setNumber = (oldStudent.setNumber || 1) + 1;
+                    freshStudent.usedQuestionIds = [...(oldStudent.usedQuestionIds || [])];
                     freshStudent.missedCounts = { ...(oldStudent.missedCounts || {}) };
                     freshStudent.shownCounts = { ...(oldStudent.shownCounts || {}) };
                     state.studentIds.unshift(freshStudent);
@@ -3168,7 +3234,15 @@
                     }
                 );
             });
-            document.getElementById('exam-retake')?.addEventListener('click', () => { state.activeExam = null; render(); });
+            document.getElementById('exam-retake')?.addEventListener('click', () => {
+                state.activeExam = null;
+                if (pendingRemoteQuestions && pendingRemoteQuestions.length) {
+                    applyRemoteQuestions(pendingRemoteQuestions, { silent: false });
+                    renderQuestionUpdateBanner();
+                } else {
+                    render();
+                }
+            });
         }
 
         function render() {
@@ -3187,11 +3261,8 @@
                 case 'exam': app.innerHTML = renderExam(); bindExam(); break;
                 default: app.innerHTML = renderDashboard(); bindDashboard();
             }
-            if (state.tabMode === 'admin' && state.view === 'dashboard') {
-                startAutoSync();
-            } else {
-                stopAutoSync();
-            }
+            startAutoSync();
+            renderQuestionUpdateBanner();
         }
 
         window.addEventListener('online', () => {
