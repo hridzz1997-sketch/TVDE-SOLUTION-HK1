@@ -64,11 +64,11 @@
             width: 100%;
             height: 100%;
             max-height: 339px;
-            object-fit: cover;
+            object-fit: contain;
             border: none;
             border-radius: 4px;
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-            background: #1220b8;
+            background: #0f172a;
             display: block;
         }
         .imt-left-logo-panel {
@@ -2550,6 +2550,79 @@
             });
         }
 
+
+        function renderResultReviewHtml(meta, questions, answers, extraButtonsHtml = '') {
+            const total = questions.length || 1;
+            const score = questions.reduce((sum, q, idx) => {
+                const picked = answers[idx];
+                return sum + (picked === q.correct ? 1 : 0);
+            }, 0);
+            const pct = Math.round((score / total) * 100);
+            const pass = isPassingScore(score, total);
+
+            return `
+                <div class="max-w-4xl mx-auto space-y-5">
+                    <div class="bg-white text-gray-900 border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-6 py-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                        <div class="space-y-1.5">
+                            <h2 class="text-2xl font-extrabold text-gray-900">${escapeHtml(meta.title || 'CBT Exam Result')}</h2>
+                            <p class="text-sm text-gray-700">Student: <strong>${escapeHtml(meta.studentName)}</strong> &nbsp;|&nbsp; ID: <strong class="font-mono">${escapeHtml(meta.studentId)}</strong></p>
+                            <p class="text-xs text-gray-500">${escapeHtml(meta.subtitle || '')}</p>
+                            <div class="flex flex-wrap items-center gap-2 pt-2">
+                                ${extraButtonsHtml}
+                            </div>
+                        </div>
+                        <div class="${pass ? 'bg-green-600' : 'bg-red-600'} text-white rounded-xl px-6 py-4 min-w-[140px] text-center shadow-lg">
+                            <div class="text-4xl font-extrabold leading-none">${score}/${questions.length}</div>
+                            <div class="text-lg font-bold mt-1">${pct}%</div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider mt-1.5">${pass ? '✓ PASSED' : '✕ FAILED'}</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${questions.map((q, rIdx) => {
+                            const picked = answers[rIdx];
+                            const right = picked === q.correct;
+                            return `
+                                <div class="res-card ${right ? 'right' : 'wrong'} space-y-3">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-bold text-sm flex items-center justify-center shrink-0">${q.id}</div>
+                                            <h3 class="text-base font-bold text-gray-900 leading-snug pt-1">Q${q.id}. ${escapeHtml(q.text)}</h3>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-full ${right ? 'bg-green-600' : 'bg-red-600'} text-white font-black text-lg flex items-center justify-center shrink-0">${right ? '✓' : '✕'}</div>
+                                    </div>
+
+                                    <div class="pl-12">
+                                        ${q.image
+                                            ? `<img src="${escapeHtml(q.image)}" alt="Q${q.id}" class="max-h-52 w-auto rounded-lg border border-gray-400 bg-white object-contain">`
+                                            : `<div class="inline-flex items-center justify-center rounded-xl p-1">${imtLogoSvg('small')}</div>`}
+                                    </div>
+
+                                    <div class="pl-12 space-y-2">
+                                        ${(q.options || []).map((opt, oi) => {
+                                            const isPicked = picked === oi;
+                                            const isCorrect = oi === q.correct;
+                                            const cls = isCorrect ? 'correct-opt' : (isPicked ? 'wrong-opt' : 'neutral');
+                                            const badge = isCorrect
+                                                ? `<span class="px-2.5 py-0.5 rounded-full bg-green-700 text-white text-xs font-bold shrink-0">✓ Correct</span>`
+                                                : (isPicked ? `<span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-xs font-bold shrink-0">✕ Your Answer</span>` : '');
+                                            return `
+                                                <div class="res-opt ${cls}">
+                                                    <div class="flex items-center gap-2.5">
+                                                        <span class="res-letter">${OPTION_LETTERS[oi]}</span>
+                                                        <span class="${isPicked && !isCorrect ? 'line-through' : ''}">${escapeHtml(opt)}</span>
+                                                    </div>
+                                                    ${badge}
+                                                </div>`;
+                                        }).join('')}
+                                        ${q.explanation ? `<p class="text-xs text-gray-800 bg-white/75 border border-gray-400 rounded-md px-3 py-2 mt-2"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>`;
+        }
+
         function renderClassTest() {
             const ct = state.classTest;
             if (!ct.questions.length) {
@@ -2587,6 +2660,28 @@
             const isLast = ct.currentIndex >= ct.questions.length - 1;
             const prevNum = ct.currentIndex > 0 ? ct.currentIndex : '';
             const nextNum = !isLast ? ct.currentIndex + 2 : '';
+            if (ct.submitted) {
+                const answersByIndex = {};
+                ct.questions.forEach((q, idx) => {
+                    if (ct.answers[q.id] !== undefined) answersByIndex[idx] = ct.answers[q.id];
+                });
+                const isSixty = ct.mode === 'sixty-must';
+                const extraBtns = `
+                    ${isSixty
+                        ? `<button type="button" id="next-sixty-set" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Next Set</button>`
+                        : `<button type="button" id="reset-class-test" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold">Next Try / Set</button>`}
+                    <button type="button" id="exit-class-test" class="px-3.5 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">${isSixty ? 'Back to Sixty Must' : 'Change Student'}</button>
+                `;
+                return renderResultReviewHtml({
+                    title: isSixty ? 'Sixty Must Result' : 'Class Test Result',
+                    studentName: ct.studentName || (isSixty ? 'Sixty Must Pack' : 'Student'),
+                    studentId: ct.studentId || (isSixty ? 'SIXTY-MUST' : 'CLASS-TEST'),
+                    subtitle: isSixty
+                        ? `Pack ${ct.setCode || '60M-1'} • Questions: ${ct.questions.length} • Pass mark: ${PASS_SCORE_REQUIRED}/30`
+                        : `Set ${ct.setCode || '01'} • Attempt ${ct.attemptNumber || 1}/${MAX_ATTEMPTS_PER_SET} • Pass mark: ${PASS_SCORE_REQUIRED}/30`
+                }, ct.questions, answersByIndex, extraBtns);
+            }
+
             const score = ct.questions.filter(q => ct.answers[q.id] === q.correct).length;
 
             return `
@@ -2754,9 +2849,15 @@
                 btn.addEventListener('click', () => { state.classTest.currentIndex = Number(btn.dataset.ctJump); render(); });
             });
             document.getElementById('exit-class-test')?.addEventListener('click', () => {
+                const wasSixty = state.classTest.mode === 'sixty-must';
                 state.classTest.questions = [];
                 state.classTest.currentIndex = 0;
-                render();
+                state.classTest.submitted = false;
+                if (wasSixty && state.tabMode === 'admin') {
+                    setView('sixty-must');
+                } else {
+                    render();
+                }
             });
             document.querySelectorAll('[data-ct-q]').forEach(btn => {
                 btn.addEventListener('click', () => { state.classTest.answers[Number(btn.dataset.ctQ)] = Number(btn.dataset.ctO); render(); });
@@ -2790,21 +2891,7 @@
                     }
                 }
                 render();
-                if (correctCount === ct.questions.length && ct.questions.length >= EXAM_QUESTION_COUNT) {
-                    openConfirmModal(
-                        '30/30 Mastery Sheet',
-                        `<div class="space-y-2 text-sm">
-                            <p class="font-extrabold text-emerald-700 text-lg">Perfect Score: ${correctCount}/${ct.questions.length}</p>
-                            <p>Student: <strong>${escapeHtml(ct.studentName || ct.studentId || 'Class Test')}</strong></p>
-                            <p>Set: <strong>${escapeHtml(ct.setCode || '01')}</strong></p>
-                            <p class="text-xs text-gray-600">All questions matched safely (index + option text verified).</p>
-                        </div>`,
-                        null,
-                        { infoOnly: true }
-                    );
-                } else {
-                    showToast(`Class Test graded: ${correctCount}/${ct.questions.length} (${missedList.length} missed).`, 'info');
-                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
 
@@ -2835,72 +2922,17 @@
             const ex = state.activeExam;
 
             if (ex.submitted) {
-                const pct = Math.round((ex.score / ex.questions.length) * 100);
-                const pass = isPassingScore(ex.score, ex.questions.length);
-
-                return `
-                    <div class="max-w-4xl mx-auto space-y-5">
-                        <div class="bg-white text-gray-900 border-2 ${pass ? 'border-green-500' : 'border-red-500'} rounded-xl px-6 py-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-                            <div class="space-y-1.5">
-                                <h2 class="text-2xl font-extrabold text-gray-900">CBT Exam Result</h2>
-                                <p class="text-sm text-gray-700">Student: <strong>${escapeHtml(ex.studentName)}</strong> &nbsp;|&nbsp; ID: <strong class="font-mono">${escapeHtml(ex.studentId)}</strong></p>
-                                <p class="text-xs text-gray-500">Set ${escapeHtml(ex.setCode)} • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)} • Pass mark: ${PASS_SCORE_REQUIRED}/30</p>
-                                <div class="flex flex-wrap items-center gap-2 pt-2">
-                                    <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
-                                    <a href="${getAdminUrl()}" class="px-3.5 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">← Admin</a>
-                                    <button type="button" id="exam-retake" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Next Attempt</button>
-                                </div>
-                            </div>
-                            <div class="${pass ? 'bg-green-600' : 'bg-red-600'} text-white rounded-xl px-6 py-4 min-w-[140px] text-center shadow-lg">
-                                <div class="text-4xl font-extrabold leading-none">${ex.score}/${ex.questions.length}</div>
-                                <div class="text-lg font-bold mt-1">${pct}%</div>
-                                <div class="text-xs font-extrabold uppercase tracking-wider mt-1.5">${pass ? '✓ PASSED' : '✕ FAILED'}</div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-4">
-                            ${ex.questions.map((q, rIdx) => {
-                                const picked = ex.answers[rIdx];
-                                const right = picked === q.correct;
-                                return `
-                                    <div class="res-card ${right ? 'right' : 'wrong'} space-y-3">
-                                        <div class="flex items-start justify-between gap-3">
-                                            <div class="flex items-start gap-3">
-                                                <div class="w-9 h-9 rounded-full ${right ? 'bg-green-800' : 'bg-red-800'} text-white font-bold text-sm flex items-center justify-center shrink-0">${q.id}</div>
-                                                <h3 class="text-base font-bold text-gray-900 leading-snug pt-1">Q${q.id}. ${escapeHtml(q.text)}</h3>
-                                            </div>
-                                            <div class="w-9 h-9 rounded-full ${right ? 'bg-green-600' : 'bg-red-600'} text-white font-black text-lg flex items-center justify-center shrink-0">${right ? '✓' : '✕'}</div>
-                                        </div>
-
-                                        <div class="pl-12">
-                                            ${q.image
-                                                ? `<img src="${escapeHtml(q.image)}" alt="Q${q.id}" class="max-h-52 w-auto rounded-lg border border-gray-400 bg-white object-contain">`
-                                                : `<div class="inline-flex items-center justify-center rounded-xl p-1">${imtLogoSvg('small')}</div>`}
-                                        </div>
-
-                                        <div class="pl-12 space-y-2">
-                                            ${(q.options || []).map((opt, oi) => {
-                                                const isPicked = picked === oi;
-                                                const isCorrect = oi === q.correct;
-                                                const cls = isCorrect ? 'correct-opt' : (isPicked ? 'wrong-opt' : 'neutral');
-                                                const badge = isCorrect
-                                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-green-700 text-white text-xs font-bold shrink-0">✓ Correct</span>`
-                                                    : (isPicked ? `<span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-xs font-bold shrink-0">✕ Your Answer</span>` : '');
-                                                return `
-                                                    <div class="res-opt ${cls}">
-                                                        <div class="flex items-center gap-2.5">
-                                                            <span class="res-letter">${OPTION_LETTERS[oi]}</span>
-                                                            <span class="${isPicked && !isCorrect ? 'line-through' : ''}">${escapeHtml(opt)}</span>
-                                                        </div>
-                                                        ${badge}
-                                                    </div>`;
-                                            }).join('')}
-                                            ${q.explanation ? `<p class="text-xs text-gray-800 bg-white/75 border border-gray-400 rounded-md px-3 py-2 mt-2"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
-                                        </div>
-                                    </div>`;
-                            }).join('')}
-                        </div>
-                    </div>`;
+                const extraBtns = `
+                    <span id="sync-queue-badge" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Synced</span>
+                    <a href="${getAdminUrl()}" class="px-3.5 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-semibold">← Admin</a>
+                    <button type="button" id="exam-retake" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">Next Attempt</button>
+                `;
+                return renderResultReviewHtml({
+                    title: 'CBT Exam Result',
+                    studentName: ex.studentName,
+                    studentId: ex.studentId,
+                    subtitle: `Set ${ex.setCode} • Time used: ${formatTime(EXAM_DURATION_SECONDS - ex.remaining)} • Pass mark: ${PASS_SCORE_REQUIRED}/30`
+                }, ex.questions, ex.answers, extraBtns);
             }
 
             const cur = ex.questions[ex.currentIndex];
