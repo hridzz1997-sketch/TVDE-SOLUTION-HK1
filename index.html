@@ -2060,33 +2060,74 @@
 
             function parseSmartPasteText(raw) {
                 const cleaned = String(raw || '')
-                    .replace(/```[a-z]*\n?/gi, '')
+                    .replace(/```[a-z]*\r?\n?/gi, '')
                     .replace(/```/g, '')
+                    .replace(/\r\n?/g, '\n')
                     .trim();
                 if (!cleaned) return null;
 
-                const extract = (labelPattern, stopPatterns) => {
-                    const stopClause = stopPatterns.length
-                        ? `(?=\n\s*(?:${stopPatterns.join('|')})\s*:|$)`
-                        : '$';
-                    const re = new RegExp(`(?:^|\n)\s*(?:${labelPattern})\s*:\s*([\s\S]*?)${stopClause}`, 'i');
-                    const m = cleaned.match(re);
-                    return m ? m[1].trim() : '';
-                };
+                const lines = cleaned.split('\n');
+                let question = '';
+                const options = ['', '', '', ''];
+                let correctLetter = '';
+                let currentField = null;
+                let currentOptIdx = -1;
 
-                const labels = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer'];
-                const question = extract('Question', labels.slice(1));
-                const optA = extract('Option A|A', labels.slice(2));
-                const optB = extract('Option B|B', labels.slice(3));
-                const optC = extract('Option C|C', labels.slice(4));
-                const optD = extract('Option D|D', labels.slice(5));
-                const ansRaw = extract('Correct Answer|Answer', []);
-                const ansMatch = ansRaw.match(/\b([ABCD])\b/i);
+                const optMap = { A: 0, B: 1, C: 2, D: 3 };
+
+                for (const rawLine of lines) {
+                    const line = rawLine.trim();
+                    if (!line) continue;
+
+                    const qMatch = line.match(/^(?:Question|Pergunta|Q)\s*[:\-]\s*(.*)$/i);
+                    if (qMatch) {
+                        currentField = 'question';
+                        currentOptIdx = -1;
+                        question = qMatch[1].trim();
+                        continue;
+                    }
+
+                    const optMatch = line.match(/^(?:Option|Op[cç][aã]o)?\s*([ABCD])\s*[:\)\.-]\s*(.*)$/i);
+                    if (optMatch) {
+                        const letter = optMatch[1].toUpperCase();
+                        currentField = 'option';
+                        currentOptIdx = optMap[letter];
+                        options[currentOptIdx] = optMatch[2].trim();
+                        continue;
+                    }
+
+                    const ansMatch = line.match(/^(?:Correct\s*Answer|Answer|Resposta\s*Correta|Resposta)\s*[:\-]\s*(.*)$/i);
+                    if (ansMatch) {
+                        currentField = 'answer';
+                        currentOptIdx = -1;
+                        const letterMatch = ansMatch[1].match(/\b([ABCD])\b/i);
+                        if (letterMatch) correctLetter = letterMatch[1].toUpperCase();
+                        continue;
+                    }
+
+                    if (currentField === 'question') {
+                        question = question ? `${question} ${line}` : line;
+                    } else if (currentField === 'option' && currentOptIdx >= 0) {
+                        options[currentOptIdx] = options[currentOptIdx] ? `${options[currentOptIdx]} ${line}` : line;
+                    } else if (currentField === 'answer' && !correctLetter) {
+                        const letterMatch = line.match(/\b([ABCD])\b/i);
+                        if (letterMatch) correctLetter = letterMatch[1].toUpperCase();
+                    }
+                }
+
+                // Fallback: if no "Question:" prefix was used, treat first non-option line as question
+                if (!question) {
+                    const firstNonOpt = lines.find(l => {
+                        const t = l.trim();
+                        return t && !/^(?:Option|Op[cç][aã]o)?\s*[ABCD]\s*[:\)\.-]/i.test(t) && !/^(?:Correct\s*Answer|Answer|Resposta)/i.test(t);
+                    });
+                    if (firstNonOpt) question = firstNonOpt.trim();
+                }
 
                 return {
                     question,
-                    options: [optA, optB, optC, optD],
-                    correctLetter: ansMatch ? ansMatch[1].toUpperCase() : ''
+                    options,
+                    correctLetter
                 };
             }
 
