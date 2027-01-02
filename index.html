@@ -1986,6 +1986,18 @@
                         ${editing ? `<button id="cancel-edit-q" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-xs font-medium text-white">Cancel Edit</button>` : ''}
                     </div>
                     <form id="question-form" class="bg-[#252f3e] border border-gray-700 rounded-xl p-5 sm:p-6 space-y-5">
+                        <!-- SMART PASTE (AUTO-FILL QUESTION, OPTIONS A-D & SYNC CORRECT ANSWER) -->
+                        <div class="bg-[#141a22] border border-emerald-500/60 rounded-xl p-4 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label for="smart-paste-box" class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Smart Paste (Auto-Fill Question, Options &amp; Answer)</label>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="smart-paste-apply" class="px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Auto-Fill Now</button>
+                                    <button type="button" id="smart-paste-clear" class="px-2.5 py-1 rounded-md bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-semibold">Clear</button>
+                                </div>
+                            </div>
+                            <textarea id="smart-paste-box" rows="5" placeholder="Paste formatted block here (Question:, Option A/B/C/D:, Correct Answer:)..." class="w-full px-3 py-2 rounded-lg bg-[#0e1319] border border-gray-700 text-gray-100 text-xs font-mono focus:outline-none focus:border-emerald-500"></textarea>
+                            <p class="text-[11px] text-gray-400">Photo cannot be auto-pasted due to browser security; select photo from Gallery below.</p>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="bg-[#1b222c] border border-gray-700 rounded-lg px-3.5 py-2 flex items-center justify-between text-xs text-gray-300">
                                 <span>Flat-Pool Code</span>
@@ -2042,6 +2054,75 @@
 
         function bindAddQuestion() {
             document.getElementById('cancel-edit-q')?.addEventListener('click', () => setView('questions'));
+            const smartPasteBox = document.getElementById('smart-paste-box');
+            const smartPasteApplyBtn = document.getElementById('smart-paste-apply');
+            const smartPasteClearBtn = document.getElementById('smart-paste-clear');
+
+            function parseSmartPasteText(raw) {
+                const cleaned = String(raw || '')
+                    .replace(/```[a-z]*\n?/gi, '')
+                    .replace(/```/g, '')
+                    .trim();
+                if (!cleaned) return null;
+
+                const extract = (labelPattern, stopPatterns) => {
+                    const stopClause = stopPatterns.length
+                        ? `(?=\n\s*(?:${stopPatterns.join('|')})\s*:|$)`
+                        : '$';
+                    const re = new RegExp(`(?:^|\n)\s*(?:${labelPattern})\s*:\s*([\s\S]*?)${stopClause}`, 'i');
+                    const m = cleaned.match(re);
+                    return m ? m[1].trim() : '';
+                };
+
+                const labels = ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer'];
+                const question = extract('Question', labels.slice(1));
+                const optA = extract('Option A|A', labels.slice(2));
+                const optB = extract('Option B|B', labels.slice(3));
+                const optC = extract('Option C|C', labels.slice(4));
+                const optD = extract('Option D|D', labels.slice(5));
+                const ansRaw = extract('Correct Answer|Answer', []);
+                const ansMatch = ansRaw.match(/\b([ABCD])\b/i);
+
+                return {
+                    question,
+                    options: [optA, optB, optC, optD],
+                    correctLetter: ansMatch ? ansMatch[1].toUpperCase() : ''
+                };
+            }
+
+            function applySmartPaste() {
+                if (!smartPasteBox) return;
+                const parsed = parseSmartPasteText(smartPasteBox.value);
+                if (!parsed || !parsed.question) {
+                    showToast('Could not parse Question/Options from pasted text.', 'error');
+                    return;
+                }
+                const qTextEl = document.getElementById('q-text');
+                if (qTextEl) qTextEl.value = parsed.question;
+
+                parsed.options.forEach((val, idx) => {
+                    const input = document.getElementById(`q-opt-${idx}`);
+                    if (input) input.value = val || '';
+                });
+
+                const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+                if (parsed.correctLetter && parsed.correctLetter in letterMap) {
+                    const idx = letterMap[parsed.correctLetter];
+                    const selEl = document.getElementById('q-correct-select');
+                    if (selEl) selEl.value = String(idx);
+                    document.querySelectorAll('input[name="q-correct-radio"]').forEach(r => {
+                        r.checked = Number(r.value) === idx;
+                    });
+                }
+                showToast(`Smart Paste applied! Correct: ${parsed.correctLetter || 'unchanged'}.`, 'success');
+            }
+
+            smartPasteApplyBtn?.addEventListener('click', applySmartPaste);
+            smartPasteBox?.addEventListener('paste', () => setTimeout(applySmartPaste, 30));
+            smartPasteClearBtn?.addEventListener('click', () => {
+                if (smartPasteBox) smartPasteBox.value = '';
+            });
+
             const sel = document.getElementById('q-correct-select');
             const radios = document.querySelectorAll('input[name="q-correct-radio"]');
             const imgFileInput = document.getElementById('q-image-file');
